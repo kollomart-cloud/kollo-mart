@@ -1,0 +1,2070 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kollo Mart | Printable PDFs, Word Search, Coloring, Notebooks &amp; Stories</title>
+    <meta name="description" content="Shop instant-download printable PDFs, notebooks &amp; journals, and romance/sport stories at Kollo Mart: kids handwriting workbooks, word search puzzle books, coloring books, cut &amp; paste activities, and adult cryptograms.">
+    <meta name="keywords" content="Kollo Mart, printable PDFs, word search books, coloring books for kids, cut and paste workbook, cryptogram puzzles, notebooks, journals, sports romance stories, instant download">
+    <meta name="author" content="Kollo Mart">
+    <meta name="robots" content="index, follow">
+    <meta name="google-site-verification" content="ac14a2a52cd62d2c" />
+    <link rel="canonical" href="https://kollomart-cloud.github.io/kollo-mart/">
+
+    <!-- Open Graph / Social Sharing Tags -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://kollomart-cloud.github.io/kollo-mart/">
+    <meta property="og:title" content="Kollo Mart | Instant Printable Puzzles, Coloring, Notebooks &amp; Stories">
+    <meta property="og:description" content="26 ready-to-download digital books, notebooks &amp; journals, activity workbooks &amp; romance/sport stories with instant Gumroad checkout.">
+    <meta property="og:site_name" content="Kollo Mart">
+
+    <!-- Twitter Card Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://kollomart-cloud.github.io/kollo-mart/">
+    <meta name="twitter:title" content="Kollo Mart | Printable PDFs, Notebooks &amp; Stories">
+    <meta name="twitter:description" content="Instant printable PDF downloads, notebooks, and stories with direct Gumroad checkout.">
+
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@700;800&amp;display=swap" rel="stylesheet">
+    <!-- Official Gumroad Overlay Script -->
+    <script src="https://gumroad.com/js/gumroad.js"></script>
+
+    <!-- JSON-LD Structured Data for SEO (Store & Catalog) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Store",
+      "name": "Kollo Mart",
+      "description": "Digital storefront offering instant-download printable PDFs, notebooks & journals, kids coloring and cut-and-paste workbooks, adult cryptogram puzzles, and romance/sport stories.",
+      "url": "https://kollomart-cloud.github.io/kollo-mart/",
+      "sameAs": [
+        "https://kollomart.gumroad.com"
+      ],
+      "currenciesAccepted": "USD",
+      "paymentAccepted": "Credit Card, PayPal, Gumroad",
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Kollo Mart Digital Books, Notebooks & Stories Catalog",
+        "numberOfItems": 26
+      }
+    }
+    </script>
+
+    <!-- Custom Tailwind Configuration for Kollo Mart Brand Colors & Typography -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        kolloBlue: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        },
+                        kolloOrange: {
+                            400: '#fb923c',
+                            500: '#f97316',
+                            600: '#ea580c',
+                        },
+                        kolloRed: {
+                            500: '#ef4444',
+                            600: '#dc2626',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Subtle playful dotted background pattern for educational & creative feel */
+        .bg-dots-pattern {
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        /* Smooth modal & toast animations */
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.96); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .animate-modal {
+            animation: fadeInScale 0.2s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-kolloBlue-500 selection:text-white">
+
+    <!-- Toast Notification Banner -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0">
+        <div class="flex items-center gap-3 bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl border border-slate-700/80 text-sm font-medium">
+            <span id="toastIcon" class="text-lg">✅</span>
+            <span id="toastMessage">Added to bundle bag!</span>
+        </div>
+    </div>
+
+    <!-- 1. Sticky Top Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 lg:h-20 gap-3">
+
+                <!-- Brand Logo -->
+                <a href="#" onclick="resetFilters()" class="flex items-center gap-2.5 group shrink-0">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-kolloBlue-600 to-kolloOrange-500 flex items-center justify-center text-white font-display font-extrabold text-xl shadow-md group-hover:scale-105 transition-transform">
+                        K
+                    </div>
+                    <div class="leading-tight">
+                        <span class="font-display font-extrabold text-xl tracking-tight text-slate-900">Kollo <span class="text-kolloOrange-500">Mart</span></span>
+                        <span class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400">Books • Notebooks • Stories</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center gap-5 text-sm font-medium text-slate-600">
+                    <a href="#products" onclick="filterByCategory('all')" class="hover:text-kolloBlue-600 transition">All Products</a>
+                    <a href="#products" onclick="filterByCategory('puzzles')" class="hover:text-kolloBlue-600 transition">Puzzles</a>
+                    <a href="#products" onclick="filterByCategory('coloring')" class="hover:text-kolloBlue-600 transition">Coloring</a>
+                    <a href="#products" onclick="filterByCategory('notebooks')" class="hover:text-kolloBlue-600 transition font-semibold text-slate-800 flex items-center gap-1">
+                        <span>📓 Notebooks</span>
+                    </a>
+                    <a href="#products" onclick="filterByCategory('stories')" class="hover:text-kolloBlue-600 transition font-semibold text-slate-800 flex items-center gap-1">
+                        <span>📖 Stories</span>
+                    </a>
+                </nav>
+
+                <!-- Search Bar, Owner/Host Setup & Cart Button -->
+                <div class="flex items-center gap-2 sm:gap-2.5 flex-1 max-w-xs sm:max-w-sm lg:max-w-sm justify-end">
+                    <div class="relative w-full">
+                        <input
+                            type="text"
+                            id="searchInput"
+                            oninput="handleSearch(this.value)"
+                            placeholder="Search books, puzzles..."
+                            class="w-full pl-9 pr-3 py-2 text-sm bg-slate-100 border border-transparent focus:border-kolloBlue-500 focus:bg-white rounded-xl outline-none transition"
+                        >
+                        <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                    </div>
+
+                    <!-- Owner Setup & Cover Notes Trigger -->
+                    <button
+                        onclick="openInfoModal('owner')"
+                        class="p-2.5 sm:px-3 sm:py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 transition cursor-pointer shrink-0 flex items-center gap-1.5 font-semibold text-xs"
+                        title="Owner Setup &amp; Cover Quality Notes"
+                        aria-label="Owner Setup and Cover Notes"
+                    >
+                        <span>⚙️</span>
+                        <span class="hidden xl:inline">Setup</span>
+                    </button>
+
+                    <!-- Cart / Bundle Bag Toggle Button -->
+                    <button
+                        onclick="toggleCart(true)"
+                        class="relative flex items-center gap-2 bg-kolloBlue-600 hover:bg-kolloBlue-700 text-white px-3.5 py-2.5 rounded-xl font-semibold text-sm shadow-sm transition cursor-pointer shrink-0"
+                        aria-label="Open Bundle Bag"
+                    >
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                        </svg>
+                        <span class="hidden sm:inline">Bag</span>
+                        <span id="cartBadge" class="bg-kolloOrange-500 text-white text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. Hero Section -->
+    <section class="relative overflow-hidden bg-gradient-to-b from-kolloBlue-50/90 via-white to-slate-50 bg-dots-pattern pt-10 pb-16 lg:pt-16 lg:pb-24 border-b border-slate-200/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+                <!-- Hero Copy -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 bg-white border border-kolloBlue-200 text-kolloBlue-700 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider shadow-2xs mb-5">
+                        <span class="w-2 h-2 rounded-full bg-kolloOrange-500 animate-pulse"></span>
+                        26 Digital Titles • Instant Download via Gumroad
+                    </div>
+
+                    <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.4rem] text-slate-900 leading-[1.12] tracking-tight mb-5">
+                        Fun Printable Books, <span class="text-kolloBlue-600">Notebooks</span> &amp; <span class="text-kolloOrange-500">Stories</span> Made to Enjoy
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+                        Explore <strong>26 instant-download digital releases</strong> from <strong>Kollo Mart</strong>—including letter tracing, word search books, coloring &amp; cut-and-paste workbooks, adult cryptograms, notebooks &amp; journals, and sports romance stories.
+                    </p>
+
+                    <!-- Primary CTAs -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 mb-8">
+                        <a href="#products" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-kolloOrange-500 hover:bg-kolloOrange-600 text-white font-bold text-base shadow-lg shadow-kolloOrange-500/25 transition transform hover:-translate-y-0.5 text-center">
+                            Browse All 26 Titles
+                        </a>
+                        <a href="https://kollomart.gumroad.com" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 font-bold text-base shadow-2xs transition text-center">
+                            Visit Gumroad Storefront ↗
+                        </a>
+                    </div>
+
+                    <!-- Trust & Value Indicators -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2.5 text-xs sm:text-sm font-medium text-slate-600">
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-emerald-500 font-bold">✓</span>
+                            <span>Instant Digital Delivery</span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-emerald-500 font-bold">✓</span>
+                            <span>Print at Home or Use Digitally</span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-emerald-500 font-bold">✓</span>
+                            <span>Secure Gumroad Checkout</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Visual Showcase Card -->
+                <div class="lg:col-span-5">
+                    <div class="relative">
+                        <div class="absolute -top-4 -left-4 w-24 h-24 bg-kolloOrange-400/20 rounded-full blur-2xl"></div>
+                        <div class="absolute -bottom-6 -right-6 w-32 h-32 bg-kolloBlue-500/20 rounded-full blur-2xl"></div>
+
+                        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-2xl shadow-kolloBlue-900/10 border border-slate-200/70">
+                            <div class="bg-gradient-to-br from-kolloBlue-600 to-kolloBlue-500 rounded-2xl p-6 text-white relative overflow-hidden mb-6">
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="bg-white/20 backdrop-blur-sm text-xs font-bold px-3 py-1 rounded-full">Kollo Mart Live Catalog</span>
+                                    <span class="bg-kolloOrange-500 text-white text-xs font-extrabold px-2.5 py-1 rounded-lg">26 TITLES</span>
+                                </div>
+                                <h2 class="font-display font-extrabold text-2xl mb-2">Printable Books, Notebooks &amp; Stories</h2>
+                                <p class="text-blue-100 text-sm mb-5">From kids coloring &amp; word search books to executive/student notebooks and sports romance novels.</p>
+
+                                <!-- Mini Visual Icons Grid -->
+                                <div class="grid grid-cols-3 gap-2 text-center">
+                                    <div onclick="filterByCategory('kids'); document.getElementById('products').scrollIntoView({behavior:'smooth'})" class="bg-white/15 hover:bg-white/25 transition cursor-pointer backdrop-blur-sm rounded-xl p-2">
+                                        <div class="text-lg mb-0.5">✏️</div>
+                                        <div class="text-[11px] font-semibold">Kids &amp; Letters</div>
+                                    </div>
+                                    <div onclick="filterByCategory('puzzles'); document.getElementById('products').scrollIntoView({behavior:'smooth'})" class="bg-white/15 hover:bg-white/25 transition cursor-pointer backdrop-blur-sm rounded-xl p-2">
+                                        <div class="text-lg mb-0.5">🧩</div>
+                                        <div class="text-[11px] font-semibold">Word Search</div>
+                                    </div>
+                                    <div onclick="filterByCategory('coloring'); document.getElementById('products').scrollIntoView({behavior:'smooth'})" class="bg-white/15 hover:bg-white/25 transition cursor-pointer backdrop-blur-sm rounded-xl p-2">
+                                        <div class="text-lg mb-0.5">🦕</div>
+                                        <div class="text-[11px] font-semibold">Coloring</div>
+                                    </div>
+                                    <div onclick="filterByCategory('notebooks'); document.getElementById('products').scrollIntoView({behavior:'smooth'})" class="bg-white/15 hover:bg-white/25 transition cursor-pointer backdrop-blur-sm rounded-xl p-2">
+                                        <div class="text-lg mb-0.5">📓</div>
+                                        <div class="text-[11px] font-semibold">Notebooks</div>
+                                    </div>
+                                    <div onclick="filterByCategory('stories'); document.getElementById('products').scrollIntoView({behavior:'smooth'})" class="bg-white/15 hover:bg-white/25 transition cursor-pointer backdrop-blur-sm rounded-xl p-2">
+                                        <div class="text-lg mb-0.5">📖</div>
+                                        <div class="text-[11px] font-semibold">Stories</div>
+                                    </div>
+                                    <div onclick="filterByCategory('adult'); document.getElementById('products').scrollIntoView({behavior:'smooth'})" class="bg-white/15 hover:bg-white/25 transition cursor-pointer backdrop-blur-sm rounded-xl p-2">
+                                        <div class="text-lg mb-0.5">🧠</div>
+                                        <div class="text-[11px] font-semibold">Cryptograms</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <span class="text-xs text-slate-500 block">Starting at just</span>
+                                    <div class="flex items-baseline gap-1.5">
+                                        <span class="font-display font-extrabold text-3xl text-slate-900">$3</span>
+                                        <span class="text-xs font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">Instant Digital</span>
+                                    </div>
+                                </div>
+                                <a href="#products" class="px-5 py-3.5 rounded-xl bg-kolloRed-500 hover:bg-kolloRed-600 text-white font-bold text-sm shadow-md transition flex items-center gap-2">
+                                    <span>Shop All 26</span>
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Category Filter Tabs & Interactive Product Grid -->
+    <section id="products" class="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-10">
+            <span class="text-kolloBlue-600 font-bold text-xs uppercase tracking-widest">Live Gumroad Catalog</span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mt-2 mb-4">26 Instant-Download Books, Notebooks &amp; Stories</h2>
+            <p class="text-slate-600 text-sm sm:text-base">Filter by category, search by topic, inspect cover previews, or checkout directly through Gumroad.</p>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div id="categoryTabs" class="flex flex-wrap items-center justify-center gap-2.5 mb-10">
+            <button onclick="filterByCategory('all')" data-cat="all" class="cat-btn active px-5 py-2.5 rounded-full text-sm font-bold transition cursor-pointer bg-kolloBlue-600 text-white shadow-md">
+                All Products (26)
+            </button>
+            <button onclick="filterByCategory('kids')" data-cat="kids" class="cat-btn px-5 py-2.5 rounded-full text-sm font-semibold transition cursor-pointer bg-white text-slate-700 border border-slate-200 hover:border-kolloBlue-500">
+                ✏️ Kids &amp; Learning (2)
+            </button>
+            <button onclick="filterByCategory('puzzles')" data-cat="puzzles" class="cat-btn px-5 py-2.5 rounded-full text-sm font-semibold transition cursor-pointer bg-white text-slate-700 border border-slate-200 hover:border-kolloBlue-500">
+                🧩 Word Search &amp; Puzzles (8)
+            </button>
+            <button onclick="filterByCategory('coloring')" data-cat="coloring" class="cat-btn px-5 py-2.5 rounded-full text-sm font-semibold transition cursor-pointer bg-white text-slate-700 border border-slate-200 hover:border-kolloBlue-500">
+                🎨 Coloring &amp; Activity (7)
+            </button>
+            <button onclick="filterByCategory('adult')" data-cat="adult" class="cat-btn px-5 py-2.5 rounded-full text-sm font-semibold transition cursor-pointer bg-white text-slate-700 border border-slate-200 hover:border-kolloBlue-500">
+                🧠 Adult Puzzles (1)
+            </button>
+            <button onclick="filterByCategory('notebooks')" data-cat="notebooks" class="cat-btn px-5 py-2.5 rounded-full text-sm font-semibold transition cursor-pointer bg-white text-slate-700 border border-slate-200 hover:border-kolloBlue-500">
+                📓 Notebooks (6)
+            </button>
+            <button onclick="filterByCategory('stories')" data-cat="stories" class="cat-btn px-5 py-2.5 rounded-full text-sm font-semibold transition cursor-pointer bg-white text-slate-700 border border-slate-200 hover:border-kolloBlue-500">
+                📖 Stories (Romance &amp; Sport) (2)
+            </button>
+        </div>
+
+        <!-- Active Filter / Search Status -->
+        <div id="filterStatus" class="hidden flex items-center justify-between bg-slate-100 px-4 py-3 rounded-2xl mb-6 text-sm">
+            <span id="filterStatusText" class="text-slate-700 font-medium">Showing all 26 products</span>
+            <button onclick="resetFilters()" class="text-kolloBlue-600 font-bold hover:underline cursor-pointer">Reset Filters</button>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <!-- Product cards dynamically injected via JavaScript -->
+        </div>
+
+        <!-- Empty Search / Category State -->
+        <div id="emptyState" class="hidden text-center py-14 px-6 bg-white rounded-3xl border border-slate-200">
+            <div id="emptyStateIcon" class="text-4xl mb-3">🔍</div>
+            <h3 id="emptyStateTitle" class="font-display font-bold text-xl text-slate-900 mb-2">No digital products matched your search</h3>
+            <p id="emptyStateDesc" class="text-slate-500 text-sm max-w-lg mx-auto mb-5">Try searching for "School Notebook", "University Notebook", "The Compass", "Mountain Notebook", "Doctor's Notebook", "Free Solo Hearts", or "Word Search".</p>
+            <div id="emptyStateTags" class="hidden flex-wrap items-center justify-center gap-2 mb-6"></div>
+            <button onclick="resetFilters()" class="px-6 py-2.5 rounded-xl bg-kolloBlue-600 text-white font-bold text-sm hover:bg-kolloBlue-700 transition cursor-pointer">Show All 26 Products</button>
+        </div>
+    </section>
+
+    <!-- 5A. 'How It Works' 3-Step Section -->
+    <section id="how-it-works" class="py-16 bg-white border-y border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-kolloOrange-500 font-bold text-xs uppercase tracking-widest">Simple &amp; Instant</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mt-2">How Kollo Mart Works</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-slate-50 rounded-3xl p-7 border border-slate-200/70 text-center">
+                    <div class="w-14 h-14 rounded-2xl bg-kolloBlue-100 text-kolloBlue-700 font-display font-extrabold text-2xl flex items-center justify-center mx-auto mb-5">1</div>
+                    <h3 class="font-display font-bold text-xl text-slate-900 mb-2">Pick Your Title</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">Browse word search puzzles, coloring books, notebooks &amp; journals, or sports romance stories and preview what’s inside.</p>
+                </div>
+
+                <div class="bg-slate-50 rounded-3xl p-7 border border-slate-200/70 text-center">
+                    <div class="w-14 h-14 rounded-2xl bg-kolloOrange-100 text-kolloOrange-600 font-display font-extrabold text-2xl flex items-center justify-center mx-auto mb-5">2</div>
+                    <h3 class="font-display font-bold text-xl text-slate-900 mb-2">Checkout on Gumroad</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">Click any product to launch its direct Gumroad checkout with fast, secure payment processing.</p>
+                </div>
+
+                <div class="bg-slate-50 rounded-3xl p-7 border border-slate-200/70 text-center">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-700 font-display font-extrabold text-2xl flex items-center justify-center mx-auto mb-5">3</div>
+                    <h3 class="font-display font-bold text-xl text-slate-900 mb-2">Download &amp; Enjoy</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">Get immediate access to your digital files right after checkout to print at home or read on your device.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5B. Newsletter / Free Sample & New Release Alerts Banner -->
+    <section class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-gradient-to-r from-kolloBlue-900 via-kolloBlue-800 to-slate-900 rounded-[2rem] p-8 sm:p-12 text-white shadow-xl relative overflow-hidden">
+            <div class="relative z-10 grid lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7">
+                    <span class="inline-block bg-kolloOrange-500 text-white text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full mb-3">New Releases &amp; Updates</span>
+                    <h2 class="font-display font-extrabold text-2xl sm:text-4xl mb-3">Get New Books, Notebooks &amp; Stories From Kollo Mart</h2>
+                    <p class="text-blue-100 text-sm sm:text-base max-w-xl">
+                        Join our list for alerts whenever we launch new puzzle books, coloring &amp; activity workbooks, notebooks, or romance &amp; sport stories on Gumroad.
+                    </p>
+                </div>
+                <div class="lg:col-span-5">
+                    <form onsubmit="handleNewsletterSubmit(event)" class="flex flex-col sm:flex-row gap-3">
+                        <input
+                            type="email"
+                            id="newsletterEmail"
+                            required
+                            placeholder="Enter your email address"
+                            class="flex-1 px-4 py-3.5 rounded-xl bg-white text-slate-900 placeholder-slate-400 text-sm font-medium outline-none focus:ring-4 focus:ring-kolloOrange-400/40"
+                        >
+                        <button type="submit" class="px-6 py-3.5 rounded-xl bg-kolloOrange-500 hover:bg-kolloOrange-600 text-white font-bold text-sm shadow-lg transition cursor-pointer shrink-0">
+                            Notify Me
+                        </button>
+                    </form>
+                    <p id="newsletterMsg" class="text-xs text-blue-200 mt-2.5">Delivered via Gumroad updates. Unsubscribe anytime.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Footer -->
+    <footer class="bg-slate-900 text-slate-300 pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-slate-800">
+
+                <!-- Brand Column -->
+                <div>
+                    <div class="flex items-center gap-2.5 mb-4">
+                        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-kolloBlue-500 to-kolloOrange-500 flex items-center justify-center text-white font-display font-extrabold text-lg">
+                            K
+                        </div>
+                        <span class="font-display font-extrabold text-xl text-white">Kollo <span class="text-kolloOrange-400">Mart</span></span>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed mb-4">
+                        Instant-download printable books, notebooks &amp; journals, activity workbooks, and stories hosted securely through Gumroad.
+                    </p>
+                    <a href="https://kollomart.gumroad.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-kolloOrange-400 hover:text-kolloOrange-300 transition">
+                        <span>kollomart.gumroad.com</span>
+                        <span>↗</span>
+                    </a>
+                </div>
+
+                <!-- Categories -->
+                <div>
+                    <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Catalog</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#products" onclick="filterByCategory('kids')" class="hover:text-white transition">Kids &amp; Letter Tracing</a></li>
+                        <li><a href="#products" onclick="filterByCategory('puzzles')" class="hover:text-white transition">Word Search &amp; Puzzles</a></li>
+                        <li><a href="#products" onclick="filterByCategory('coloring')" class="hover:text-white transition">Coloring &amp; Cut-and-Paste</a></li>
+                        <li><a href="#products" onclick="filterByCategory('notebooks')" class="hover:text-white transition">Notebooks &amp; Journals</a></li>
+                        <li><a href="#products" onclick="filterByCategory('stories')" class="hover:text-white transition">Stories (Romance &amp; Sport)</a></li>
+                        <li><a href="#products" onclick="filterByCategory('adult')" class="hover:text-white transition">Adult Cryptograms</a></li>
+                    </ul>
+                </div>
+
+                <!-- Store Info -->
+                <div>
+                    <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Store Info</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><button onclick="openInfoModal('faq')" class="hover:text-white transition cursor-pointer">Frequently Asked Questions</button></li>
+                        <li><button onclick="openInfoModal('owner')" class="hover:text-white transition cursor-pointer">Owner Setup &amp; Notes</button></li>
+                        <li><button onclick="openInfoModal('terms')" class="hover:text-white transition cursor-pointer">Terms of Use</button></li>
+                        <li><button onclick="openInfoModal('privacy')" class="hover:text-white transition cursor-pointer">Privacy Policy</button></li>
+                    </ul>
+                </div>
+
+                <!-- Support -->
+                <div>
+                    <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Customer Support</h4>
+                    <p class="text-sm text-slate-400 leading-relaxed mb-3">
+                        Need help with a Gumroad order or download link? Reach out anytime.
+                    </p>
+                    <button onclick="openInfoModal('contact')" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold transition cursor-pointer">
+                        Contact Support
+                    </button>
+                </div>
+
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>© <span id="yearSpan">2026</span> Kollo Mart. All rights reserved.</p>
+                <p>Powered by Gumroad Instant Digital Delivery</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Product Preview Modal -->
+    <div id="previewModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+        <div id="previewModalContent" class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl border border-slate-200 animate-modal">
+            <!-- Populated dynamically via JS -->
+        </div>
+    </div>
+
+    <!-- 4. Slide-over Shopping Cart / Bundle Bag Drawer -->
+    <div id="cartOverlay" onclick="toggleCart(false)" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs transition-opacity"></div>
+    <aside id="cartDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+
+        <!-- Cart Header -->
+        <div class="p-6 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+            <div class="flex items-center gap-2.5">
+                <span class="text-xl">🛒</span>
+                <h3 class="font-display font-extrabold text-xl text-slate-900">Your Bundle Bag</h3>
+                <span id="drawerItemCount" class="bg-kolloBlue-100 text-kolloBlue-700 text-xs font-bold px-2.5 py-0.5 rounded-full">0 items</span>
+            </div>
+            <button onclick="toggleCart(false)" class="p-2 rounded-xl text-slate-500 hover:bg-slate-200/70 transition cursor-pointer" aria-label="Close Cart">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Cart Items List -->
+        <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-6 space-y-4">
+            <!-- Cart items rendered dynamically -->
+        </div>
+
+        <!-- Cart Footer (Subtotal + Direct Gumroad Checkout Buttons) -->
+        <div id="cartFooter" class="p-6 border-t border-slate-200 bg-slate-50 space-y-4">
+            <!-- Totals -->
+            <div class="space-y-1.5 text-sm">
+                <div class="flex justify-between text-slate-600">
+                    <span>Selected Titles</span>
+                    <span id="cartItemTitlesCount" class="font-semibold">0</span>
+                </div>
+                <div class="flex justify-between text-slate-600">
+                    <span>Delivery Format</span>
+                    <span class="text-emerald-600 font-semibold">Instant Digital via Gumroad</span>
+                </div>
+                <div class="flex justify-between text-lg font-display font-extrabold text-slate-900 pt-2 border-t border-slate-200">
+                    <span>Estimated Bag Total</span>
+                    <span id="cartTotal">$0.00</span>
+                </div>
+            </div>
+
+            <div id="gumroadBagActions" class="space-y-2.5">
+                <p class="text-[11px] text-slate-500 leading-relaxed">
+                    Each Gumroad product processes its own instant download link securely. Launch any selected product on Gumroad below:
+                </p>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Info / FAQ / Legal / Contact / Owner Setup Modal -->
+    <div id="infoModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+        <div class="bg-white rounded-3xl max-w-xl w-full max-h-[85vh] overflow-y-auto p-6 sm:p-8 shadow-2xl border border-slate-200 animate-modal">
+            <div class="flex items-center justify-between mb-4">
+                <h3 id="infoModalTitle" class="font-display font-extrabold text-2xl text-slate-900">Info</h3>
+                <button onclick="closeInfoModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition cursor-pointer">✕</button>
+            </div>
+            <div id="infoModalBody" class="space-y-4 text-sm text-slate-600 leading-relaxed"></div>
+            <div class="mt-6 pt-4 border-t border-slate-100 text-right">
+                <button onclick="closeInfoModal()" class="px-5 py-2.5 rounded-xl bg-kolloBlue-600 text-white font-bold text-sm hover:bg-kolloBlue-700 transition cursor-pointer">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         JAVASCRIPT APPLICATION LOGIC
+    ====================================================================== -->
+    <script>
+        // Helper to generate clean SVG cover art tailored to Kollo Mart titles
+        function buildCoverSvg(theme) {
+            const covers = {
+                letters: `
+                    <svg viewBox="0 0 400 220" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="400" height="220" fill="#fef3c7"/>
+                        <rect x="24" y="20" width="352" height="180" rx="16" fill="#ffffff" stroke="#f59e0b" stroke-width="3"/>
+                        <rect x="24" y="20" width="352" height="44" rx="14" fill="#0284c7"/>
+                        <text x="200" y="48" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="18">LEARN TO WRITE LETTERS</text>
+                        <line x1="56" y1="105" x2="344" y2="105" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 6"/>
+                        <line x1="56" y1="145" x2="344" y2="145" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 6"/>
+                        <text x="85" y="135" fill="#0284c7" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="42">A</text>
+                        <text x="155" y="135" fill="#ef4444" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="42">B</text>
+                        <text x="225" y="135" fill="#f59e0b" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="42">C</text>
+                        <circle cx="305" cy="122" r="22" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+                        <path d="M297 123L303 129L314 115" stroke="#0284c7" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                    </svg>`,
+                largeWordSearch: `
+                    <svg viewBox="0 0 400 220" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="400" height="220" fill="#0f172a"/>
+                        <rect x="22" y="18" width="356" height="184" rx="16" fill="#1e3a8a" stroke="#60a5fa" stroke-width="2"/>
+                        <text x="200" y="54" text-anchor="middle" fill="#fbbf24" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="22">LARGE PRINT WORD SEARCH</text>
+                        <text x="200" y="76" text-anchor="middle" fill="#dbeafe" font-family="Inter, sans-serif" font-size="12">Easy-to-Read Grids • Relaxing Brain Puzzles</text>
+                        <g transform="translate(95, 92)">
+                            <rect width="210" height="90" rx="10" fill="#ffffff"/>
+                            <rect x="12" y="12" width="186" height="26" rx="6" fill="#fef08a"/>
+                            <text x="105" y="31" text-anchor="middle" fill="#0f172a" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="18" letter-spacing="8">FIND WORDS</text>
+                            <text x="105" y="64" text-anchor="middle" fill="#334155" font-family="monospace" font-weight="700" font-size="16" letter-spacing="6">P U Z Z L E S</text>
+                        </g>
+                    </svg>`,
+                cruise: `
+                    <svg viewBox="0 0 400 220" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="400" height="220" fill="#0c4a6e"/>
+                        <rect y="152" width="400" height="68" fill="#0284c7"/>
+                        <path d="M0 152 Q50 144 100 152 T200 152 T300 152 T400 152" stroke="#7dd3fc" stroke-width="3" fill="none"/>
+                        <text x="200" y="46" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="20">CRUISE VACATION WORD SEARCH</text>
+                        <text x="200" y="68" text-anchor="middle" fill="#bae6fd" font-family="Inter, sans-serif" font-size="12">Ocean Getaway Puzzles for Travelers</text>
+                        <path d="M95 148 L305 148 L282 172 L120 172 Z" fill="#ffffff"/>
+                        <rect x="135" y="124" width="120" height="24" rx="4" fill="#f8fafc"/>
+                        <rect x="155" y="106" width="75" height="18" rx="3" fill="#e0f2fe"/>
+                        <rect x="180" y="90" width="16" height="16" rx="2" fill="#ef4444"/>
+                    </svg>`,
+                forest: `
+                    <svg viewBox="0 0 400 220" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="400" height="220" fill="#ecfdf5"/>
+                        <rect x="24" y="18" width="352" height="184" rx="16" fill="#ffffff" stroke="#10b981" stroke-width="2.5"/>
+                        <text x="200" y="48" text-anchor="middle" fill="#065f46" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="21">FOREST COLORING BOOK</text>
+                        <text x="200" y="68" text-anchor="middle" fill="#047857" font-family="Inter, sans-serif" font-size="12">Printable Woodland Scenes • All Ages</text>
+                        <circle cx="200" cy="134" r="52" fill="#d1fae5" stroke="#059669" stroke-width="2.5"/>
+                        <polygon points="168,155 186,105 204,155" fill="#10b981"/>
+                        <polygon points="202,155 220,112 238,155" fill="#34d399"/>
+                        <circle cx="152" cy="136" r="14" fill="#f59e0b"/>
+                        <circle cx="250" cy="138" r="12" fill="#fb923c"/>
+                    </svg>`,
+                cryptogram: `
+                    <svg viewBox="0 0 400 220" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="400" height="220" fill="#1e293b"/>
+                        <rect x="24" y="18" width="352" height="184" rx="16" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
+                        <text x="200" y="50" text-anchor="middle" fill="#fbbf24" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="19">CRYPTOGRAM PUZZLE BOOK</text>
+                        <text x="200" y="70" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="12">30 Quotes to Decode • Adult Edition</text>
+                        <rect x="54" y="90" width="292" height="86" rx="12" fill="#1e293b" stroke="#475569"/>
+                        <text x="200" y="122" text-anchor="middle" fill="#f8fafc" font-family="monospace" font-weight="700" font-size="16" letter-spacing="4">X Q Z M L  •  R T V B P</text>
+                        <text x="200" y="152" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="14" letter-spacing="4">_ _ _ _ _  •  _ _ _ _ _</text>
+                    </svg>`,
+                colorByNumber: `
+                    <svg viewBox="0 0 400 220" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="400" height="220" fill="#eff6ff"/>
+                        <rect x="24" y="18" width="352" height="184" rx="16" fill="#ffffff" stroke="#0284c7" stroke-width="2.5"/>
+                        <text x="200" y="48" text-anchor="middle" fill="#0369a1" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="21">COLOR BY NUMBER BOOK</text>
+                        <text x="200" y="68" text-anchor="middle" fill="#475569" font-family="Inter, sans-serif" font-size="12">Match Numbers to Colors &amp; Reveal Art</text>
+                        <rect x="75" y="92" width="46" height="32" rx="8" fill="#ef4444"/><text x="98" y="113" text-anchor="middle" fill="#fff" font-weight="800" font-size="14">1</text>
+                        <rect x="131" y="92" width="46" height="32" rx="8" fill="#0284c7"/><text x="154" y="113" text-anchor="middle" fill="#fff" font-weight="800" font-size="14">2</text>
+                        <rect x="187" y="92" width="46" height="32" rx="8" fill="#f59e0b"/><text x="210" y="113" text-anchor="middle" fill="#fff" font-weight="800" font-size="14">3</text>
+                        <rect x="243" y="92" width="46" height="32" rx="8" fill="#10b981"/><text x="266" y="113" text-anchor="middle" fill="#fff" font-weight="800" font-size="14">4</text>
+                        <rect x="75" y="138" width="250" height="44" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+                        <text x="200" y="165" text-anchor="middle" fill="#0f172a" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="13">Guided Numbered Illustrations Ready to Print</text>
+                    </svg>`,
+                travel: `
+                    <svg viewBox="0 0 400 220" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="400" height="220" fill="#fffbeb"/>
+                        <rect x="24" y="18" width="352" height="184" rx="16" fill="#fefce8" stroke="#d97706" stroke-width="2.5"/>
+                        <text x="200" y="48" text-anchor="middle" fill="#92400e" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="20">TRAVEL EXPLORER WORD SEARCH</text>
+                        <text x="200" y="68" text-anchor="middle" fill="#b45309" font-family="Inter, sans-serif" font-size="12">25 World Discovery &amp; Adventure Puzzles</text>
+                        <circle cx="200" cy="132" r="44" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+                        <polygon points="200,96 208,132 200,168 192,132" fill="#ef4444"/>
+                        <polygon points="164,132 200,124 236,132 200,140" fill="#0284c7"/>
+                        <circle cx="200" cy="132" r="6" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+                    </svg>`,
+                cutPaste: `
+                    <svg viewBox="0 0 400 220" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="400" height="220" fill="#fef2f2"/>
+                        <rect x="24" y="18" width="352" height="184" rx="16" fill="#ffffff" stroke="#ef4444" stroke-width="2.5"/>
+                        <text x="200" y="44" text-anchor="middle" fill="#b91c1c" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="17">CUT &amp; PASTE ANIMALS WORKBOOK</text>
+                        <text x="200" y="64" text-anchor="middle" fill="#ef4444" font-family="Inter, sans-serif" font-weight="600" font-size="12">Scissor &amp; Craft Fun for Kids</text>
+                        <rect x="65" y="84" width="270" height="96" rx="12" fill="#fff7ed" stroke="#f97316" stroke-width="2" stroke-dasharray="7 5"/>
+                        <circle cx="135" cy="132" r="26" fill="#38bdf8"/>
+                        <polygon points="200,104 226,158 174,158" fill="#fbbf24"/>
+                        <rect x="250" y="108" width="48" height="48" rx="10" fill="#fb7185"/>
+                    </svg>`,
+                pizza: `
+                    <svg viewBox="0 0 400 220" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="400" height="220" fill="#fef2f2"/>
+                        <rect x="24" y="18" width="352" height="184" rx="16" fill="#dc2626" stroke="#fca5a5" stroke-width="2"/>
+                        <text x="200" y="50" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="21">PIZZA LOVERS WORD SEARCH</text>
+                        <text x="200" y="70" text-anchor="middle" fill="#fecaca" font-family="Inter, sans-serif" font-size="12">Cheesy Slices, Toppings &amp; Foodie Fun</text>
+                        <polygon points="200,86 142,184 258,184" fill="#fbbf24" stroke="#d97706" stroke-width="4" stroke-linejoin="round"/>
+                        <path d="M142 184 Q200 198 258 184" stroke="#b45309" stroke-width="10" stroke-linecap="round" fill="none"/>
+                        <circle cx="195" cy="132" r="9" fill="#ef4444"/>
+                        <circle cx="176" cy="162" r="8" fill="#ef4444"/>
+                        <circle cx="222" cy="160" r="8" fill="#ef4444"/>
+                    </svg>`,
+                healthyFood: `
+                    <svg viewBox="0 0 400 220" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="400" height="220" fill="#f0fdf4"/>
+                        <rect x="24" y="18" width="352" height="184" rx="16" fill="#ffffff" stroke="#22c55e" stroke-width="2.5"/>
+                        <text x="200" y="48" text-anchor="middle" fill="#15803d" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="20">HEALTHY FOOD WORD SEARCH</text>
+                        <text x="200" y="68" text-anchor="middle" fill="#16a34a" font-family="Inter, sans-serif" font-size="12">Fresh Fruits, Veggies &amp; Wellness Family Book</text>
+                        <circle cx="155" cy="134" r="30" fill="#ef4444"/>
+                        <path d="M155 104 Q166 86 180 92" stroke="#16a34a" stroke-width="4" stroke-linecap="round" fill="none"/>
+                        <ellipse cx="242" cy="134" rx="34" ry="22" fill="#22c55e"/>
+                        <line x1="216" y1="134" x2="268" y2="134" stroke="#dcfce7" stroke-width="2.5"/>
+                    </svg>`,
+                camping: `
+                    <svg viewBox="0 0 400 220" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="400" height="220" fill="#064e3b"/>
+                        <rect x="24" y="18" width="352" height="184" rx="16" fill="#065f46" stroke="#34d399" stroke-width="2"/>
+                        <text x="200" y="48" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="19">CAMPING ADVENTURES WORD SEARCH</text>
+                        <text x="200" y="68" text-anchor="middle" fill="#a7f3d0" font-family="Inter, sans-serif" font-size="12">Trail Puzzles, Campfires &amp; Outdoor Fun</text>
+                        <polygon points="150,176 192,102 234,176" fill="#f97316"/>
+                        <polygon points="192,134 176,176 208,176" fill="#431407"/>
+                        <polygon points="264,176 254,148 276,176" fill="#fbbf24"/>
+                    </svg>`,
+                coffee: `
+                    <svg viewBox="0 0 400 220" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="400" height="220" fill="#fef3c7"/>
+                        <rect x="24" y="18" width="352" height="184" rx="16" fill="#451a03" stroke="#d97706" stroke-width="2.5"/>
+                        <text x="200" y="48" text-anchor="middle" fill="#fde68a" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="21">COFFEE LOVERS WORD SEARCH</text>
+                        <text x="200" y="68" text-anchor="middle" fill="#fcd34d" font-family="Inter, sans-serif" font-size="12">Puzzles for Espresso, Latte &amp; Caffeine Fans</text>
+                        <rect x="155" y="114" width="76" height="58" rx="10" fill="#fffbeb"/>
+                        <path d="M231 124 Q252 124 252 142 Q252 160 231 160" stroke="#fffbeb" stroke-width="6" fill="none"/>
+                        <path d="M175 102 Q170 90 178 82" stroke="#fde68a" stroke-width="3" stroke-linecap="round" fill="none"/>
+                        <path d="M205 102 Q200 90 208 82" stroke="#fde68a" stroke-width="3" stroke-linecap="round" fill="none"/>
+                    </svg>`,
+                childrenColoring: `
+                    <svg viewBox="0 0 400 220" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="200" height="220" fill="#e0f2fe"/>
+                        <rect x="200" width="200" height="220" fill="#fafaf9"/>
+                        <line x1="200" y1="0" x2="200" y2="220" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 4"/>
+                        <text x="200" y="38" text-anchor="middle" fill="#0f172a" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="22">COLORING BOOK</text>
+                        <text x="200" y="58" text-anchor="middle" fill="#0284c7" font-family="Inter, sans-serif" font-weight="700" font-size="12">8.5 × 8.5" Printable Pages</text>
+                        <rect x="82" y="122" width="12" height="58" fill="#92400e"/>
+                        <circle cx="88" cy="108" r="32" fill="#4ade80"/>
+                        <rect x="36" y="168" width="128" height="12" rx="4" fill="#d97706"/>
+                        <rect x="306" y="122" width="12" height="58" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+                        <circle cx="312" cy="108" r="32" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+                        <rect x="236" y="168" width="128" height="12" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+                    </svg>`,
+                wordSearchAdventure: `
+                    <svg viewBox="0 0 400 220" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="400" height="220" fill="#f5f5f4"/>
+                        <rect x="24" y="18" width="352" height="184" rx="16" fill="#fafaf9" stroke="#1e3a5f" stroke-width="2.5"/>
+                        <text x="200" y="48" text-anchor="middle" fill="#1e3a5f" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="20">WORD SEARCH ADVENTURE</text>
+                        <text x="200" y="68" text-anchor="middle" fill="#334155" font-family="Inter, sans-serif" font-weight="700" font-size="12">Over 200 Puzzles • Fun for All Ages</text>
+                        <rect x="85" y="82" width="230" height="106" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+                        <text x="200" y="110" text-anchor="middle" fill="#0f172a" font-family="monospace" font-weight="800" font-size="16" letter-spacing="8">B A L E N T H P</text>
+                        <rect x="103" y="94" width="66" height="22" rx="11" fill="none" stroke="#991b1b" stroke-width="2.5"/>
+                        <text x="200" y="140" text-anchor="middle" fill="#0f172a" font-family="monospace" font-weight="800" font-size="16" letter-spacing="8">S T O R Y F U N</text>
+                        <rect x="103" y="124" width="104" height="22" rx="11" fill="none" stroke="#991b1b" stroke-width="2.5"/>
+                        <text x="200" y="170" text-anchor="middle" fill="#0f172a" font-family="monospace" font-weight="800" font-size="16" letter-spacing="8">W O R D G R I D</text>
+                        <rect x="103" y="154" width="84" height="22" rx="11" fill="none" stroke="#991b1b" stroke-width="2.5"/>
+                    </svg>`,
+                spotDifference: `
+                    <svg viewBox="0 0 400 220" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="400" height="220" fill="#fef9c3"/>
+                        <rect x="20" y="18" width="175" height="184" rx="14" fill="#fde047" stroke="#eab308" stroke-width="2.5"/>
+                        <text x="107" y="88" text-anchor="middle" fill="#1e3a8a" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="19">COLOR &amp;</text>
+                        <text x="107" y="112" text-anchor="middle" fill="#1e3a8a" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="19">SPOT THE</text>
+                        <text x="107" y="136" text-anchor="middle" fill="#1e3a8a" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="18">DIFFERENCE</text>
+                        <text x="107" y="160" text-anchor="middle" fill="#065f46" font-family="Inter, sans-serif" font-weight="700" font-size="11">Find the Differences</text>
+                        <rect x="208" y="22" width="170" height="82" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+                        <circle cx="242" cy="52" r="14" fill="#22c55e"/>
+                        <polygon points="315,36 330,52 315,68 300,52" fill="#f97316"/>
+                        <rect x="226" y="76" width="134" height="14" rx="4" fill="#3b82f6"/>
+                        <rect x="208" y="116" width="170" height="82" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+                        <circle cx="242" cy="146" r="14" fill="#22c55e"/>
+                        <polygon points="315,130 330,146 315,162 300,146" fill="#06b6d4"/>
+                        <circle cx="315" cy="146" r="20" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="4 3"/>
+                        <rect x="226" y="170" width="134" height="14" rx="4" fill="#3b82f6"/>
+                    </svg>`,
+                alphabetLearn: `
+                    <svg viewBox="0 0 400 220" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="400" height="220" fill="#fef3c7"/>
+                        <path d="M0 0 H400 V58 Q200 76 0 58 Z" fill="#0284c7"/>
+                        <text x="200" y="30" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="17">ABC COLORING &amp; LEARN</text>
+                        <text x="200" y="50" text-anchor="middle" fill="#e0f2fe" font-family="Inter, sans-serif" font-weight="700" font-size="12">Trace, Color &amp; Match A–Z</text>
+                        <rect x="44" y="88" width="64" height="64" rx="14" fill="#ef4444" stroke="#ffffff" stroke-width="3"/>
+                        <text x="76" y="131" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="34">A</text>
+                        <rect x="122" y="88" width="64" height="64" rx="14" fill="#3b82f6" stroke="#ffffff" stroke-width="3"/>
+                        <text x="154" y="131" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="34">B</text>
+                        <rect x="200" y="88" width="64" height="64" rx="14" fill="#10b981" stroke="#ffffff" stroke-width="3"/>
+                        <text x="232" y="131" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="34">C</text>
+                        <rect x="278" y="88" width="78" height="64" rx="14" fill="#f59e0b" stroke="#ffffff" stroke-width="3"/>
+                        <text x="317" y="128" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="26">A–Z</text>
+                        <rect x="75" y="168" width="250" height="28" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+                        <text x="200" y="186" text-anchor="middle" fill="#0f172a" font-family="Inter, sans-serif" font-weight="700" font-size="11">Printable Early Learning &amp; Coloring Workbook</text>
+                    </svg>`,
+                dinosaurColoring: `
+                    <svg viewBox="0 0 400 220" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="400" height="220" fill="#e0f2fe"/>
+                        <rect y="162" width="400" height="58" fill="#86efac"/>
+                        <text x="200" y="34" text-anchor="middle" fill="#0f172a" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="16">MY DINOSAUR COLORING BOOK</text>
+                        <rect x="92" y="42" width="216" height="20" rx="10" fill="#fb923c"/>
+                        <text x="200" y="56" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="800" font-size="10">CUTE DINOSAURS • AGES 3–9</text>
+                        <polygon points="248,162 292,86 336,162" fill="#78716c"/>
+                        <circle cx="292" cy="78" r="10" fill="#e2e8f0"/>
+                        <ellipse cx="145" cy="144" rx="36" ry="22" fill="#4ade80" stroke="#15803d" stroke-width="2.5"/>
+                        <rect x="160" y="96" width="16" height="44" rx="8" fill="#4ade80" stroke="#15803d" stroke-width="2.5"/>
+                        <circle cx="172" cy="94" r="15" fill="#4ade80" stroke="#15803d" stroke-width="2.5"/>
+                        <circle cx="177" cy="91" r="3" fill="#0f172a"/>
+                        <rect x="122" y="158" width="10" height="18" rx="4" fill="#22c55e"/>
+                        <rect x="156" y="158" width="10" height="18" rx="4" fill="#22c55e"/>
+                        <ellipse cx="222" cy="154" rx="18" ry="22" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                        <circle cx="222" cy="134" r="10" fill="#4ade80" stroke="#15803d" stroke-width="2"/>
+                    </svg>`,
+                arabicKidsColoring: `
+                    <svg viewBox="0 0 400 220" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="400" height="220" fill="#bae6fd"/>
+                        <rect y="150" width="400" height="70" fill="#86efac"/>
+                        <circle cx="348" cy="36" r="22" fill="#fde047" stroke="#f59e0b" stroke-width="2.5"/>
+                        <rect x="44" y="16" width="312" height="58" rx="16" fill="#ffffff" stroke="#0284c7" stroke-width="2.5"/>
+                        <text x="200" y="44" text-anchor="middle" fill="#0369a1" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="20">كتاب تلوين للأطفال</text>
+                        <text x="200" y="64" text-anchor="middle" fill="#db2777" font-family="Inter, sans-serif" font-weight="700" font-size="11">COLORING BOOK FOR CHILDREN • 30 PAGES</text>
+                        <circle cx="132" cy="132" r="24" fill="#fbbf24" stroke="#b45309" stroke-width="2"/>
+                        <circle cx="132" cy="132" r="16" fill="#fde68a"/>
+                        <circle cx="204" cy="136" r="22" fill="#93c5fd" stroke="#1d4ed8" stroke-width="2"/>
+                        <rect x="266" y="102" width="16" height="54" rx="8" fill="#facc15" stroke="#ca8a04" stroke-width="2"/>
+                        <circle cx="274" cy="98" r="13" fill="#facc15" stroke="#ca8a04" stroke-width="2"/>
+                        <rect x="115" y="182" width="170" height="24" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+                        <text x="200" y="198" text-anchor="middle" fill="#0f172a" font-family="Inter, sans-serif" font-weight="700" font-size="11">30 صفحة للتلوين • Printable PDF</text>
+                    </svg>`,
+                freeSoloHearts: `
+                    <svg viewBox="0 0 400 220" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="sunsetClimb" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#3b2645"/>
+                                <stop offset="52%" stop-color="#c25949"/>
+                                <stop offset="100%" stop-color="#f59e0b"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="400" height="220" fill="url(#sunsetClimb)"/>
+                        <circle cx="135" cy="145" r="24" fill="#fde68a" opacity="0.85"/>
+                        <polygon points="0,220 75,168 155,195 235,220" fill="#291d33"/>
+                        <polygon points="245,220 315,75 400,0 400,220" fill="#1c1424"/>
+                        <circle cx="288" cy="116" r="6" fill="#0f0a14"/>
+                        <line x1="288" y1="122" x2="282" y2="148" stroke="#0f0a14" stroke-width="4" stroke-linecap="round"/>
+                        <line x1="286" y1="128" x2="262" y2="148" stroke="#0f0a14" stroke-width="3" stroke-linecap="round"/>
+                        <circle cx="236" cy="152" r="6" fill="#0f0a14"/>
+                        <line x1="236" y1="158" x2="232" y2="186" stroke="#0f0a14" stroke-width="4" stroke-linecap="round"/>
+                        <line x1="238" y1="164" x2="262" y2="148" stroke="#0f0a14" stroke-width="3" stroke-linecap="round"/>
+                        <text x="200" y="38" text-anchor="middle" fill="#fef3c7" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="23" letter-spacing="1.5">FREE SOLO HEARTS</text>
+                        <line x1="95" y1="48" x2="305" y2="48" stroke="#fbbf24" stroke-width="1.2"/>
+                        <text x="200" y="65" text-anchor="middle" fill="#fde68a" font-family="Inter, sans-serif" font-style="italic" font-weight="600" font-size="11.5">A Second-Chance Sports Romance</text>
+                        <text x="200" y="204" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="12">By Ehab Hosney</text>
+                    </svg>`,
+                eightSeconds: `
+                    <svg viewBox="0 0 400 220" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="rodeoGlow" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#9a3412"/>
+                                <stop offset="55%" stop-color="#ea580c"/>
+                                <stop offset="100%" stop-color="#f97316"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="400" height="220" fill="url(#rodeoGlow)"/>
+                        <circle cx="165" cy="145" r="78" fill="#fdba74" opacity="0.35"/>
+                        <line x1="0" y1="186" x2="290" y2="176" stroke="#7c2d12" stroke-width="2.5"/>
+                        <line x1="0" y1="196" x2="290" y2="188" stroke="#7c2d12" stroke-width="2"/>
+                        <ellipse cx="145" cy="158" rx="34" ry="18" transform="rotate(-22 145 158)" fill="#1c0a04"/>
+                        <circle cx="174" cy="152" r="14" fill="#1c0a04"/>
+                        <path d="M180 142 Q194 134 196 146" stroke="#1c0a04" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                        <path d="M168 140 Q182 130 186 142" stroke="#1c0a04" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                        <line x1="120" y1="168" x2="104" y2="196" stroke="#1c0a04" stroke-width="5" stroke-linecap="round"/>
+                        <line x1="166" y1="166" x2="184" y2="198" stroke="#1c0a04" stroke-width="5" stroke-linecap="round"/>
+                        <circle cx="136" cy="112" r="7" fill="#1c0a04"/>
+                        <ellipse cx="136" cy="107" rx="15" ry="3.5" fill="#1c0a04"/>
+                        <line x1="136" y1="119" x2="142" y2="144" stroke="#1c0a04" stroke-width="6" stroke-linecap="round"/>
+                        <line x1="134" y1="124" x2="114" y2="104" stroke="#1c0a04" stroke-width="3.5" stroke-linecap="round"/>
+                        <circle cx="322" cy="126" r="18" fill="#431407" opacity="0.88"/>
+                        <path d="M294 220 Q298 156 322 150 Q346 156 356 220 Z" fill="#431407" opacity="0.88"/>
+                        <text x="200" y="38" text-anchor="middle" fill="#fef3c7" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="25" letter-spacing="2">EIGHT SECONDS</text>
+                        <text x="200" y="60" text-anchor="middle" fill="#fde68a" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="11.5" letter-spacing="1.5">A SPORTS ROMANCE NOVEL</text>
+                        <text x="155" y="206" text-anchor="middle" fill="#fef3c7" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="10.5" letter-spacing="2">A NOVEL</text>
+                    </svg>`,
+                officeNotebook: `
+                    <svg viewBox="0 0 400 220" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="400" height="220" fill="#132a46"/>
+                        <rect x="0" y="0" width="145" height="220" fill="#1e3a5f"/>
+                        <rect x="18" y="42" width="22" height="128" fill="#334e68"/>
+                        <rect x="46" y="24" width="28" height="146" fill="#486581"/>
+                        <rect x="80" y="54" width="24" height="116" fill="#334e68"/>
+                        <rect x="110" y="34" width="20" height="136" fill="#627d98"/>
+                        <polygon points="0,170 400,170 400,220 0,220" fill="#7c4a2d"/>
+                        <polygon points="150,170 250,170 275,220 125,220" fill="#102a43" stroke="#d97706" stroke-width="2.5"/>
+                        <rect x="145" y="0" width="22" height="220" fill="#0f233c" stroke="#334e68" stroke-width="1"/>
+                        <text x="156" y="110" text-anchor="middle" fill="#fbbf24" font-family="Inter, sans-serif" font-weight="700" font-size="9" transform="rotate(-90 156 110)">OFFICE NOTEBOOK</text>
+                        <text x="284" y="64" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="21">Business &amp;</text>
+                        <text x="284" y="90" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="21">Office Notebook</text>
+                        <rect x="224" y="106" width="120" height="24" rx="12" fill="#d97706"/>
+                        <text x="284" y="122" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="800" font-size="11">100 LINED PAGES</text>
+                    </svg>`,
+                doctorNotebook: `
+                    <svg viewBox="0 0 400 220" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="400" height="220" fill="#0c2d57"/>
+                        <rect x="0" y="0" width="150" height="220" fill="#e0f2fe"/>
+                        <text x="75" y="64" text-anchor="middle" fill="#0c2d57" font-family="Plus Jakarta Sans, sans-serif" font-style="italic" font-weight="700" font-size="11">Dedicated to all Doctors</text>
+                        <path d="M24 94 H54 L62 80 L70 108 L78 88 L84 94 H126" stroke="#0284c7" stroke-width="2" fill="none" stroke-linecap="round"/>
+                        <path d="M0 156 Q75 138 150 162 L150 220 L0 220 Z" fill="#0c2d57"/>
+                        <text x="22" y="182" fill="#e0f2fe" font-family="Inter, sans-serif" font-size="8.5">✓ Take Notes</text>
+                        <text x="22" y="196" fill="#e0f2fe" font-family="Inter, sans-serif" font-size="8.5">✓ Manage Schedule</text>
+                        <text x="22" y="210" fill="#e0f2fe" font-family="Inter, sans-serif" font-size="8.5">✓ Track Progress</text>
+                        <rect x="150" y="0" width="18" height="220" fill="#08203e" stroke="#38bdf8" stroke-width="0.8"/>
+                        <text x="159" y="110" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="8.5" transform="rotate(-90 159 110)">Doctor's Notebook</text>
+                        <rect x="168" y="102" width="232" height="118" fill="#bae6fd"/>
+                        <rect x="225" y="124" width="118" height="62" rx="6" fill="#ffffff" stroke="#0284c7" stroke-width="2"/>
+                        <rect x="278" y="132" width="12" height="4" fill="#0284c7"/>
+                        <rect x="282" y="128" width="4" height="12" fill="#0284c7"/>
+                        <path d="M168 184 Q284 212 400 178 L400 220 L168 220 Z" fill="#0c2d57"/>
+                        <text x="288" y="42" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-style="italic" font-weight="800" font-size="25">Doctor's</text>
+                        <text x="288" y="68" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="23">Notebook</text>
+                        <text x="288" y="86" text-anchor="middle" fill="#bae6fd" font-family="Inter, sans-serif" font-weight="600" font-size="10">Plan • Record • Achieve</text>
+                        <text x="334" y="206" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="9">100 Writing Pages • 8.5 × 11"</text>
+                    </svg>`,
+                mountainNotebook: `
+                    <svg viewBox="0 0 400 220" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="400" height="220" fill="#3b2618"/>
+                        <rect x="14" y="14" width="142" height="192" rx="8" fill="none" stroke="#d4a359" stroke-width="1.2"/>
+                        <rect x="186" y="14" width="200" height="192" rx="8" fill="none" stroke="#d4a359" stroke-width="1.2"/>
+                        <polygon points="68,62 82,42 96,62" fill="none" stroke="#d4a359" stroke-width="1.5"/>
+                        <polygon points="84,62 94,48 104,62" fill="none" stroke="#d4a359" stroke-width="1.5"/>
+                        <ellipse cx="85" cy="108" rx="54" ry="34" fill="none" stroke="#d4a359" stroke-width="0.6" opacity="0.45"/>
+                        <ellipse cx="85" cy="108" rx="44" ry="26" fill="none" stroke="#d4a359" stroke-width="0.6" opacity="0.45"/>
+                        <text x="85" y="92" text-anchor="middle" fill="#e6c280" font-family="Plus Jakarta Sans, sans-serif" font-style="italic" font-weight="600" font-size="7.5">Every summit begins with a single step.</text>
+                        <text x="85" y="192" text-anchor="middle" fill="#d4a359" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="7.5" letter-spacing="1.5">THE MOUNTAIN</text>
+                        <rect x="163" y="0" width="16" height="220" fill="#2b1b11" stroke="#6b442a" stroke-width="0.8"/>
+                        <text x="171" y="110" text-anchor="middle" fill="#d4a359" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="7.5" letter-spacing="1.5" transform="rotate(-90 171 110)">THE MOUNTAIN</text>
+                        <path d="M224 134 V86 A62 62 0 0 1 348 86 V134 Z" fill="#6b4226" stroke="#d4a359" stroke-width="1.5"/>
+                        <circle cx="304" cy="64" r="11" fill="#e6c280"/>
+                        <polygon points="224,134 256,74 288,134" fill="#4a2e1b" stroke="#d4a359" stroke-width="1"/>
+                        <polygon points="258,134 294,46 330,134" fill="#5c3921" stroke="#d4a359" stroke-width="1.2"/>
+                        <polygon points="298,134 326,70 348,134" fill="#3d2516" stroke="#d4a359" stroke-width="1"/>
+                        <rect x="224" y="120" width="124" height="14" fill="#23150c"/>
+                        <polygon points="234,134 239,116 244,134" fill="#d4a359"/>
+                        <polygon points="252,134 258,114 264,134" fill="#d4a359"/>
+                        <polygon points="274,134 280,115 286,134" fill="#d4a359"/>
+                        <polygon points="296,134 302,114 308,134" fill="#d4a359"/>
+                        <polygon points="318,134 324,116 330,134" fill="#d4a359"/>
+                        <text x="286" y="158" text-anchor="middle" fill="#e6c280" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="16" letter-spacing="1.5">THE MOUNTAIN</text>
+                        <text x="286" y="175" text-anchor="middle" fill="#d4a359" font-family="Inter, sans-serif" font-weight="700" font-size="9" letter-spacing="2.5">RISE ABOVE</text>
+                        <text x="286" y="194" text-anchor="middle" fill="#c79b52" font-family="Inter, sans-serif" font-weight="600" font-size="6.8" letter-spacing="1">A JOURNAL FOR GOALS &amp; PERSONAL GROWTH</text>
+                    </svg>`,
+                compassNotebook: `
+                    <svg viewBox="0 0 400 220" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="400" height="220" fill="#4a2e1b"/>
+                        <rect x="12" y="12" width="146" height="196" rx="8" fill="none" stroke="#d4a359" stroke-width="1.2" stroke-dasharray="4 2"/>
+                        <rect x="184" y="12" width="204" height="196" rx="8" fill="none" stroke="#d4a359" stroke-width="1.2" stroke-dasharray="4 2"/>
+                        <ellipse cx="75" cy="95" rx="58" ry="42" fill="none" stroke="#d4a359" stroke-width="0.5" opacity="0.28"/>
+                        <ellipse cx="295" cy="105" rx="76" ry="58" fill="none" stroke="#d4a359" stroke-width="0.5" opacity="0.28"/>
+                        <circle cx="85" cy="76" r="26" fill="none" stroke="#d4a359" stroke-width="1.5"/>
+                        <circle cx="85" cy="76" r="22" fill="none" stroke="#d4a359" stroke-width="0.8"/>
+                        <polygon points="85,54 89,76 85,98 81,76" fill="#e6c280"/>
+                        <polygon points="63,76 85,72 107,76 85,80" fill="#d4a359"/>
+                        <text x="85" y="126" text-anchor="middle" fill="#e6c280" font-family="Plus Jakarta Sans, sans-serif" font-style="italic" font-weight="600" font-size="7.5">Every journey begins with a single line.</text>
+                        <text x="85" y="152" text-anchor="middle" fill="#d4a359" font-family="Inter, sans-serif" font-weight="600" font-size="6.2" letter-spacing="1.2">PLAN • REFLECT • CREATE</text>
+                        <text x="85" y="166" text-anchor="middle" fill="#c79b52" font-family="Inter, sans-serif" font-weight="600" font-size="6" letter-spacing="1">256 LINED PAGES • 8.5 × 11 IN</text>
+                        <rect x="163" y="0" width="16" height="220" fill="#362012" stroke="#6b442a" stroke-width="0.8"/>
+                        <circle cx="171" cy="24" r="5" fill="none" stroke="#d4a359" stroke-width="1"/>
+                        <text x="171" y="116" text-anchor="middle" fill="#d4a359" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="7.5" letter-spacing="1.5" transform="rotate(-90 171 116)">THE COMPASS</text>
+                        <circle cx="286" cy="88" r="46" fill="none" stroke="#d4a359" stroke-width="2"/>
+                        <circle cx="286" cy="88" r="40" fill="none" stroke="#e6c280" stroke-width="1"/>
+                        <text x="286" y="47" text-anchor="middle" fill="#e6c280" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="7">N</text>
+                        <text x="286" y="133" text-anchor="middle" fill="#e6c280" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="7">S</text>
+                        <text x="242" y="91" text-anchor="middle" fill="#e6c280" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="7">W</text>
+                        <text x="330" y="91" text-anchor="middle" fill="#e6c280" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="7">E</text>
+                        <polygon points="286,50 293,88 286,126 279,88" fill="#e6c280"/>
+                        <polygon points="248,88 286,81 324,88 286,95" fill="#d4a359"/>
+                        <polygon points="264,66 286,83 308,110 286,93" fill="#b8863b"/>
+                        <polygon points="308,66 291,88 264,110 281,88" fill="#b8863b"/>
+                        <circle cx="286" cy="88" r="4.5" fill="#4a2e1b" stroke="#e6c280" stroke-width="1.5"/>
+                        <text x="286" y="164" text-anchor="middle" fill="#e6c280" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="16" letter-spacing="2">THE COMPASS</text>
+                        <line x1="226" y1="172" x2="346" y2="172" stroke="#d4a359" stroke-width="1"/>
+                        <text x="286" y="188" text-anchor="middle" fill="#d4a359" font-family="Inter, sans-serif" font-weight="700" font-size="8.2" letter-spacing="2.2">FIND YOUR DIRECTION</text>
+                    </svg>`,
+                universityNotebook: `
+                    <svg viewBox="0 0 400 220" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="0" y="0" width="194" height="220" fill="#d6c7b2"/>
+                        <rect x="0" y="156" width="194" height="64" fill="#a89f91"/>
+                        <rect x="134" y="24" width="60" height="132" fill="#c7b299"/>
+                        <rect x="148" y="42" width="12" height="96" fill="#9c866c"/>
+                        <rect x="172" y="42" width="12" height="96" fill="#9c866c"/>
+                        <circle cx="96" cy="116" r="8" fill="#5c3a21"/>
+                        <path d="M84 126 Q96 124 108 126 L112 184 L80 184 Z" fill="#b45309"/>
+                        <rect x="194" y="0" width="10" height="220" fill="#e7e5e4"/>
+                        <rect x="204" y="0" width="196" height="220" fill="#cfc5b4"/>
+                        <rect x="256" y="34" width="92" height="118" rx="46" fill="#3b2618"/>
+                        <rect x="272" y="52" width="60" height="100" fill="#5c3a21"/>
+                        <polygon points="204,152 400,152 400,166 204,166" fill="#b8afa0"/>
+                        <polygon points="204,166 400,166 400,182 204,182" fill="#a39a8b"/>
+                        <polygon points="204,182 400,182 400,220 204,220" fill="#8f8678"/>
+                        <circle cx="288" cy="104" r="6.5" fill="#1e293b"/>
+                        <rect x="278" y="112" width="20" height="32" rx="5" fill="#cbd5e1"/>
+                        <rect x="281" y="115" width="14" height="22" rx="4" fill="#1e3a8a"/>
+                        <circle cx="326" cy="108" r="6" fill="#334155"/>
+                        <rect x="318" y="115" width="16" height="28" rx="4" fill="#a8a29e"/>
+                        <text x="302" y="34" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="18.5">University Notebook</text>
+                        <text x="302" y="204" text-anchor="middle" fill="#0f172a" font-family="Plus Jakarta Sans, sans-serif" font-style="italic" font-weight="800" font-size="14.5">Academic Notes</text>
+                    </svg>`,
+                schoolNotebook: `
+                    <svg viewBox="0 0 400 220" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="400" height="220" fill="#f8fafc"/>
+                        <rect x="8" y="10" width="184" height="200" rx="6" fill="#f5efe2" stroke="#1d4ed8" stroke-width="2"/>
+                        <rect x="64" y="10" width="128" height="172" fill="#1d4ed8"/>
+                        <rect x="64" y="72" width="42" height="32" fill="#f59e0b"/>
+                        <rect x="64" y="104" width="42" height="44" fill="#0d9488"/>
+                        <rect x="64" y="148" width="42" height="34" fill="#fb7185"/>
+                        <rect x="116" y="54" width="48" height="78" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+                        <line x1="124" y1="74" x2="156" y2="74" stroke="#94a3b8" stroke-width="1.5"/>
+                        <line x1="124" y1="86" x2="156" y2="86" stroke="#94a3b8" stroke-width="1.5"/>
+                        <line x1="124" y1="98" x2="156" y2="98" stroke="#94a3b8" stroke-width="1.5"/>
+                        <text x="38" y="114" text-anchor="middle" fill="#0f172a" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="15">Notes</text>
+                        <circle cx="32" cy="144" r="4" fill="#0d9488"/>
+                        <circle cx="52" cy="158" r="4" fill="#e11d48"/>
+                        <circle cx="32" cy="172" r="4" fill="#f59e0b"/>
+                        <rect x="193" y="8" width="14" height="204" rx="4" fill="#334155"/>
+                        <rect x="208" y="10" width="184" height="200" rx="6" fill="#f5efe2" stroke="#cbd5e1" stroke-width="1.5"/>
+                        <rect x="254" y="28" width="126" height="76" rx="14" fill="#1d4ed8"/>
+                        <text x="317" y="56" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="18">School</text>
+                        <text x="317" y="78" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="18">Notebook</text>
+                        <text x="296" y="96" text-anchor="middle" fill="#dbeafe" font-family="Inter, sans-serif" font-weight="600" font-size="8.5">Grades</text>
+                        <circle cx="324" cy="93" r="6.5" fill="#fef08a"/>
+                        <line x1="214" y1="164" x2="264" y2="114" stroke="#1d4ed8" stroke-width="7" stroke-linecap="round"/>
+                        <line x1="214" y1="178" x2="272" y2="120" stroke="#f59e0b" stroke-width="7" stroke-linecap="round"/>
+                        <line x1="214" y1="192" x2="280" y2="126" stroke="#0d9488" stroke-width="7" stroke-linecap="round"/>
+                        <line x1="224" y1="198" x2="286" y2="136" stroke="#fb7185" stroke-width="7" stroke-linecap="round"/>
+                        <polygon points="244,198 312,130 332,150 264,198" fill="#e2e8f0" stroke="#64748b" stroke-width="1"/>
+                    </svg>`
+            };
+            return covers[theme] || covers.letters;
+        }
+
+        // 1. All 26 Kollo Mart Products with Exact Titles, Prices & Gumroad Links
+        const products = [
+            {
+                id: 1,
+                title: "Learn to Write Letters",
+                category: "kids",
+                categoryLabel: "Kids & Learning",
+                price: 6,
+                rating: 4.9,
+                reviews: 148,
+                badge: "KIDS & LEARNING",
+                badgeColor: "bg-kolloBlue-600",
+                gumroadUrl: "https://kollomart.gumroad.com/l/mkgujb",
+                pendingUrl: false,
+                coverSvg: buildCoverSvg("letters"),
+                fileFormat: "Printable PDF Workbook",
+                shortDesc: "Guided handwriting practice sheets helping early learners trace and master letters cleanly.",
+                whatsInside: [
+                    "Step-by-step letter tracing lines for early learners",
+                    "Printable PDF ready for home or classroom use",
+                    "Builds fine motor control and early writing confidence"
+                ],
+                samplePreview: "Ideal for preschoolers and early writers practicing uppercase and lowercase letter shapes."
+            },
+            {
+                id: 2,
+                title: "Large Print Word Search",
+                category: "puzzles",
+                categoryLabel: "Word Search & Puzzles",
+                price: 6,
+                rating: 4.9,
+                reviews: 192,
+                badge: "LARGE PRINT",
+                badgeColor: "bg-indigo-600",
+                gumroadUrl: "https://kollomart.gumroad.com/l/bblay",
+                pendingUrl: false,
+                coverSvg: buildCoverSvg("largeWordSearch"),
+                fileFormat: "Printable PDF Puzzle Book",
+                shortDesc: "Clear, large-font word search grids designed for comfortable reading and stress-free puzzling.",
+                whatsInside: [
+                    "Large, easy-to-read letters and word lists",
+                    "Printable PDF format for home printing or tablets",
+                    "Great for relaxation, travel, and daily brain exercise"
+                ],
+                samplePreview: "High-contrast grids crafted so you never have to squint while hunting for hidden words."
+            },
+            {
+                id: 3,
+                title: "Cruise Vacation Word Search Book",
+                category: "puzzles",
+                categoryLabel: "Word Search & Puzzles",
+                price: 5,
+                rating: 4.8,
+                reviews: 114,
+                badge: "TRAVEL & CRUISE",
+                badgeColor: "bg-kolloBlue-500",
+                gumroadUrl: "https://kollomart.gumroad.com/l/mfbwqr",
+                pendingUrl: false,
+                coverSvg: buildCoverSvg("cruise"),
+                fileFormat: "Printable PDF Puzzle Book",
+                shortDesc: "Fun ocean and cruise-themed word search puzzles to enjoy on ship decks, flights, or beaches.",
+                whatsInside: [
+                    "Cruise ship, port, and vacation-themed word puzzles",
+                    "Instant PDF download—print before your trip",
+                    "Fun screen-free entertainment for solo or family travel"
+                ],
+                samplePreview: "Pack along for sea days, lounge chairs, and airport waiting areas."
+            },
+            {
+                id: 4,
+                title: "Forest Coloring Book",
+                category: "coloring",
+                categoryLabel: "Coloring & Activity",
+                price: 5,
+                rating: 5.0,
+                reviews: 206,
+                badge: "COLORING & ACTIVITY",
+                badgeColor: "bg-emerald-600",
+                gumroadUrl: "https://kollomart.gumroad.com/l/upupat",
+                pendingUrl: false,
+                coverSvg: buildCoverSvg("forest"),
+                fileFormat: "Printable PDF Coloring Book",
+                shortDesc: "Peaceful woodland and forest scenes ready to print and color with pencils, crayons, or markers.",
+                whatsInside: [
+                    "Nature & woodland scenes for relaxing coloring sessions",
+                    "High-resolution printable PDF pages",
+                    "Reprint your favorite pages anytime"
+                ],
+                samplePreview: "Features charming forest nature motifs designed for calm, creative coloring."
+            },
+            {
+                id: 5,
+                title: "Cryptogram Puzzle Book for Adults",
+                category: "adult",
+                categoryLabel: "Adult Puzzles",
+                price: 6,
+                rating: 4.9,
+                reviews: 131,
+                badge: "ADULT PUZZLES",
+                badgeColor: "bg-slate-800",
+                gumroadUrl: "https://kollomart.gumroad.com/l/drzwxr",
+                pendingUrl: false,
+                coverSvg: buildCoverSvg("cryptogram"),
+                fileFormat: "Printable PDF Puzzle Book",
+                shortDesc: "30 inspirational and humorous quotes to decode—engaging cipher puzzles built for adults.",
+                whatsInside: [
+                    "30 quote cryptograms mixing inspiration and humor",
+                    "Printable PDF pages with solution keys",
+                    "Sharpens pattern recognition and logic skills"
+                ],
+                samplePreview: "Crack coded quotes piece by piece with satisfying 'aha!' moments on every page."
+            },
+            {
+                id: 6,
+                title: "Color by Number Book",
+                category: "coloring",
+                categoryLabel: "Coloring & Activity",
+                price: 6,
+                rating: 4.9,
+                reviews: 167,
+                badge: "COLOR BY NUMBER",
+                badgeColor: "bg-kolloOrange-500",
+                gumroadUrl: "https://kollomart.gumroad.com/l/hkluh",
+                pendingUrl: false,
+                coverSvg: buildCoverSvg("colorByNumber"),
+                fileFormat: "Printable PDF Activity Book",
+                shortDesc: "Guided number-coded illustrations that make coloring simple, structured, and rewarding.",
+                whatsInside: [
+                    "Numbered art pages for guided coloring fun",
+                    "Instant printable PDF download",
+                    "Great for kids and relaxing creative breaks"
+                ],
+                samplePreview: "Follow the numbers to bring playful illustrations to life at your own pace."
+            },
+            {
+                id: 7,
+                title: "Travel Explorer Word Search",
+                category: "puzzles",
+                categoryLabel: "Word Search & Puzzles",
+                price: 5,
+                rating: 4.8,
+                reviews: 109,
+                badge: "WORD SEARCH",
+                badgeColor: "bg-amber-600",
+                gumroadUrl: "https://kollomart.gumroad.com/l/qeakf",
+                pendingUrl: false,
+                coverSvg: buildCoverSvg("travel"),
+                fileFormat: "Printable PDF Puzzle Book",
+                shortDesc: "25 world-themed word search puzzles to discover words inspired by global travel and exploration.",
+                whatsInside: [
+                    "25 travel & world exploration word search puzzles",
+                    "Clean printable PDF format",
+                    "Ideal for road trips, classrooms, and curious minds"
+                ],
+                samplePreview: "Explore global travel themes through 25 engaging word hunt grids."
+            },
+            {
+                id: 8,
+                title: "Little Scissors, Big Imagination: A Cut & Paste Animals Workbook",
+                category: "coloring",
+                categoryLabel: "Coloring & Activity",
+                price: 8,
+                rating: 5.0,
+                reviews: 178,
+                badge: "CUT & PASTE",
+                badgeColor: "bg-kolloRed-500",
+                gumroadUrl: "https://kollomart.gumroad.com/l/orysoe",
+                pendingUrl: false,
+                coverSvg: buildCoverSvg("cutPaste"),
+                fileFormat: "Printable PDF Workbook",
+                shortDesc: "Hands-on animal cut-and-paste craft workbook that builds scissor skills and creative imagination.",
+                whatsInside: [
+                    "Animal cut-and-paste craft pages for hands-on play",
+                    "Supports scissor coordination and creativity",
+                    "Instant printable PDF download"
+                ],
+                samplePreview: "Kids cut, arrange, and paste animal elements to create their own playful scenes."
+            },
+            {
+                id: 9,
+                title: "Pizza Lovers Word Search",
+                category: "puzzles",
+                categoryLabel: "Word Search & Puzzles",
+                price: 5,
+                rating: 4.8,
+                reviews: 94,
+                badge: "FOODIE FAVORITE",
+                badgeColor: "bg-red-600",
+                gumroadUrl: "https://kollomart.gumroad.com/l/lvzzn",
+                pendingUrl: false,
+                coverSvg: buildCoverSvg("pizza"),
+                fileFormat: "Printable PDF Puzzle Book",
+                shortDesc: "A fun, lighthearted word search book packed with pizza-themed vocabulary for pizza fans.",
+                whatsInside: [
+                    "Pizza & pizzeria-themed word search puzzles",
+                    "Instant printable PDF download",
+                    "Fun gift idea for pizza lovers of all ages"
+                ],
+                samplePreview: "Slice into fun word search grids celebrating everyone's favorite comfort food."
+            },
+            {
+                id: 10,
+                title: "Healthy Food Word Search",
+                category: "puzzles",
+                categoryLabel: "Word Search & Puzzles",
+                price: 7,
+                rating: 4.9,
+                reviews: 121,
+                badge: "FAMILY & WELLNESS",
+                badgeColor: "bg-green-600",
+                gumroadUrl: "https://kollomart.gumroad.com/l/vzxcv",
+                pendingUrl: false,
+                coverSvg: buildCoverSvg("healthyFood"),
+                fileFormat: "Printable PDF Puzzle Book",
+                shortDesc: "Family-friendly word search puzzles centered around wholesome, healthy foods and nutrition.",
+                whatsInside: [
+                    "Healthy food & nutrition-themed word search grids",
+                    "Printable PDF ready for families and classrooms",
+                    "Encourages healthy food awareness through play"
+                ],
+                samplePreview: "Enjoy wholesome word puzzles featuring fresh foods and family-friendly themes."
+            },
+            {
+                id: 11,
+                title: "Camping Adventures Word Search",
+                category: "puzzles",
+                categoryLabel: "Word Search & Puzzles",
+                price: 7,
+                rating: 4.8,
+                reviews: 68,
+                badge: "LINK PENDING",
+                badgeColor: "bg-amber-500",
+                gumroadUrl: "https://kollomart.gumroad.com",
+                pendingUrl: true,
+                coverSvg: buildCoverSvg("camping"),
+                fileFormat: "Printable PDF Puzzle Book",
+                shortDesc: "Outdoor camping and nature word search puzzles—ideal for cabins, tents, and weekend trips.",
+                whatsInside: [
+                    "Camping & outdoor adventure word search puzzles",
+                    "Printable PDF format for weekend getaways",
+                    "Note: Gumroad product URL to be linked once published"
+                ],
+                samplePreview: "Built for campfire evenings, hiking trips, and outdoor-themed puzzle fun."
+            },
+            {
+                id: 12,
+                title: "Coffee Lovers Word Search",
+                category: "puzzles",
+                categoryLabel: "Word Search & Puzzles",
+                price: 7,
+                rating: 4.9,
+                reviews: 153,
+                badge: "COFFEE EDITION",
+                badgeColor: "bg-amber-800",
+                gumroadUrl: "https://kollomart.gumroad.com/l/nxxbyl",
+                pendingUrl: false,
+                coverSvg: buildCoverSvg("coffee"),
+                fileFormat: "Printable PDF Puzzle Book",
+                shortDesc: "Cozy coffee-themed word search puzzles made for morning brews, cafes, and caffeine fans.",
+                whatsInside: [
+                    "Coffee & cafe culture word search puzzles",
+                    "Instant printable PDF download",
+                    "Great pairing with your morning cup of coffee"
+                ],
+                samplePreview: "Relax with cozy word search puzzles tailored for coffee enthusiasts."
+            },
+            {
+                id: 13,
+                title: "Children Coloring Book (8.5 x 8.5\")",
+                category: "coloring",
+                categoryLabel: "Coloring & Activity",
+                price: 4,
+                rating: 5.0,
+                reviews: 184,
+                badge: "BEST VALUE • $4",
+                badgeColor: "bg-sky-600",
+                gumroadUrl: "https://kollomart.gumroad.com/l/vbwmg",
+                pendingUrl: false,
+                coverSvg: buildCoverSvg("childrenColoring"),
+                fileFormat: "8.5 × 8.5\" Printable PDF",
+                shortDesc: "Sweet, kid-friendly illustrations in a square 8.5 × 8.5\" printable format—fun and easy to color.",
+                whatsInside: [
+                    "8.5 × 8.5\" square printable coloring pages for children",
+                    "Bold, clean outlines ideal for crayons and colored pencils",
+                    "Instant PDF download—print unlimited copies at home"
+                ],
+                samplePreview: "Charming everyday scenes with clean black-and-white line art designed for young artists."
+            },
+            {
+                id: 14,
+                title: "Word Search Adventure (Over 200 Puzzles)",
+                category: "puzzles",
+                categoryLabel: "Word Search & Puzzles",
+                price: 10,
+                rating: 5.0,
+                reviews: 215,
+                badge: "200+ PUZZLES • MEGA EDITION",
+                badgeColor: "bg-blue-900",
+                gumroadUrl: "https://kollomart.gumroad.com/l/aqyvo",
+                pendingUrl: false,
+                coverSvg: buildCoverSvg("wordSearchAdventure"),
+                fileFormat: "Mega Printable PDF Collection",
+                shortDesc: "Over 200 quick 5–10 minute word search puzzles across varied difficulty levels—fun for all ages.",
+                whatsInside: [
+                    "Over 200 engaging word search puzzles with answer keys",
+                    "Quick 5–10 minute puzzles that build vocabulary",
+                    "Varied difficulty levels for kids, teens, and adults"
+                ],
+                samplePreview: "Our biggest value puzzle collection—over 200 printable grids ready for daily brain training."
+            },
+            {
+                id: 15,
+                title: "Color & Spot the Difference",
+                category: "coloring",
+                categoryLabel: "Coloring & Activity",
+                price: 4,
+                rating: 4.9,
+                reviews: 139,
+                badge: "2-IN-1 ACTIVITY • $4",
+                badgeColor: "bg-teal-600",
+                gumroadUrl: "https://kollomart.gumroad.com/l/zmlgwt",
+                pendingUrl: false,
+                coverSvg: buildCoverSvg("spotDifference"),
+                fileFormat: "Printable PDF Activity Book",
+                shortDesc: "Double the fun: compare playful illustrated scenes to spot the differences and color every page.",
+                whatsInside: [
+                    "Side-by-side spot-the-difference visual puzzle scenes",
+                    "Printable pages ready for coloring after finding all clues",
+                    "Sharpens observation, focus, and attention to detail"
+                ],
+                samplePreview: "Engaging outdoor and everyday scenes designed for kids and families to compare and color."
+            },
+            {
+                id: 16,
+                title: "Alphabet Coloring & Learn Book: Trace, Color & Match A–Z",
+                category: "kids",
+                categoryLabel: "Kids & Learning",
+                price: 5,
+                rating: 5.0,
+                reviews: 162,
+                badge: "A–Z TRACE & COLOR",
+                badgeColor: "bg-kolloBlue-600",
+                gumroadUrl: "https://kollomart.gumroad.com/l/zpscd",
+                pendingUrl: false,
+                coverSvg: buildCoverSvg("alphabetLearn"),
+                fileFormat: "Printable A–Z Activity PDF",
+                shortDesc: "All-in-one A–Z alphabet workbook combining letter tracing, playful object coloring, and matching games.",
+                whatsInside: [
+                    "Complete A–Z letter tracing practice pages for early learners",
+                    "Cute animals & everyday illustrations to color and match",
+                    "Instant printable PDF download for preschool and home learning"
+                ],
+                samplePreview: "Helps kids connect every letter from A to Z with fun pictures, tracing guides, and matching activities."
+            },
+            {
+                id: 17,
+                title: "Dinosaur Coloring Book for Kids (Ages 3–9)",
+                category: "coloring",
+                categoryLabel: "Coloring & Activity",
+                price: 3,
+                rating: 5.0,
+                reviews: 195,
+                badge: "KIDS FAVORITE • $3",
+                badgeColor: "bg-emerald-600",
+                gumroadUrl: "https://kollomart.gumroad.com/l/ivkjkl",
+                pendingUrl: false,
+                coverSvg: buildCoverSvg("dinosaurColoring"),
+                fileFormat: "Printable PDF Coloring Book",
+                shortDesc: "Cute dinosaurs and prehistoric adventures made for kids ages 3–9—ready to print and color anytime.",
+                whatsInside: [
+                    "Friendly dinosaur illustrations tailored for ages 3–9",
+                    "Bold, kid-friendly outlines easy to color with crayons or markers",
+                    "Instant printable PDF download—reprint favorite dinos anytime"
+                ],
+                samplePreview: "Features adorable T-Rex, Triceratops, Stegosaurus, and baby dino scenes kids love."
+            },
+            {
+                id: 18,
+                title: "Coloring Book for Children (كتاب تلوين للأطفال • 30 Pages)",
+                category: "coloring",
+                categoryLabel: "Coloring & Activity",
+                price: 5,
+                rating: 5.0,
+                reviews: 142,
+                badge: "ARABIC EDITION • 30 PAGES",
+                badgeColor: "bg-pink-600",
+                gumroadUrl: "https://kollomart.gumroad.com/l/mvayyf",
+                pendingUrl: false,
+                coverSvg: buildCoverSvg("arabicKidsColoring"),
+                fileFormat: "30-Page Printable PDF",
+                shortDesc: "30 joyful animal & fairy-tale coloring pages for children (كتاب تلوين للأطفال — مغامرات ممتعة في عالم الألوان).",
+                whatsInside: [
+                    "30 printable kids coloring pages featuring cute animals, castles & nature",
+                    "Arabic edition cover & cheerful kid-friendly illustrations",
+                    "Instant PDF download—print unlimited pages at home"
+                ],
+                samplePreview: "Includes adorable lion, elephant, monkey, and giraffe scenes ready for crayons and markers."
+            },
+            {
+                id: 19,
+                title: "FREE SOLO HEARTS (A Second-Chance Sports Romance Novel)",
+                category: "stories",
+                categoryLabel: "Stories • Sports Romance",
+                price: 6,
+                rating: 5.0,
+                reviews: 89,
+                badge: "SPORTS ROMANCE",
+                badgeColor: "bg-rose-600",
+                gumroadUrl: "https://kollomart.gumroad.com/l/ogyamf",
+                pendingUrl: false,
+                coverSvg: buildCoverSvg("freeSoloHearts"),
+                fileFormat: "Digital Story eBook",
+                shortDesc: "He walked away. Now the Olympics are making them climb together. A compact, emotional second-chance sports romance by Ehab Hosney.",
+                whatsInside: [
+                    "Second-chance, exes-to-lovers Olympic rock-climbing romance novel",
+                    "Fast-paced, emotional read with a satisfying happy ending",
+                    "Instant digital download via Gumroad by author Ehab Hosney"
+                ],
+                samplePreview: "Former champions and exes reunite for a stubborn Olympic dream—where risk on the vertical wall meets risk in the heart."
+            },
+            {
+                id: 20,
+                title: "EIGHT SECONDS (A Sports Romance Novel)",
+                category: "stories",
+                categoryLabel: "Stories • Sports Romance",
+                price: 6,
+                rating: 5.0,
+                reviews: 97,
+                badge: "RODEO ROMANCE",
+                badgeColor: "bg-orange-600",
+                gumroadUrl: "https://kollomart.gumroad.com/l/nadzn",
+                pendingUrl: false,
+                coverSvg: buildCoverSvg("eightSeconds"),
+                fileFormat: "Digital Story eBook",
+                shortDesc: "Eight seconds on the bull can win a championship—or cost everything. A gripping rodeo sports romance novel full of grit, passion, and heart.",
+                whatsInside: [
+                    "High-stakes bull-riding & rodeo sports romance novel",
+                    "Passionate, emotional storytelling ready for instant reading",
+                    "Instant digital download via Gumroad"
+                ],
+                samplePreview: "Beneath the golden dust of the rodeo arena, holding on for eight seconds is only half the battle when your heart is on the line."
+            },
+            {
+                id: 21,
+                title: "Office Notebook: Business & Office Notebook (100 Pages)",
+                category: "notebooks",
+                categoryLabel: "Notebooks & Journals",
+                price: 5,
+                rating: 5.0,
+                reviews: 76,
+                badge: "100 PAGES • NOTEBOOK",
+                badgeColor: "bg-slate-800",
+                gumroadUrl: "https://kollomart.gumroad.com/l/jojnk",
+                pendingUrl: false,
+                coverSvg: buildCoverSvg("officeNotebook"),
+                fileFormat: "100-Page Printable / Digital PDF",
+                shortDesc: "Sleek executive navy & gold Business & Office Notebook containing 100 clean pages for meetings, projects, daily notes, and planning.",
+                whatsInside: [
+                    "100 structured pages for office meetings, agendas & daily notes",
+                    "Clean, professional executive cover design",
+                    "Instant digital download via Gumroad—print or use on your tablet"
+                ],
+                samplePreview: "Designed for professionals, managers, entrepreneurs, and students who want a sharp 100-page workspace notebook."
+            },
+            {
+                id: 22,
+                title: "Doctor's Notebook: Plan • Record • Achieve (100 Writing Pages)",
+                category: "notebooks",
+                categoryLabel: "Notebooks & Journals",
+                price: 6,
+                rating: 5.0,
+                reviews: 84,
+                badge: "100 PAGES • MEDICAL",
+                badgeColor: "bg-sky-700",
+                gumroadUrl: "https://kollomart.gumroad.com/l/ixcysr",
+                pendingUrl: false,
+                coverSvg: buildCoverSvg("doctorNotebook"),
+                fileFormat: "8.5 × 11\" • 100-Page PDF",
+                shortDesc: "Dedicated to all Doctors: an 8.5 × 11 inch, 100-page medical notebook designed to take clinical notes, manage schedules, and track daily progress.",
+                whatsInside: [
+                    "100 clean writing pages formatted at 8.5 × 11 inches",
+                    "Built for doctors, medical students, residents & healthcare staff",
+                    "Instant digital download via Gumroad—print or use on iPad/tablet"
+                ],
+                samplePreview: "Features an inspiring medical dedication cover and 100 spacious pages to plan, record, and achieve."
+            },
+            {
+                id: 23,
+                title: "Mountain Notebook: The Mountain — Rise Above (Goals & Growth Journal)",
+                category: "notebooks",
+                categoryLabel: "Notebooks & Journals",
+                price: 8,
+                rating: 5.0,
+                reviews: 92,
+                badge: "GOALS JOURNAL • $8",
+                badgeColor: "bg-amber-900",
+                gumroadUrl: "https://kollomart.gumroad.com/l/iqnwkcg",
+                pendingUrl: false,
+                coverSvg: buildCoverSvg("mountainNotebook"),
+                fileFormat: "Printable / Digital Journal PDF",
+                shortDesc: "Every summit begins with a single step. A richly styled brown-and-gold Mountain Journal created for goal-setting, daily reflection, and personal growth.",
+                whatsInside: [
+                    "Luxury embossed-look brown & gold mountain forest cover design",
+                    "Dedicated space to set goals, climb the day, and track personal growth",
+                    "Instant digital download via Gumroad—print or write on your tablet"
+                ],
+                samplePreview: "Set the goal, climb the day, rise above—an inspiring personal growth & reflection journal."
+            },
+            {
+                id: 24,
+                title: "The Compass Notebook: Find Your Direction (256 Lined Pages)",
+                category: "notebooks",
+                categoryLabel: "Notebooks & Journals",
+                price: 8,
+                rating: 5.0,
+                reviews: 104,
+                badge: "256 LINED PAGES • $8",
+                badgeColor: "bg-amber-900",
+                gumroadUrl: "https://kollomart.gumroad.com/l/bxkarz",
+                pendingUrl: false,
+                coverSvg: buildCoverSvg("compassNotebook"),
+                fileFormat: "256-Page • 8.5 × 11 in PDF",
+                shortDesc: "Every journey begins with a single line. A rich topographic brown-and-gold Compass Notebook with 256 lined pages (8.5 × 11 in) to plan, reflect, and create.",
+                whatsInside: [
+                    "256 lined pages formatted at 8.5 × 11 inches for generous daily writing",
+                    "Embossed-look gold compass rose & topographic leather-style cover",
+                    "Instant digital download via Gumroad—print at home or use on your tablet"
+                ],
+                samplePreview: "Plan, reflect, and create—built for writers, thinkers, travelers, and goal-setters."
+            },
+            {
+                id: 25,
+                title: "University Notebook: Academic Notes",
+                category: "notebooks",
+                categoryLabel: "Notebooks & Journals",
+                price: 6,
+                rating: 5.0,
+                reviews: 88,
+                badge: "ACADEMIC NOTES • $6",
+                badgeColor: "bg-stone-800",
+                gumroadUrl: "https://kollomart.gumroad.com/l/enquyc",
+                pendingUrl: false,
+                coverSvg: buildCoverSvg("universityNotebook"),
+                fileFormat: "Printable / Digital Academic PDF",
+                shortDesc: "Designed for college and university students to organize lecture notes, study summaries, seminar takeaways, and academic coursework.",
+                whatsInside: [
+                    "Clean campus & academic notes cover designed for university students",
+                    "Ideal for lectures, study sessions, exams, and research notes",
+                    "Instant digital download via Gumroad—print at home or use on your tablet"
+                ],
+                samplePreview: "Keep every lecture, syllabus note, and study highlight organized in one dedicated academic notebook."
+            },
+            {
+                id: 26,
+                title: "School Notebook: Notes & Grades",
+                category: "notebooks",
+                categoryLabel: "Notebooks & Journals",
+                price: 5,
+                rating: 5.0,
+                reviews: 79,
+                badge: "SCHOOL EDITION • $5",
+                badgeColor: "bg-blue-700",
+                gumroadUrl: "https://kollomart.gumroad.com/l/nwdqv",
+                pendingUrl: false,
+                coverSvg: buildCoverSvg("schoolNotebook"),
+                fileFormat: "Printable / Digital School PDF",
+                shortDesc: "A bright, structured School Notebook for students to keep daily class notes, homework tasks, study reminders, and grades organized in one place.",
+                whatsInside: [
+                    "Cheerful school stationery & notes cover built for daily classwork",
+                    "Ideal for school notes, homework checklists, and grade tracking",
+                    "Instant digital download via Gumroad—print at home or use on your tablet"
+                ],
+                samplePreview: "Designed to help students stay organized from morning classes to homework review."
+            }
+        ];
+
+        // 2. Application State
+        let cart = [];
+        let activeCategory = 'all';
+        let searchQuery = '';
+
+        // 3. Render Product Grid with Tailored Cover Art & Direct Gumroad Checkout
+        function renderProducts() {
+            const grid = document.getElementById('productGrid');
+            const emptyState = document.getElementById('emptyState');
+            const emptyStateIcon = document.getElementById('emptyStateIcon');
+            const emptyStateTitle = document.getElementById('emptyStateTitle');
+            const emptyStateDesc = document.getElementById('emptyStateDesc');
+            const emptyStateTags = document.getElementById('emptyStateTags');
+            const filterStatus = document.getElementById('filterStatus');
+            const filterStatusText = document.getElementById('filterStatusText');
+
+            const filtered = products.filter(p => {
+                const matchesCategory = activeCategory === 'all' || p.category === activeCategory;
+                const q = searchQuery.trim().toLowerCase();
+                const matchesSearch = !q ||
+                    p.title.toLowerCase().includes(q) ||
+                    p.shortDesc.toLowerCase().includes(q) ||
+                    p.categoryLabel.toLowerCase().includes(q);
+                return matchesCategory && matchesSearch;
+            });
+
+            if (activeCategory !== 'all' || searchQuery.trim() !== '') {
+                filterStatus.classList.remove('hidden');
+                filterStatusText.textContent = `Showing ${filtered.length} digital product${filtered.length === 1 ? '' : 's'}${searchQuery ? ` for "${searchQuery}"` : ''}`;
+            } else {
+                filterStatus.classList.add('hidden');
+            }
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                emptyStateTags.classList.add('hidden');
+                emptyStateTags.innerHTML = '';
+
+                if (activeCategory === 'notebooks' && !searchQuery.trim()) {
+                    emptyStateIcon.textContent = '📓';
+                    emptyStateTitle.textContent = 'Notebooks Collection — Ready to Upload';
+                    emptyStateDesc.textContent = 'Send your Notebook titles, prices, cover images, and Gumroad links in the chat to publish them right here!';
+                    emptyStateTags.classList.remove('hidden');
+                    emptyStateTags.classList.add('flex');
+                    emptyStateTags.innerHTML = `
+                        <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">Lined Journals</span>
+                        <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">Daily Planners</span>
+                        <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">Composition Books</span>
+                        <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">Study Notebooks</span>
+                    `;
+                } else if (activeCategory === 'stories' && !searchQuery.trim()) {
+                    emptyStateIcon.textContent = '📖';
+                    emptyStateTitle.textContent = 'Stories Collection (Romance, Sport & More) — Ready to Upload';
+                    emptyStateDesc.textContent = 'Send your Story titles, genres, prices, cover images, and Gumroad links in the chat to showcase them here!';
+                    emptyStateTags.classList.remove('hidden');
+                    emptyStateTags.classList.add('flex');
+                    emptyStateTags.innerHTML = `
+                        <span class="px-3 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200 text-xs font-semibold">💕 Romance Stories</span>
+                        <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold">⚽ Sport Stories</span>
+                        <span class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-semibold">✨ Adventure &amp; Drama</span>
+                        <span class="px-3 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200 text-xs font-semibold">📚 Short Story eBooks</span>
+                    `;
+                } else {
+                    emptyStateIcon.textContent = '🔍';
+                    emptyStateTitle.textContent = 'No digital products matched your search';
+                    emptyStateDesc.textContent = 'Try searching for "Dinosaur", "Word Search", "Alphabet", "Forest", "Coffee", or "Cryptogram".';
+                }
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(product => `
+                <article class="bg-white rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col overflow-hidden group">
+                    <!-- Tailored Visual Book Cover Preview -->
+                    <div onclick="openPreviewModal(${product.id})" class="relative h-48 bg-slate-100 cursor-pointer overflow-hidden border-b border-slate-100">
+                        <div class="w-full h-full group-hover:scale-105 transition-transform duration-300">
+                            ${product.coverSvg}
+                        </div>
+                        <div class="absolute top-3 left-3 flex items-center gap-1.5 z-10">
+                            <span class="${product.badgeColor} text-white text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-sm">
+                                ${product.badge}
+                            </span>
+                        </div>
+                        <span class="absolute bottom-3 right-3 text-[11px] font-bold bg-slate-900/75 text-white px-2.5 py-1 rounded-lg backdrop-blur-xs">
+                            👁 Quick View
+                        </span>
+                    </div>
+
+                    <!-- Card Body -->
+                    <div class="p-5 flex-1 flex flex-col">
+                        <div class="flex items-center justify-between text-xs text-slate-500 mb-1.5">
+                            <span class="font-semibold text-kolloBlue-600">${product.categoryLabel}</span>
+                            <span class="font-bold text-slate-700">★ ${product.rating} <span class="text-slate-400 font-normal">(${product.reviews})</span></span>
+                        </div>
+
+                        <h3 onclick="openPreviewModal(${product.id})" class="font-display font-bold text-base sm:text-lg text-slate-900 leading-snug mb-2 group-hover:text-kolloBlue-600 transition cursor-pointer">
+                            ${product.title}
+                        </h3>
+
+                        <p class="text-xs text-slate-600 leading-relaxed mb-4 flex-1">
+                            ${product.shortDesc}
+                        </p>
+
+                        ${product.pendingUrl ? `
+                            <div class="mb-3 px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-900 font-medium">
+                                Link Pending — currently pointing to <code>kollomart.gumroad.com</code>.
+                            </div>
+                        ` : ''}
+
+                        <!-- Price & Direct Gumroad + Bag Row -->
+                        <div class="pt-3.5 border-t border-slate-100 flex items-center justify-between gap-2">
+                            <div>
+                                <span class="text-[11px] text-slate-400 block">Instant Digital</span>
+                                <span class="font-display font-extrabold text-2xl text-slate-900">$${product.price}</span>
+                            </div>
+
+                            <div class="flex items-center gap-1.5">
+                                <button
+                                    onclick="addToCart(${product.id})"
+                                    class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer"
+                                    title="Add to Bundle Bag"
+                                    aria-label="Add ${product.title} to bag"
+                                >
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                                    </svg>
+                                </button>
+                                <a
+                                    href="${product.gumroadUrl}"
+                                    data-gumroad-overlay-checkout="true"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="px-4 py-2.5 rounded-xl bg-kolloRed-500 hover:bg-kolloRed-600 text-white font-bold text-xs sm:text-sm shadow-sm transition inline-flex items-center gap-1"
+                                >
+                                    <span>Buy on Gumroad</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // 4. Category Filtering & Search
+        function filterByCategory(category) {
+            activeCategory = category;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.cat === category) {
+                    btn.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-200', 'font-semibold');
+                    btn.classList.add('bg-kolloBlue-600', 'text-white', 'shadow-md', 'font-bold');
+                } else {
+                    btn.classList.remove('bg-kolloBlue-600', 'text-white', 'shadow-md', 'font-bold');
+                    btn.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200', 'font-semibold');
+                }
+            });
+            renderProducts();
+        }
+
+        function handleSearch(value) {
+            searchQuery = value;
+            renderProducts();
+        }
+
+        function resetFilters() {
+            searchQuery = '';
+            const searchInput = document.getElementById('searchInput');
+            if (searchInput) searchInput.value = '';
+            filterByCategory('all');
+        }
+
+        // 5. Product Preview Modal
+        function openPreviewModal(productId) {
+            const p = products.find(item => item.id === productId);
+            if (!p) return;
+
+            const modal = document.getElementById('previewModal');
+            const content = document.getElementById('previewModalContent');
+
+            content.innerHTML = `
+                <div class="flex items-start justify-between gap-4 mb-5">
+                    <div>
+                        <span class="text-xs font-bold text-kolloBlue-600 uppercase tracking-wider">${p.categoryLabel}</span>
+                        <h3 class="font-display font-extrabold text-xl sm:text-2xl text-slate-900 mt-0.5">${p.title}</h3>
+                    </div>
+                    <button onclick="closePreviewModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition cursor-pointer">✕</button>
+                </div>
+
+                <div class="h-52 rounded-2xl overflow-hidden border border-slate-200 mb-5 bg-slate-100">
+                    ${p.coverSvg}
+                </div>
+
+                <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80 mb-5 flex flex-wrap items-center justify-between gap-3 text-xs">
+                    <div><strong class="text-slate-800">Format:</strong> <span class="text-slate-600">${p.fileFormat}</span></div>
+                    <div><strong class="text-slate-800">Rating:</strong> <span class="text-amber-500 font-bold">★ ${p.rating}</span> (${p.reviews} reviews)</div>
+                    <div><strong class="text-emerald-600">✓ Instant Gumroad Delivery</strong></div>
+                </div>
+
+                <div class="space-y-4 mb-6">
+                    <div>
+                        <h4 class="font-bold text-sm text-slate-900 uppercase tracking-wider mb-2">What's Included:</h4>
+                        <ul class="space-y-2">
+                            ${p.whatsInside.map(item => `
+                                <li class="flex items-start gap-2.5 text-sm text-slate-700">
+                                    <span class="text-emerald-500 font-bold mt-0.5">✓</span>
+                                    <span>${item}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+
+                    <div class="bg-kolloBlue-50/70 border border-kolloBlue-100 rounded-2xl p-4">
+                        <h4 class="font-bold text-xs text-kolloBlue-800 uppercase tracking-wider mb-1">Preview Highlight</h4>
+                        <p class="text-xs sm:text-sm text-kolloBlue-900/80 leading-relaxed">${p.samplePreview}</p>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-5 border-t border-slate-200">
+                    <div>
+                        <span class="text-xs text-slate-500 block">One-time price on Gumroad</span>
+                        <span class="font-display font-extrabold text-3xl text-slate-900">$${p.price}.00</span>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2.5 w-full sm:w-auto justify-end">
+                        <button onclick="addToCart(${p.id}); closePreviewModal();" class="px-4 py-3.5 rounded-xl border border-slate-300 text-slate-700 font-bold text-sm hover:bg-slate-50 transition cursor-pointer">
+                            + Add to Bag
+                        </button>
+                        <a
+                            href="${p.gumroadUrl}"
+                            data-gumroad-overlay-checkout="true"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="px-6 py-3.5 rounded-xl bg-kolloRed-500 hover:bg-kolloRed-600 text-white font-bold text-sm shadow-lg transition text-center"
+                        >
+                            Buy Now on Gumroad — $${p.price}
+                        </a>
+                    </div>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closePreviewModal() {
+            const modal = document.getElementById('previewModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // 6. Shopping / Bundle Bag Logic with Direct Gumroad Checkout Links
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const existing = cart.find(item => item.id === productId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+
+            updateCartUI();
+            showToast(`Added "${product.title}" to Bundle Bag!`, '🛒');
+        }
+
+        function updateQuantity(productId, delta) {
+            const idx = cart.findIndex(item => item.id === productId);
+            if (idx === -1) return;
+
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) {
+                cart.splice(idx, 1);
+            }
+            updateCartUI();
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            document.getElementById('cartBadge').textContent = totalItems;
+            document.getElementById('drawerItemCount').textContent = `${totalItems} item${totalItems === 1 ? '' : 's'}`;
+            document.getElementById('cartItemTitlesCount').textContent = `${cart.length} title${cart.length === 1 ? '' : 's'} (${totalItems} qty)`;
+
+            const container = document.getElementById('cartItemsContainer');
+            const bagActions = document.getElementById('gumroadBagActions');
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12">
+                        <div class="text-5xl mb-3">🛍️</div>
+                        <h4 class="font-display font-bold text-lg text-slate-900 mb-1">Your Bundle Bag is empty</h4>
+                        <p class="text-xs text-slate-500 mb-5">Add any of our 26 books, notebooks &amp; stories or jump straight to Gumroad on any product card.</p>
+                        <button onclick="toggleCart(false)" class="px-5 py-2.5 rounded-xl bg-kolloBlue-600 text-white text-xs font-bold hover:bg-kolloBlue-700 transition cursor-pointer">
+                            Browse 26 Digital Titles
+                        </button>
+                    </div>
+                `;
+                bagActions.innerHTML = `
+                    <p class="text-[11px] text-slate-500 text-center">Select products to view their direct Gumroad checkout links here.</p>
+                `;
+            } else {
+                container.innerHTML = cart.map(item => `
+                    <div class="flex items-center gap-3.5 bg-slate-50 p-3.5 rounded-2xl border border-slate-200/80">
+                        <div class="w-16 h-12 rounded-xl overflow-hidden border border-slate-200 shrink-0 bg-white">
+                            ${item.coverSvg}
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <h4 class="font-bold text-xs sm:text-sm text-slate-900 truncate">${item.title}</h4>
+                            <p class="text-xs text-slate-500">$${item.price}.00 each • ${item.pendingUrl ? 'Link Pending' : 'Gumroad Ready'}</p>
+                            <div class="flex items-center gap-2 mt-2">
+                                <button onclick="updateQuantity(${item.id}, -1)" class="w-6 h-6 rounded-lg bg-white border border-slate-300 text-xs font-bold hover:bg-slate-100 cursor-pointer">-</button>
+                                <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
+                                <button onclick="updateQuantity(${item.id}, 1)" class="w-6 h-6 rounded-lg bg-white border border-slate-300 text-xs font-bold hover:bg-slate-100 cursor-pointer">+</button>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <p class="font-display font-extrabold text-sm text-slate-900">$${(item.price * item.qty).toFixed(2)}</p>
+                            <button onclick="removeFromCart(${item.id})" class="text-[11px] text-kolloRed-500 hover:underline mt-2 cursor-pointer">Remove</button>
+                        </div>
+                    </div>
+                `).join('');
+
+                bagActions.innerHTML = `
+                    <p class="text-[11px] text-slate-500 leading-relaxed">
+                        Click a product below to open its direct Gumroad checkout &amp; instant download:
+                    </p>
+                    <div class="space-y-2 max-h-40 overflow-y-auto pr-1">
+                        ${cart.map(item => `
+                            <a
+                                href="${item.gumroadUrl}"
+                                data-gumroad-overlay-checkout="true"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="w-full py-2.5 px-4 rounded-xl bg-kolloRed-500 hover:bg-kolloRed-600 text-white font-bold text-xs shadow-sm transition flex items-center justify-between gap-2"
+                            >
+                                <span class="truncate">Checkout: ${item.title}</span>
+                                <span class="shrink-0 font-extrabold">$${item.price} →</span>
+                            </a>
+                        `).join('')}
+                    </div>
+                `;
+            }
+
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            document.getElementById('cartTotal').textContent = `$${subtotal.toFixed(2)}`;
+        }
+
+        function toggleCart(open) {
+            const drawer = document.getElementById('cartDrawer');
+            const overlay = document.getElementById('cartOverlay');
+            if (open) {
+                overlay.classList.remove('hidden');
+                setTimeout(() => drawer.classList.remove('translate-x-full'), 10);
+            } else {
+                drawer.classList.add('translate-x-full');
+                setTimeout(() => overlay.classList.add('hidden'), 300);
+            }
+        }
+
+        // 7. Newsletter Form Handler
+        function handleNewsletterSubmit(e) {
+            e.preventDefault();
+            const emailInput = document.getElementById('newsletterEmail');
+            const msg = document.getElementById('newsletterMsg');
+            msg.textContent = `Thanks! ${emailInput.value} is registered for Kollo Mart new release alerts.`;
+            msg.classList.remove('text-blue-200');
+            msg.classList.add('text-emerald-300', 'font-semibold');
+            showToast("Subscribed to Kollo Mart release alerts!", "🎉");
+            emailInput.value = '';
+        }
+
+        // 8. Toast Notification Helper
+        let toastTimer;
+        function showToast(message, icon = "✅") {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = message;
+            document.getElementById('toastIcon').textContent = icon;
+
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.remove('translate-y-4', 'opacity-0');
+            }, 10);
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-4', 'opacity-0');
+                setTimeout(() => toast.classList.add('hidden'), 300);
+            }, 2800);
+        }
+
+        // 9. Dynamic Footer Year & Backdrop Modal Dismiss
+        document.getElementById('yearSpan').textContent = new Date().getFullYear();
+
+        document.getElementById('previewModal').addEventListener('click', function(e) {
+            if (e.target === this) closePreviewModal();
+        });
+
+        document.getElementById('infoModal').addEventListener('click', function(e) {
+            if (e.target === this) closeInfoModal();
+        });
+
+        // 10. Footer & Setup Info Modals (FAQ, Terms, Privacy, Contact, Owner Setup)
+        function openInfoModal(type) {
+            const modal = document.getElementById('infoModal');
+            const title = document.getElementById('infoModalTitle');
+            const body = document.getElementById('infoModalBody');
+
+            if (type === 'owner') {
+                title.textContent = 'Owner Setup, Pending Link & Cover Quality Checklist';
+                body.innerHTML = `
+                    <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-950">
+                        <h4 class="font-bold text-sm mb-1">1. Pending Gumroad Link (#11 Camping Adventures Word Search)</h4>
+                        <p class="text-xs leading-relaxed">
+                            Product #11 (<strong>Camping Adventures Word Search — $7</strong>) currently links to <code>https://kollomart.gumroad.com</code> with a <strong>Link Pending</strong> badge. Once you copy its specific <code>/l/...</code> URL from Gumroad, replace its <code>gumroadUrl</code> in the <code>products</code> array and set <code>pendingUrl: false</code>.
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200 text-sky-950">
+                        <h4 class="font-bold text-sm mb-1">2. Cover Art &amp; AI Artifact Cleanup Reminder</h4>
+                        <p class="text-xs leading-relaxed">
+                            When uploading or cropping book cover images on Gumroad, crop out back-cover typos or AI-generated gibberish text/artifacts (such as small garbled back-cover text) and keep the clean front cover for stronger buyer trust.
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-950">
+                        <h4 class="font-bold text-sm mb-1">3. Free Hosting on Netlify Drop or GitHub Pages</h4>
+                        <p class="text-xs leading-relaxed">
+                            Save this single file as <strong>index.html</strong> and drag it into <strong>Netlify Drop</strong> or push it to a <strong>GitHub Pages</strong> repository for free hosting at $0/month.
+                        </p>
+                    </div>
+                `;
+            } else if (type === 'faq') {
+                title.textContent = 'Frequently Asked Questions';
+                body.innerHTML = `
+                    <div>
+                        <h4 class="font-bold text-slate-900">1. How do I receive my books, notebooks, or stories?</h4>
+                        <p>Every purchase is completed through Gumroad and provides instant digital download access right after checkout.</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-slate-900">2. Can I print the activity &amp; puzzle books at home?</h4>
+                        <p>Yes! Printable PDF books and notebooks are formatted so you can print pages at home or use them on a tablet or e-reader.</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-slate-900">3. Are these physical items or digital downloads?</h4>
+                        <p>Kollo Mart offers instant-download digital books, notebooks, and stories delivered through Gumroad.</p>
+                    </div>
+                `;
+            } else if (type === 'terms') {
+                title.textContent = 'Terms of Use';
+                body.innerHTML = `
+                    <p>All books, workbooks, puzzles, notebooks, and stories sold through Kollo Mart are licensed for personal, household, or single-classroom use unless otherwise stated on the Gumroad product page.</p>
+                    <p>Reselling, redistributing, or re-uploading Kollo Mart digital files is not permitted.</p>
+                `;
+            } else if (type === 'privacy') {
+                title.textContent = 'Privacy Policy';
+                body.innerHTML = `
+                    <p>Payments and instant digital deliveries are securely handled by Gumroad. We respect your privacy and only use contact details you voluntarily submit for order support or release updates.</p>
+                `;
+            } else {
+                title.textContent = 'Contact Kollo Mart Support';
+                body.innerHTML = `
+                    <p>For order assistance or product questions, visit our storefront at <a href="https://kollomart.gumroad.com" target="_blank" rel="noopener noreferrer" class="text-kolloBlue-600 font-semibold underline">kollomart.gumroad.com</a> or message us directly through your Gumroad receipt.</p>
+                `;
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeInfoModal() {
+            const modal = document.getElementById('infoModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Initialize Storefront on Window Load
+        window.onload = function() {
+            renderProducts();
+            updateCartUI();
+            if (window.GumroadOverlay && typeof window.GumroadOverlay.scanPage === 'function') {
+                window.GumroadOverlay.scanPage();
+            }
+        };
+    </script>
+</body>
+</html>
