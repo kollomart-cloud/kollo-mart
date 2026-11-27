@@ -2111,10 +2111,6 @@
             showToast(`Added "${product.title}" ($${salePrice}) to Bundle Bag!`, '🛒');
         }
 
-            updateCartUI();
-            showToast(`Added "${product.title}" to Bundle Bag!`, '🛒');
-        }
-
         function updateQuantity(productId, delta) {
             const idx = cart.findIndex(item => item.id === productId);
             if (idx === -1) return;
