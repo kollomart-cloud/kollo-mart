@@ -15,7 +15,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://kollomart-cloud.github.io/kollo-mart/">
     <meta property="og:title" content="Kollo Mart | Instant Printable Puzzles, Coloring, Notebooks &amp; Stories">
-    <meta property="og:description" content="26 ready-to-download digital books, notebooks &amp; journals, activity workbooks &amp; romance/sport stories with instant Gumroad checkout.">
+    <meta property="og:description" content="28 ready-to-download digital books, notebooks &amp; journals, activity workbooks &amp; romance/sport stories with instant Gumroad checkout.">
     <meta property="og:site_name" content="Kollo Mart">
 
     <!-- Twitter Card Tags -->
@@ -49,7 +49,7 @@
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
         "name": "Kollo Mart Digital Books, Notebooks & Stories Catalog",
-        "numberOfItems": 26
+        "numberOfItems": 28
       }
     }
     </script>
@@ -101,6 +101,45 @@
         }
         .animate-modal {
             animation: fadeInScale 0.2s ease-out forwards;
+        }
+        /* 3D Book Jacket Showcase Effect */
+        .book-3d-wrap {
+            perspective: 950px;
+        }
+        .book-3d-cover {
+            position: relative;
+            border-radius: 4px 12px 12px 4px;
+            box-shadow:
+                -6px 10px 18px rgba(15, 23, 42, 0.28),
+                0 2px 6px rgba(15, 23, 42, 0.14),
+                inset 0 1px 0 rgba(255, 255, 255, 0.35);
+            transform: rotateY(-8deg) rotateX(2deg);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+            overflow: hidden;
+        }
+        .group:hover .book-3d-cover {
+            transform: rotateY(0deg) rotateX(0deg) translateY(-3px) scale(1.03);
+            box-shadow:
+                -3px 16px 26px rgba(15, 23, 42, 0.34),
+                0 4px 10px rgba(15, 23, 42, 0.16),
+                inset 0 1px 0 rgba(255, 255, 255, 0.45);
+        }
+        .book-3d-spine {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            width: 11px;
+            background: linear-gradient(90deg, rgba(255,255,255,0.34) 0%, rgba(15,23,42,0.28) 45%, rgba(255,255,255,0.16) 75%, rgba(0,0,0,0.22) 100%);
+            z-index: 2;
+            pointer-events: none;
+        }
+        .book-3d-sheen {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(125deg, rgba(255,255,255,0.24) 0%, rgba(255,255,255,0.04) 42%, rgba(0,0,0,0.08) 100%);
+            z-index: 2;
+            pointer-events: none;
         }
     </style>
 </head>
@@ -196,7 +235,7 @@
                 <div class="lg:col-span-7 text-center lg:text-left">
                     <div class="inline-flex items-center gap-2 bg-white border border-kolloBlue-200 text-kolloBlue-700 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider shadow-2xs mb-5">
                         <span class="w-2 h-2 rounded-full bg-kolloOrange-500 animate-pulse"></span>
-                        26 Digital Titles • Instant Download via Gumroad
+                        28 Digital Titles • Instant Download via Gumroad
                     </div>
 
                     <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.4rem] text-slate-900 leading-[1.12] tracking-tight mb-5">
@@ -204,13 +243,13 @@
                     </h1>
 
                     <p class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed">
-                        Explore <strong>26 instant-download digital releases</strong> from <strong>Kollo Mart</strong>—including letter tracing, word search books, coloring &amp; cut-and-paste workbooks, adult cryptograms, notebooks &amp; journals, and sports romance stories.
+                        Explore <strong>28 instant-download digital releases</strong> from <strong>Kollo Mart</strong>—including letter tracing, word search books, coloring &amp; cut-and-paste workbooks, adult cryptograms, notebooks &amp; journals, and romance &amp; sports eBook stories.
                     </p>
 
                     <!-- Primary CTAs -->
                     <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 mb-8">
                         <a href="#products" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-kolloOrange-500 hover:bg-kolloOrange-600 text-white font-bold text-base shadow-lg shadow-kolloOrange-500/25 transition transform hover:-translate-y-0.5 text-center">
-                            Browse All 26 Titles
+                            Browse All 28 Titles
                         </a>
                         <a href="https://kollomart.gumroad.com" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 font-bold text-base shadow-2xs transition text-center">
                             Visit Gumroad Storefront ↗
@@ -244,10 +283,10 @@
                             <div class="bg-gradient-to-br from-kolloBlue-600 to-kolloBlue-500 rounded-2xl p-6 text-white relative overflow-hidden mb-6">
                                 <div class="flex items-center justify-between mb-4">
                                     <span class="bg-white/20 backdrop-blur-sm text-xs font-bold px-3 py-1 rounded-full">Kollo Mart Live Catalog</span>
-                                    <span class="bg-kolloOrange-500 text-white text-xs font-extrabold px-2.5 py-1 rounded-lg">26 TITLES</span>
+                                    <span class="bg-kolloOrange-500 text-white text-xs font-extrabold px-2.5 py-1 rounded-lg">28 TITLES</span>
                                 </div>
                                 <h2 class="font-display font-extrabold text-2xl mb-2">Printable Books, Notebooks &amp; Stories</h2>
-                                <p class="text-blue-100 text-sm mb-5">From kids coloring &amp; word search books to executive/student notebooks and sports romance novels.</p>
+                                <p class="text-blue-100 text-sm mb-5">From kids coloring &amp; word search books to executive/student notebooks and romance &amp; sports novels.</p>
 
                                 <!-- Mini Visual Icons Grid -->
                                 <div class="grid grid-cols-3 gap-2 text-center">
@@ -287,7 +326,7 @@
                                     </div>
                                 </div>
                                 <a href="#products" class="px-5 py-3.5 rounded-xl bg-kolloRed-500 hover:bg-kolloRed-600 text-white font-bold text-sm shadow-md transition flex items-center gap-2">
-                                    <span>Shop All 26</span>
+                                    <span>Shop All 28</span>
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
                                     </svg>
@@ -305,14 +344,14 @@
     <section id="products" class="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-3xl mx-auto mb-10">
             <span class="text-kolloBlue-600 font-bold text-xs uppercase tracking-widest">Live Gumroad Catalog</span>
-            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mt-2 mb-4">26 Instant-Download Books, Notebooks &amp; Stories</h2>
-            <p class="text-slate-600 text-sm sm:text-base">Filter by category, search by topic, inspect cover previews, or checkout directly through Gumroad.</p>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mt-2 mb-4">28 Instant-Download Books, Notebooks &amp; Stories</h2>
+            <p class="text-slate-600 text-sm sm:text-base">Filter by category, search by topic, inspect 3D book cover previews, or checkout directly through Gumroad.</p>
         </div>
 
         <!-- Category Filter Tabs -->
         <div id="categoryTabs" class="flex flex-wrap items-center justify-center gap-2.5 mb-10">
             <button onclick="filterByCategory('all')" data-cat="all" class="cat-btn active px-5 py-2.5 rounded-full text-sm font-bold transition cursor-pointer bg-kolloBlue-600 text-white shadow-md">
-                All Products (26)
+                All Products (28)
             </button>
             <button onclick="filterByCategory('kids')" data-cat="kids" class="cat-btn px-5 py-2.5 rounded-full text-sm font-semibold transition cursor-pointer bg-white text-slate-700 border border-slate-200 hover:border-kolloBlue-500">
                 ✏️ Kids &amp; Learning (2)
@@ -330,13 +369,13 @@
                 📓 Notebooks (6)
             </button>
             <button onclick="filterByCategory('stories')" data-cat="stories" class="cat-btn px-5 py-2.5 rounded-full text-sm font-semibold transition cursor-pointer bg-white text-slate-700 border border-slate-200 hover:border-kolloBlue-500">
-                📖 Stories (Romance &amp; Sport) (2)
+                📖 Stories &amp; eBooks (4)
             </button>
         </div>
 
         <!-- Active Filter / Search Status -->
         <div id="filterStatus" class="hidden flex items-center justify-between bg-slate-100 px-4 py-3 rounded-2xl mb-6 text-sm">
-            <span id="filterStatusText" class="text-slate-700 font-medium">Showing all 26 products</span>
+            <span id="filterStatusText" class="text-slate-700 font-medium">Showing all 28 products</span>
             <button onclick="resetFilters()" class="text-kolloBlue-600 font-bold hover:underline cursor-pointer">Reset Filters</button>
         </div>
 
@@ -349,9 +388,9 @@
         <div id="emptyState" class="hidden text-center py-14 px-6 bg-white rounded-3xl border border-slate-200">
             <div id="emptyStateIcon" class="text-4xl mb-3">🔍</div>
             <h3 id="emptyStateTitle" class="font-display font-bold text-xl text-slate-900 mb-2">No digital products matched your search</h3>
-            <p id="emptyStateDesc" class="text-slate-500 text-sm max-w-lg mx-auto mb-5">Try searching for "School Notebook", "University Notebook", "The Compass", "Mountain Notebook", "Doctor's Notebook", "Free Solo Hearts", or "Word Search".</p>
+            <p id="emptyStateDesc" class="text-slate-500 text-sm max-w-lg mx-auto mb-5">Try searching for "Between Breaths", "Absolutely Not in Love", "School Notebook", "University Notebook", "The Compass", "Free Solo Hearts", or "Word Search".</p>
             <div id="emptyStateTags" class="hidden flex-wrap items-center justify-center gap-2 mb-6"></div>
-            <button onclick="resetFilters()" class="px-6 py-2.5 rounded-xl bg-kolloBlue-600 text-white font-bold text-sm hover:bg-kolloBlue-700 transition cursor-pointer">Show All 26 Products</button>
+            <button onclick="resetFilters()" class="px-6 py-2.5 rounded-xl bg-kolloBlue-600 text-white font-bold text-sm hover:bg-kolloBlue-700 transition cursor-pointer">Show All 28 Products</button>
         </div>
     </section>
 
@@ -999,12 +1038,101 @@
                         <line x1="214" y1="192" x2="280" y2="126" stroke="#0d9488" stroke-width="7" stroke-linecap="round"/>
                         <line x1="224" y1="198" x2="286" y2="136" stroke="#fb7185" stroke-width="7" stroke-linecap="round"/>
                         <polygon points="244,198 312,130 332,150 264,198" fill="#e2e8f0" stroke="#64748b" stroke-width="1"/>
+                    </svg>`,
+                absolutelyNotInLove: `
+                    <svg viewBox="0 0 400 220" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="autumnCafeSky" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#fef3c7"/>
+                                <stop offset="55%" stop-color="#fde68a"/>
+                                <stop offset="100%" stop-color="#fed7aa"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="400" height="220" fill="url(#autumnCafeSky)"/>
+                        <!-- Warm Brick Cafe Backdrop -->
+                        <rect x="242" y="48" width="158" height="172" fill="#7c2d12"/>
+                        <rect x="256" y="84" width="64" height="84" rx="4" fill="#451a03" stroke="#fbbf24" stroke-width="1.5"/>
+                        <path d="M234 52 L400 32 L400 66 L234 78 Z" fill="#991b1b"/>
+                        <!-- Autumn Street Trees -->
+                        <circle cx="48" cy="54" r="36" fill="#d97706" opacity="0.7"/>
+                        <circle cx="88" cy="68" r="28" fill="#ea580c" opacity="0.6"/>
+                        <!-- Cafe Sidewalk Table & Coffee Cup -->
+                        <ellipse cx="52" cy="176" rx="44" ry="12" fill="#d97706"/>
+                        <rect x="48" y="186" width="8" height="34" fill="#451a03"/>
+                        <rect x="46" y="156" width="14" height="16" rx="3" fill="#ffffff" stroke="#78350f" stroke-width="1.5"/>
+                        <path d="M40 132 C34 124 22 128 24 138 C26 146 40 154 40 154 C40 154 54 146 56 138 C58 128 46 124 40 132 Z" fill="#fda4af"/>
+                        <!-- Nora (Architect in Trench Coat + Takeaway Coffee) -->
+                        <circle cx="152" cy="112" r="14" fill="#78350f"/>
+                        <circle cx="152" cy="113" r="10.5" fill="#fde68a"/>
+                        <path d="M132 132 Q152 126 172 132 L178 220 L126 220 Z" fill="#e7d3b5" stroke="#b45309" stroke-width="1.2"/>
+                        <polygon points="146,130 158,130 152,174" fill="#9a3412"/>
+                        <rect x="164" y="148" width="12" height="16" rx="2.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.2"/>
+                        <rect x="163" y="146" width="14" height="3.5" rx="1.5" fill="#1e293b"/>
+                        <!-- Eli (Structural Engineer in Navy Coat + Rolled Blueprints) -->
+                        <circle cx="216" cy="102" r="14" fill="#291d18"/>
+                        <circle cx="215" cy="104" r="11" fill="#fcd34d"/>
+                        <path d="M192 124 Q216 118 240 124 L244 220 L188 220 Z" fill="#0f172a"/>
+                        <rect x="176" y="142" width="22" height="9" rx="4" transform="rotate(-24 176 142)" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/>
+                        <!-- Top Title Banner -->
+                        <rect x="26" y="12" width="348" height="54" rx="14" fill="#0f172a" opacity="0.82"/>
+                        <text x="200" y="36" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="18.5" letter-spacing="0.8">ABSOLUTELY NOT IN LOVE</text>
+                        <text x="200" y="55" text-anchor="middle" fill="#fde68a" font-family="Inter, sans-serif" font-weight="700" font-size="11" letter-spacing="1.8">A ROMANTIC COMEDY NOVEL</text>
+                    </svg>`,
+                betweenBreaths: `
+                    <svg viewBox="0 0 400 220" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="deepOceanRays" x1="0.5" y1="0" x2="0.5" y2="1">
+                                <stop offset="0%" stop-color="#38bdf8"/>
+                                <stop offset="35%" stop-color="#0284c7"/>
+                                <stop offset="72%" stop-color="#0369a1"/>
+                                <stop offset="100%" stop-color="#082f49"/>
+                            </linearGradient>
+                            <radialGradient id="sunSurfaceGlow" cx="0.5" cy="0.55" r="0.45">
+                                <stop offset="0%" stop-color="#fef9c3" stop-opacity="0.95"/>
+                                <stop offset="45%" stop-color="#7dd3fc" stop-opacity="0.45"/>
+                                <stop offset="100%" stop-color="#0284c7" stop-opacity="0"/>
+                            </radialGradient>
+                        </defs>
+                        <rect width="400" height="220" fill="url(#deepOceanRays)"/>
+                        <rect width="400" height="220" fill="url(#sunSurfaceGlow)"/>
+                        <!-- Underwater Sunbeams -->
+                        <polygon points="185,0 215,0 290,220 110,220" fill="#e0f2fe" opacity="0.16"/>
+                        <polygon points="195,0 205,0 245,220 155,220" fill="#fef08a" opacity="0.22"/>
+                        <!-- Freediving Vertical Guide Line -->
+                        <line x1="176" y1="0" x2="224" y2="132" stroke="#0f172a" stroke-width="2" opacity="0.75"/>
+                        <!-- Rising Bubble Trails -->
+                        <circle cx="174" cy="82" r="3" fill="#e0f2fe" opacity="0.75"/>
+                        <circle cx="168" cy="96" r="2.2" fill="#e0f2fe" opacity="0.7"/>
+                        <circle cx="179" cy="108" r="3.5" fill="#e0f2fe" opacity="0.8"/>
+                        <circle cx="212" cy="76" r="2.8" fill="#e0f2fe" opacity="0.75"/>
+                        <circle cx="220" cy="94" r="4" fill="#e0f2fe" opacity="0.8"/>
+                        <circle cx="215" cy="112" r="2.5" fill="#e0f2fe" opacity="0.7"/>
+                        <!-- Diver 1 (Mara Voss) -->
+                        <circle cx="168" cy="134" r="6.5" fill="#082f49"/>
+                        <path d="M162 142 Q168 140 174 142 L173 168 L163 168 Z" fill="#082f49"/>
+                        <line x1="162" y1="145" x2="148" y2="158" stroke="#082f49" stroke-width="3" stroke-linecap="round"/>
+                        <line x1="174" y1="145" x2="195" y2="155" stroke="#082f49" stroke-width="3" stroke-linecap="round"/>
+                        <line x1="165" y1="168" x2="162" y2="192" stroke="#082f49" stroke-width="3.2" stroke-linecap="round"/>
+                        <line x1="171" y1="168" x2="174" y2="192" stroke="#082f49" stroke-width="3.2" stroke-linecap="round"/>
+                        <!-- Diver 2 (Kai Bennett Holding Hands) -->
+                        <circle cx="224" cy="128" r="7" fill="#082f49"/>
+                        <path d="M216 136 Q224 134 232 136 L230 166 L218 166 Z" fill="#082f49"/>
+                        <line x1="216" y1="140" x2="195" y2="155" stroke="#082f49" stroke-width="3.2" stroke-linecap="round"/>
+                        <line x1="232" y1="140" x2="246" y2="154" stroke="#082f49" stroke-width="3.2" stroke-linecap="round"/>
+                        <line x1="220" y1="166" x2="217" y2="188" stroke="#082f49" stroke-width="3.5" stroke-linecap="round"/>
+                        <line x1="228" y1="166" x2="231" y2="188" stroke="#082f49" stroke-width="3.5" stroke-linecap="round"/>
+                        <!-- Freediving Fins -->
+                        <polygon points="215,187 219,187 221,208 212,208" fill="#041929"/>
+                        <polygon points="226,187 230,187 233,208 224,208" fill="#041929"/>
+                        <!-- Title Overlay -->
+                        <text x="200" y="34" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="22" letter-spacing="1.6">BETWEEN BREATHS</text>
+                        <text x="200" y="53" text-anchor="middle" fill="#e0f2fe" font-family="Inter, sans-serif" font-weight="700" font-size="10.5" letter-spacing="2">A FREEDIVING ROMANCE SHORT STORY</text>
                     </svg>`
             };
             return covers[theme] || covers.letters;
         }
 
-        // 1. All 26 Kollo Mart Products with Exact Titles, Prices & Gumroad Links
+        // 1. All 28 Kollo Mart Products with Exact Titles, Prices & Gumroad Links
         const products = [
             {
                 id: 1,
@@ -1012,14 +1140,14 @@
                 category: "kids",
                 categoryLabel: "Kids & Learning",
                 price: 6,
-                rating: 4.9,
-                reviews: 148,
                 badge: "KIDS & LEARNING",
                 badgeColor: "bg-kolloBlue-600",
+                cardBackdrop: "from-amber-50 via-sky-50 to-amber-100/70",
                 gumroadUrl: "https://kollomart.gumroad.com/l/mkgujb",
                 pendingUrl: false,
                 coverSvg: buildCoverSvg("letters"),
                 fileFormat: "Printable PDF Workbook",
+                formatPill: "⚡ Instant PDF",
                 shortDesc: "Guided handwriting practice sheets helping early learners trace and master letters cleanly.",
                 whatsInside: [
                     "Step-by-step letter tracing lines for early learners",
@@ -1034,14 +1162,14 @@
                 category: "puzzles",
                 categoryLabel: "Word Search & Puzzles",
                 price: 6,
-                rating: 4.9,
-                reviews: 192,
                 badge: "LARGE PRINT",
                 badgeColor: "bg-indigo-600",
+                cardBackdrop: "from-slate-900 via-blue-950 to-indigo-950",
                 gumroadUrl: "https://kollomart.gumroad.com/l/bblay",
                 pendingUrl: false,
                 coverSvg: buildCoverSvg("largeWordSearch"),
                 fileFormat: "Printable PDF Puzzle Book",
+                formatPill: "⚡ Instant PDF",
                 shortDesc: "Clear, large-font word search grids designed for comfortable reading and stress-free puzzling.",
                 whatsInside: [
                     "Large, easy-to-read letters and word lists",
@@ -1056,14 +1184,14 @@
                 category: "puzzles",
                 categoryLabel: "Word Search & Puzzles",
                 price: 5,
-                rating: 4.8,
-                reviews: 114,
                 badge: "TRAVEL & CRUISE",
                 badgeColor: "bg-kolloBlue-500",
+                cardBackdrop: "from-sky-900 via-cyan-800 to-sky-950",
                 gumroadUrl: "https://kollomart.gumroad.com/l/mfbwqr",
                 pendingUrl: false,
                 coverSvg: buildCoverSvg("cruise"),
                 fileFormat: "Printable PDF Puzzle Book",
+                formatPill: "⚡ Instant PDF",
                 shortDesc: "Fun ocean and cruise-themed word search puzzles to enjoy on ship decks, flights, or beaches.",
                 whatsInside: [
                     "Cruise ship, port, and vacation-themed word puzzles",
@@ -1078,14 +1206,14 @@
                 category: "coloring",
                 categoryLabel: "Coloring & Activity",
                 price: 5,
-                rating: 5.0,
-                reviews: 206,
                 badge: "COLORING & ACTIVITY",
                 badgeColor: "bg-emerald-600",
+                cardBackdrop: "from-emerald-50 via-teal-50 to-emerald-100/70",
                 gumroadUrl: "https://kollomart.gumroad.com/l/upupat",
                 pendingUrl: false,
                 coverSvg: buildCoverSvg("forest"),
                 fileFormat: "Printable PDF Coloring Book",
+                formatPill: "⚡ Instant PDF",
                 shortDesc: "Peaceful woodland and forest scenes ready to print and color with pencils, crayons, or markers.",
                 whatsInside: [
                     "Nature & woodland scenes for relaxing coloring sessions",
@@ -1100,14 +1228,14 @@
                 category: "adult",
                 categoryLabel: "Adult Puzzles",
                 price: 6,
-                rating: 4.9,
-                reviews: 131,
                 badge: "ADULT PUZZLES",
                 badgeColor: "bg-slate-800",
+                cardBackdrop: "from-slate-900 via-slate-800 to-amber-950",
                 gumroadUrl: "https://kollomart.gumroad.com/l/drzwxr",
                 pendingUrl: false,
                 coverSvg: buildCoverSvg("cryptogram"),
                 fileFormat: "Printable PDF Puzzle Book",
+                formatPill: "⚡ Instant PDF",
                 shortDesc: "30 inspirational and humorous quotes to decode—engaging cipher puzzles built for adults.",
                 whatsInside: [
                     "30 quote cryptograms mixing inspiration and humor",
@@ -1122,14 +1250,14 @@
                 category: "coloring",
                 categoryLabel: "Coloring & Activity",
                 price: 6,
-                rating: 4.9,
-                reviews: 167,
                 badge: "COLOR BY NUMBER",
                 badgeColor: "bg-kolloOrange-500",
+                cardBackdrop: "from-sky-50 via-indigo-50 to-amber-50",
                 gumroadUrl: "https://kollomart.gumroad.com/l/hkluh",
                 pendingUrl: false,
                 coverSvg: buildCoverSvg("colorByNumber"),
                 fileFormat: "Printable PDF Activity Book",
+                formatPill: "⚡ Instant PDF",
                 shortDesc: "Guided number-coded illustrations that make coloring simple, structured, and rewarding.",
                 whatsInside: [
                     "Numbered art pages for guided coloring fun",
@@ -1144,14 +1272,14 @@
                 category: "puzzles",
                 categoryLabel: "Word Search & Puzzles",
                 price: 5,
-                rating: 4.8,
-                reviews: 109,
                 badge: "WORD SEARCH",
                 badgeColor: "bg-amber-600",
+                cardBackdrop: "from-amber-50 via-orange-50 to-yellow-100/70",
                 gumroadUrl: "https://kollomart.gumroad.com/l/qeakf",
                 pendingUrl: false,
                 coverSvg: buildCoverSvg("travel"),
                 fileFormat: "Printable PDF Puzzle Book",
+                formatPill: "⚡ Instant PDF",
                 shortDesc: "25 world-themed word search puzzles to discover words inspired by global travel and exploration.",
                 whatsInside: [
                     "25 travel & world exploration word search puzzles",
@@ -1166,14 +1294,14 @@
                 category: "coloring",
                 categoryLabel: "Coloring & Activity",
                 price: 8,
-                rating: 5.0,
-                reviews: 178,
                 badge: "CUT & PASTE",
                 badgeColor: "bg-kolloRed-500",
+                cardBackdrop: "from-rose-50 via-orange-50 to-amber-50",
                 gumroadUrl: "https://kollomart.gumroad.com/l/orysoe",
                 pendingUrl: false,
                 coverSvg: buildCoverSvg("cutPaste"),
                 fileFormat: "Printable PDF Workbook",
+                formatPill: "⚡ Instant PDF",
                 shortDesc: "Hands-on animal cut-and-paste craft workbook that builds scissor skills and creative imagination.",
                 whatsInside: [
                     "Animal cut-and-paste craft pages for hands-on play",
@@ -1188,14 +1316,14 @@
                 category: "puzzles",
                 categoryLabel: "Word Search & Puzzles",
                 price: 5,
-                rating: 4.8,
-                reviews: 94,
                 badge: "FOODIE FAVORITE",
                 badgeColor: "bg-red-600",
+                cardBackdrop: "from-red-950 via-red-900 to-amber-900",
                 gumroadUrl: "https://kollomart.gumroad.com/l/lvzzn",
                 pendingUrl: false,
                 coverSvg: buildCoverSvg("pizza"),
                 fileFormat: "Printable PDF Puzzle Book",
+                formatPill: "⚡ Instant PDF",
                 shortDesc: "A fun, lighthearted word search book packed with pizza-themed vocabulary for pizza fans.",
                 whatsInside: [
                     "Pizza & pizzeria-themed word search puzzles",
@@ -1210,14 +1338,14 @@
                 category: "puzzles",
                 categoryLabel: "Word Search & Puzzles",
                 price: 7,
-                rating: 4.9,
-                reviews: 121,
                 badge: "FAMILY & WELLNESS",
                 badgeColor: "bg-green-600",
+                cardBackdrop: "from-green-50 via-emerald-50 to-lime-100/70",
                 gumroadUrl: "https://kollomart.gumroad.com/l/vzxcv",
                 pendingUrl: false,
                 coverSvg: buildCoverSvg("healthyFood"),
                 fileFormat: "Printable PDF Puzzle Book",
+                formatPill: "⚡ Instant PDF",
                 shortDesc: "Family-friendly word search puzzles centered around wholesome, healthy foods and nutrition.",
                 whatsInside: [
                     "Healthy food & nutrition-themed word search grids",
@@ -1232,14 +1360,14 @@
                 category: "puzzles",
                 categoryLabel: "Word Search & Puzzles",
                 price: 7,
-                rating: 4.8,
-                reviews: 68,
                 badge: "LINK PENDING",
                 badgeColor: "bg-amber-500",
+                cardBackdrop: "from-emerald-950 via-teal-900 to-slate-900",
                 gumroadUrl: "https://kollomart.gumroad.com",
                 pendingUrl: true,
                 coverSvg: buildCoverSvg("camping"),
                 fileFormat: "Printable PDF Puzzle Book",
+                formatPill: "⚡ Instant PDF",
                 shortDesc: "Outdoor camping and nature word search puzzles—ideal for cabins, tents, and weekend trips.",
                 whatsInside: [
                     "Camping & outdoor adventure word search puzzles",
@@ -1254,14 +1382,14 @@
                 category: "puzzles",
                 categoryLabel: "Word Search & Puzzles",
                 price: 7,
-                rating: 4.9,
-                reviews: 153,
                 badge: "COFFEE EDITION",
                 badgeColor: "bg-amber-800",
+                cardBackdrop: "from-amber-950 via-stone-900 to-amber-900",
                 gumroadUrl: "https://kollomart.gumroad.com/l/nxxbyl",
                 pendingUrl: false,
                 coverSvg: buildCoverSvg("coffee"),
                 fileFormat: "Printable PDF Puzzle Book",
+                formatPill: "⚡ Instant PDF",
                 shortDesc: "Cozy coffee-themed word search puzzles made for morning brews, cafes, and caffeine fans.",
                 whatsInside: [
                     "Coffee & cafe culture word search puzzles",
@@ -1276,14 +1404,14 @@
                 category: "coloring",
                 categoryLabel: "Coloring & Activity",
                 price: 4,
-                rating: 5.0,
-                reviews: 184,
                 badge: "BEST VALUE • $4",
                 badgeColor: "bg-sky-600",
+                cardBackdrop: "from-sky-50 via-blue-50 to-slate-100",
                 gumroadUrl: "https://kollomart.gumroad.com/l/vbwmg",
                 pendingUrl: false,
                 coverSvg: buildCoverSvg("childrenColoring"),
                 fileFormat: "8.5 × 8.5\" Printable PDF",
+                formatPill: "⚡ Instant PDF",
                 shortDesc: "Sweet, kid-friendly illustrations in a square 8.5 × 8.5\" printable format—fun and easy to color.",
                 whatsInside: [
                     "8.5 × 8.5\" square printable coloring pages for children",
@@ -1298,14 +1426,14 @@
                 category: "puzzles",
                 categoryLabel: "Word Search & Puzzles",
                 price: 10,
-                rating: 5.0,
-                reviews: 215,
-                badge: "200+ PUZZLES • MEGA EDITION",
+                badge: "200+ PUZZLES • MEGA",
                 badgeColor: "bg-blue-900",
+                cardBackdrop: "from-slate-200 via-blue-50 to-slate-100",
                 gumroadUrl: "https://kollomart.gumroad.com/l/aqyvo",
                 pendingUrl: false,
                 coverSvg: buildCoverSvg("wordSearchAdventure"),
                 fileFormat: "Mega Printable PDF Collection",
+                formatPill: "⚡ Instant PDF",
                 shortDesc: "Over 200 quick 5–10 minute word search puzzles across varied difficulty levels—fun for all ages.",
                 whatsInside: [
                     "Over 200 engaging word search puzzles with answer keys",
@@ -1320,14 +1448,14 @@
                 category: "coloring",
                 categoryLabel: "Coloring & Activity",
                 price: 4,
-                rating: 4.9,
-                reviews: 139,
                 badge: "2-IN-1 ACTIVITY • $4",
                 badgeColor: "bg-teal-600",
+                cardBackdrop: "from-yellow-50 via-amber-50 to-emerald-50",
                 gumroadUrl: "https://kollomart.gumroad.com/l/zmlgwt",
                 pendingUrl: false,
                 coverSvg: buildCoverSvg("spotDifference"),
                 fileFormat: "Printable PDF Activity Book",
+                formatPill: "⚡ Instant PDF",
                 shortDesc: "Double the fun: compare playful illustrated scenes to spot the differences and color every page.",
                 whatsInside: [
                     "Side-by-side spot-the-difference visual puzzle scenes",
@@ -1342,14 +1470,14 @@
                 category: "kids",
                 categoryLabel: "Kids & Learning",
                 price: 5,
-                rating: 5.0,
-                reviews: 162,
                 badge: "A–Z TRACE & COLOR",
                 badgeColor: "bg-kolloBlue-600",
+                cardBackdrop: "from-sky-50 via-amber-50 to-rose-50",
                 gumroadUrl: "https://kollomart.gumroad.com/l/zpscd",
                 pendingUrl: false,
                 coverSvg: buildCoverSvg("alphabetLearn"),
                 fileFormat: "Printable A–Z Activity PDF",
+                formatPill: "⚡ Instant PDF",
                 shortDesc: "All-in-one A–Z alphabet workbook combining letter tracing, playful object coloring, and matching games.",
                 whatsInside: [
                     "Complete A–Z letter tracing practice pages for early learners",
@@ -1364,14 +1492,14 @@
                 category: "coloring",
                 categoryLabel: "Coloring & Activity",
                 price: 3,
-                rating: 5.0,
-                reviews: 195,
                 badge: "KIDS FAVORITE • $3",
                 badgeColor: "bg-emerald-600",
+                cardBackdrop: "from-sky-100 via-emerald-50 to-lime-100/70",
                 gumroadUrl: "https://kollomart.gumroad.com/l/ivkjkl",
                 pendingUrl: false,
                 coverSvg: buildCoverSvg("dinosaurColoring"),
                 fileFormat: "Printable PDF Coloring Book",
+                formatPill: "⚡ Instant PDF",
                 shortDesc: "Cute dinosaurs and prehistoric adventures made for kids ages 3–9—ready to print and color anytime.",
                 whatsInside: [
                     "Friendly dinosaur illustrations tailored for ages 3–9",
@@ -1386,14 +1514,14 @@
                 category: "coloring",
                 categoryLabel: "Coloring & Activity",
                 price: 5,
-                rating: 5.0,
-                reviews: 142,
-                badge: "ARABIC EDITION • 30 PAGES",
+                badge: "ARABIC EDITION • 30P",
                 badgeColor: "bg-pink-600",
+                cardBackdrop: "from-sky-100 via-pink-50 to-amber-50",
                 gumroadUrl: "https://kollomart.gumroad.com/l/mvayyf",
                 pendingUrl: false,
                 coverSvg: buildCoverSvg("arabicKidsColoring"),
                 fileFormat: "30-Page Printable PDF",
+                formatPill: "⚡ Instant PDF",
                 shortDesc: "30 joyful animal & fairy-tale coloring pages for children (كتاب تلوين للأطفال — مغامرات ممتعة في عالم الألوان).",
                 whatsInside: [
                     "30 printable kids coloring pages featuring cute animals, castles & nature",
@@ -1408,19 +1536,19 @@
                 category: "stories",
                 categoryLabel: "Stories • Sports Romance",
                 price: 6,
-                rating: 5.0,
-                reviews: 89,
                 badge: "SPORTS ROMANCE",
                 badgeColor: "bg-rose-600",
+                cardBackdrop: "from-purple-950 via-rose-950 to-amber-950",
                 gumroadUrl: "https://kollomart.gumroad.com/l/ogyamf",
                 pendingUrl: false,
                 coverSvg: buildCoverSvg("freeSoloHearts"),
-                fileFormat: "Digital Story eBook",
+                fileFormat: "Digital eBook (Instant Read)",
+                formatPill: "📖 eBook • Instant Read",
                 shortDesc: "He walked away. Now the Olympics are making them climb together. A compact, emotional second-chance sports romance by Ehab Hosney.",
                 whatsInside: [
                     "Second-chance, exes-to-lovers Olympic rock-climbing romance novel",
                     "Fast-paced, emotional read with a satisfying happy ending",
-                    "Instant digital download via Gumroad by author Ehab Hosney"
+                    "Instant digital eBook download via Gumroad by author Ehab Hosney"
                 ],
                 samplePreview: "Former champions and exes reunite for a stubborn Olympic dream—where risk on the vertical wall meets risk in the heart."
             },
@@ -1430,19 +1558,19 @@
                 category: "stories",
                 categoryLabel: "Stories • Sports Romance",
                 price: 6,
-                rating: 5.0,
-                reviews: 97,
                 badge: "RODEO ROMANCE",
                 badgeColor: "bg-orange-600",
+                cardBackdrop: "from-orange-950 via-amber-950 to-stone-900",
                 gumroadUrl: "https://kollomart.gumroad.com/l/nadzn",
                 pendingUrl: false,
                 coverSvg: buildCoverSvg("eightSeconds"),
-                fileFormat: "Digital Story eBook",
+                fileFormat: "Digital eBook (Instant Read)",
+                formatPill: "📖 eBook • Instant Read",
                 shortDesc: "Eight seconds on the bull can win a championship—or cost everything. A gripping rodeo sports romance novel full of grit, passion, and heart.",
                 whatsInside: [
                     "High-stakes bull-riding & rodeo sports romance novel",
                     "Passionate, emotional storytelling ready for instant reading",
-                    "Instant digital download via Gumroad"
+                    "Instant digital eBook download via Gumroad"
                 ],
                 samplePreview: "Beneath the golden dust of the rodeo arena, holding on for eight seconds is only half the battle when your heart is on the line."
             },
@@ -1452,14 +1580,14 @@
                 category: "notebooks",
                 categoryLabel: "Notebooks & Journals",
                 price: 5,
-                rating: 5.0,
-                reviews: 76,
                 badge: "100 PAGES • NOTEBOOK",
                 badgeColor: "bg-slate-800",
+                cardBackdrop: "from-slate-900 via-blue-950 to-slate-800",
                 gumroadUrl: "https://kollomart.gumroad.com/l/jojnk",
                 pendingUrl: false,
                 coverSvg: buildCoverSvg("officeNotebook"),
                 fileFormat: "100-Page Printable / Digital PDF",
+                formatPill: "⚡ Instant PDF",
                 shortDesc: "Sleek executive navy & gold Business & Office Notebook containing 100 clean pages for meetings, projects, daily notes, and planning.",
                 whatsInside: [
                     "100 structured pages for office meetings, agendas & daily notes",
@@ -1474,14 +1602,14 @@
                 category: "notebooks",
                 categoryLabel: "Notebooks & Journals",
                 price: 6,
-                rating: 5.0,
-                reviews: 84,
                 badge: "100 PAGES • MEDICAL",
                 badgeColor: "bg-sky-700",
+                cardBackdrop: "from-sky-950 via-blue-900 to-sky-900",
                 gumroadUrl: "https://kollomart.gumroad.com/l/ixcysr",
                 pendingUrl: false,
                 coverSvg: buildCoverSvg("doctorNotebook"),
                 fileFormat: "8.5 × 11\" • 100-Page PDF",
+                formatPill: "⚡ Instant PDF",
                 shortDesc: "Dedicated to all Doctors: an 8.5 × 11 inch, 100-page medical notebook designed to take clinical notes, manage schedules, and track daily progress.",
                 whatsInside: [
                     "100 clean writing pages formatted at 8.5 × 11 inches",
@@ -1496,14 +1624,14 @@
                 category: "notebooks",
                 categoryLabel: "Notebooks & Journals",
                 price: 8,
-                rating: 5.0,
-                reviews: 92,
                 badge: "GOALS JOURNAL • $8",
                 badgeColor: "bg-amber-900",
+                cardBackdrop: "from-stone-900 via-amber-950 to-stone-950",
                 gumroadUrl: "https://kollomart.gumroad.com/l/iqnwkcg",
                 pendingUrl: false,
                 coverSvg: buildCoverSvg("mountainNotebook"),
                 fileFormat: "Printable / Digital Journal PDF",
+                formatPill: "⚡ Instant PDF",
                 shortDesc: "Every summit begins with a single step. A richly styled brown-and-gold Mountain Journal created for goal-setting, daily reflection, and personal growth.",
                 whatsInside: [
                     "Luxury embossed-look brown & gold mountain forest cover design",
@@ -1518,14 +1646,14 @@
                 category: "notebooks",
                 categoryLabel: "Notebooks & Journals",
                 price: 8,
-                rating: 5.0,
-                reviews: 104,
                 badge: "256 LINED PAGES • $8",
                 badgeColor: "bg-amber-900",
+                cardBackdrop: "from-amber-950 via-stone-900 to-stone-950",
                 gumroadUrl: "https://kollomart.gumroad.com/l/bxkarz",
                 pendingUrl: false,
                 coverSvg: buildCoverSvg("compassNotebook"),
                 fileFormat: "256-Page • 8.5 × 11 in PDF",
+                formatPill: "⚡ Instant PDF",
                 shortDesc: "Every journey begins with a single line. A rich topographic brown-and-gold Compass Notebook with 256 lined pages (8.5 × 11 in) to plan, reflect, and create.",
                 whatsInside: [
                     "256 lined pages formatted at 8.5 × 11 inches for generous daily writing",
@@ -1540,14 +1668,14 @@
                 category: "notebooks",
                 categoryLabel: "Notebooks & Journals",
                 price: 6,
-                rating: 5.0,
-                reviews: 88,
                 badge: "ACADEMIC NOTES • $6",
                 badgeColor: "bg-stone-800",
+                cardBackdrop: "from-stone-200 via-amber-50 to-stone-300",
                 gumroadUrl: "https://kollomart.gumroad.com/l/enquyc",
                 pendingUrl: false,
                 coverSvg: buildCoverSvg("universityNotebook"),
                 fileFormat: "Printable / Digital Academic PDF",
+                formatPill: "⚡ Instant PDF",
                 shortDesc: "Designed for college and university students to organize lecture notes, study summaries, seminar takeaways, and academic coursework.",
                 whatsInside: [
                     "Clean campus & academic notes cover designed for university students",
@@ -1562,14 +1690,14 @@
                 category: "notebooks",
                 categoryLabel: "Notebooks & Journals",
                 price: 5,
-                rating: 5.0,
-                reviews: 79,
                 badge: "SCHOOL EDITION • $5",
                 badgeColor: "bg-blue-700",
+                cardBackdrop: "from-blue-50 via-amber-50 to-sky-100",
                 gumroadUrl: "https://kollomart.gumroad.com/l/nwdqv",
                 pendingUrl: false,
                 coverSvg: buildCoverSvg("schoolNotebook"),
                 fileFormat: "Printable / Digital School PDF",
+                formatPill: "⚡ Instant PDF",
                 shortDesc: "A bright, structured School Notebook for students to keep daily class notes, homework tasks, study reminders, and grades organized in one place.",
                 whatsInside: [
                     "Cheerful school stationery & notes cover built for daily classwork",
@@ -1577,6 +1705,50 @@
                     "Instant digital download via Gumroad—print at home or use on your tablet"
                 ],
                 samplePreview: "Designed to help students stay organized from morning classes to homework review."
+            },
+            {
+                id: 27,
+                title: "ABSOLUTELY NOT IN LOVE (A Romantic Comedy Novel)",
+                category: "stories",
+                categoryLabel: "Stories • Romantic Comedy",
+                price: 5,
+                badge: "ROMANTIC COMEDY • $5",
+                badgeColor: "bg-rose-500",
+                cardBackdrop: "from-amber-100 via-orange-50 to-rose-100",
+                gumroadUrl: "https://kollomart.gumroad.com/l/ffbmba",
+                pendingUrl: false,
+                coverSvg: buildCoverSvg("absolutelyNotInLove"),
+                fileFormat: "Digital eBook (Instant Read)",
+                formatPill: "📖 eBook • Instant Read",
+                shortDesc: "A heartwarming romantic comedy about Nora Calloway, an ambitious architect who meets structural engineer Eli Navarro after accidentally taking his coffee—turning workplace clashes into unexpected love.",
+                whatsInside: [
+                    "Heartwarming workplace & coffee-mix-up romantic comedy novel",
+                    "Follows architect Nora Calloway & structural engineer Eli Navarro",
+                    "Instant digital eBook download via Gumroad for immediate reading"
+                ],
+                samplePreview: "From awkward encounters, workplace disagreements, and hilarious misunderstandings to a love that cannot always be planned."
+            },
+            {
+                id: 28,
+                title: "BETWEEN BREATHS (A Short Story)",
+                category: "stories",
+                categoryLabel: "Stories • Freediving Romance",
+                price: 4,
+                badge: "SHORT STORY • $4",
+                badgeColor: "bg-sky-600",
+                cardBackdrop: "from-sky-950 via-cyan-900 to-blue-950",
+                gumroadUrl: "https://kollomart.gumroad.com/l/uyvrvd",
+                pendingUrl: false,
+                coverSvg: buildCoverSvg("betweenBreaths"),
+                fileFormat: "Digital eBook (Instant Read)",
+                formatPill: "📖 eBook • Instant Read",
+                shortDesc: "Set in the world of competitive freediving, Mara Voss and her safety partner Kai Bennett train for the World Championships—discovering that true strength lies in trusting someone to bring you back to the surface.",
+                whatsInside: [
+                    "Captivating romantic short story set in competitive freediving",
+                    "Follows champion Mara Voss & safety partner Kai Bennett",
+                    "Instant digital eBook download via Gumroad for immediate reading"
+                ],
+                samplePreview: "Facing danger, painful memories, and a record-breaking dive, trust slowly turns into love beneath the waves."
             }
         ];
 
@@ -1585,7 +1757,7 @@
         let activeCategory = 'all';
         let searchQuery = '';
 
-        // 3. Render Product Grid with Tailored Cover Art & Direct Gumroad Checkout
+        // 3. Render Product Grid with 3D Book Jacket Showcase & Direct Gumroad Checkout
         function renderProducts() {
             const grid = document.getElementById('productGrid');
             const emptyState = document.getElementById('emptyState');
@@ -1619,61 +1791,41 @@
                 emptyStateTags.classList.add('hidden');
                 emptyStateTags.innerHTML = '';
 
-                if (activeCategory === 'notebooks' && !searchQuery.trim()) {
-                    emptyStateIcon.textContent = '📓';
-                    emptyStateTitle.textContent = 'Notebooks Collection — Ready to Upload';
-                    emptyStateDesc.textContent = 'Send your Notebook titles, prices, cover images, and Gumroad links in the chat to publish them right here!';
-                    emptyStateTags.classList.remove('hidden');
-                    emptyStateTags.classList.add('flex');
-                    emptyStateTags.innerHTML = `
-                        <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">Lined Journals</span>
-                        <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">Daily Planners</span>
-                        <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">Composition Books</span>
-                        <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">Study Notebooks</span>
-                    `;
-                } else if (activeCategory === 'stories' && !searchQuery.trim()) {
-                    emptyStateIcon.textContent = '📖';
-                    emptyStateTitle.textContent = 'Stories Collection (Romance, Sport & More) — Ready to Upload';
-                    emptyStateDesc.textContent = 'Send your Story titles, genres, prices, cover images, and Gumroad links in the chat to showcase them here!';
-                    emptyStateTags.classList.remove('hidden');
-                    emptyStateTags.classList.add('flex');
-                    emptyStateTags.innerHTML = `
-                        <span class="px-3 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200 text-xs font-semibold">💕 Romance Stories</span>
-                        <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold">⚽ Sport Stories</span>
-                        <span class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-semibold">✨ Adventure &amp; Drama</span>
-                        <span class="px-3 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200 text-xs font-semibold">📚 Short Story eBooks</span>
-                    `;
-                } else {
-                    emptyStateIcon.textContent = '🔍';
-                    emptyStateTitle.textContent = 'No digital products matched your search';
-                    emptyStateDesc.textContent = 'Try searching for "Dinosaur", "Word Search", "Alphabet", "Forest", "Coffee", or "Cryptogram".';
-                }
+                emptyStateIcon.textContent = '🔍';
+                emptyStateTitle.textContent = 'No digital products matched your search';
+                emptyStateDesc.textContent = 'Try searching for "Between Breaths", "Absolutely Not in Love", "Dinosaur", "Word Search", "Alphabet", "Forest", or "Notebook".';
                 return;
             }
 
             emptyState.classList.add('hidden');
             grid.innerHTML = filtered.map(product => `
                 <article class="bg-white rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col overflow-hidden group">
-                    <!-- Tailored Visual Book Cover Preview -->
-                    <div onclick="openPreviewModal(${product.id})" class="relative h-48 bg-slate-100 cursor-pointer overflow-hidden border-b border-slate-100">
-                        <div class="w-full h-full group-hover:scale-105 transition-transform duration-300">
-                            ${product.coverSvg}
+                    <!-- 3D Book Jacket Showcase Preview -->
+                    <div onclick="openPreviewModal(${product.id})" class="relative h-56 bg-gradient-to-br ${product.cardBackdrop || 'from-slate-100 to-slate-200'} cursor-pointer overflow-hidden border-b border-slate-100 flex items-center justify-center p-4 pt-9">
+                        <div class="book-3d-wrap w-full max-w-[235px] h-[146px] flex items-center justify-center">
+                            <div class="book-3d-cover w-full h-full bg-white">
+                                <span class="book-3d-spine"></span>
+                                <span class="book-3d-sheen"></span>
+                                ${product.coverSvg}
+                            </div>
                         </div>
                         <div class="absolute top-3 left-3 flex items-center gap-1.5 z-10">
                             <span class="${product.badgeColor} text-white text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-sm">
                                 ${product.badge}
                             </span>
                         </div>
-                        <span class="absolute bottom-3 right-3 text-[11px] font-bold bg-slate-900/75 text-white px-2.5 py-1 rounded-lg backdrop-blur-xs">
+                        <span class="absolute bottom-2.5 right-3 text-[11px] font-bold bg-slate-900/80 text-white px-2.5 py-1 rounded-lg backdrop-blur-xs z-10">
                             👁 Quick View
                         </span>
                     </div>
 
                     <!-- Card Body -->
                     <div class="p-5 flex-1 flex flex-col">
-                        <div class="flex items-center justify-between text-xs text-slate-500 mb-1.5">
-                            <span class="font-semibold text-kolloBlue-600">${product.categoryLabel}</span>
-                            <span class="font-bold text-slate-700">★ ${product.rating} <span class="text-slate-400 font-normal">(${product.reviews})</span></span>
+                        <div class="flex items-center justify-between gap-2 text-xs text-slate-500 mb-2">
+                            <span class="font-semibold text-kolloBlue-600 truncate">${product.categoryLabel}</span>
+                            <span class="shrink-0 text-[11px] font-bold px-2 py-0.5 rounded-full ${product.category === 'stories' ? 'bg-rose-50 text-rose-700 border border-rose-200/70' : 'bg-emerald-50 text-emerald-700 border border-emerald-200/70'}">
+                                ${product.formatPill || '⚡ Instant PDF'}
+                            </span>
                         </div>
 
                         <h3 onclick="openPreviewModal(${product.id})" class="font-display font-bold text-base sm:text-lg text-slate-900 leading-snug mb-2 group-hover:text-kolloBlue-600 transition cursor-pointer">
@@ -1693,7 +1845,7 @@
                         <!-- Price & Direct Gumroad + Bag Row -->
                         <div class="pt-3.5 border-t border-slate-100 flex items-center justify-between gap-2">
                             <div>
-                                <span class="text-[11px] text-slate-400 block">Instant Digital</span>
+                                <span class="text-[11px] text-slate-400 block">${product.category === 'stories' ? 'eBook Download' : 'Instant Digital'}</span>
                                 <span class="font-display font-extrabold text-2xl text-slate-900">$${product.price}</span>
                             </div>
 
@@ -1715,7 +1867,7 @@
                                     rel="noopener noreferrer"
                                     class="px-4 py-2.5 rounded-xl bg-kolloRed-500 hover:bg-kolloRed-600 text-white font-bold text-xs sm:text-sm shadow-sm transition inline-flex items-center gap-1"
                                 >
-                                    <span>Buy on Gumroad</span>
+                                    <span>${product.category === 'stories' ? 'Buy eBook' : 'Buy on Gumroad'}</span>
                                 </a>
                             </div>
                         </div>
@@ -1768,13 +1920,19 @@
                     <button onclick="closePreviewModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition cursor-pointer">✕</button>
                 </div>
 
-                <div class="h-52 rounded-2xl overflow-hidden border border-slate-200 mb-5 bg-slate-100">
-                    ${p.coverSvg}
+                <div class="h-56 rounded-2xl overflow-hidden border border-slate-200 mb-5 bg-gradient-to-br ${p.cardBackdrop || 'from-slate-100 to-slate-200'} flex items-center justify-center p-4">
+                    <div class="book-3d-wrap w-full max-w-[270px] h-[168px]">
+                        <div class="book-3d-cover w-full h-full bg-white">
+                            <span class="book-3d-spine"></span>
+                            <span class="book-3d-sheen"></span>
+                            ${p.coverSvg}
+                        </div>
+                    </div>
                 </div>
 
                 <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80 mb-5 flex flex-wrap items-center justify-between gap-3 text-xs">
                     <div><strong class="text-slate-800">Format:</strong> <span class="text-slate-600">${p.fileFormat}</span></div>
-                    <div><strong class="text-slate-800">Rating:</strong> <span class="text-amber-500 font-bold">★ ${p.rating}</span> (${p.reviews} reviews)</div>
+                    <div><span class="font-bold px-2.5 py-1 rounded-full ${p.category === 'stories' ? 'bg-rose-50 text-rose-700 border border-rose-200' : 'bg-emerald-50 text-emerald-700 border border-emerald-200'}">${p.formatPill || '⚡ Instant PDF'}</span></div>
                     <div><strong class="text-emerald-600">✓ Instant Gumroad Delivery</strong></div>
                 </div>
 
@@ -1875,9 +2033,9 @@
                     <div class="text-center py-12">
                         <div class="text-5xl mb-3">🛍️</div>
                         <h4 class="font-display font-bold text-lg text-slate-900 mb-1">Your Bundle Bag is empty</h4>
-                        <p class="text-xs text-slate-500 mb-5">Add any of our 26 books, notebooks &amp; stories or jump straight to Gumroad on any product card.</p>
+                        <p class="text-xs text-slate-500 mb-5">Add any of our 28 books, notebooks &amp; stories or jump straight to Gumroad on any product card.</p>
                         <button onclick="toggleCart(false)" class="px-5 py-2.5 rounded-xl bg-kolloBlue-600 text-white text-xs font-bold hover:bg-kolloBlue-700 transition cursor-pointer">
-                            Browse 26 Digital Titles
+                            Browse 28 Digital Titles
                         </button>
                     </div>
                 `;
