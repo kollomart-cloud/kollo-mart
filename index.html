@@ -215,12 +215,15 @@
                         </div>
 
                         <div class="grid grid-cols-2 gap-3">
-                            <div onclick="openProductModal(30)" class="bg-white p-3.5 rounded-2xl border border-slate-200/80 shadow-sm hover:border-kolloBlue-400 transition cursor-pointer">
-                                <span class="inline-block text-[10px] font-bold bg-blue-100 text-blue-800 px-2 py-0.5 rounded-full mb-2">NEW AI TOOLKIT</span>
-                                <h3 class="font-display font-bold text-xs sm:text-sm text-slate-900 leading-snug mb-1">AI Productivity Blueprint (100+ Prompts)</h3>
-                                <div class="flex items-baseline gap-1.5">
-                                    <span class="font-extrabold text-emerald-600 text-sm">$4</span>
-                                    <span class="text-[11px] text-slate-400 line-through">$10</span>
+                            <div onclick="openProductModal(30)" class="bg-white p-3.5 rounded-2xl border border-slate-200/80 shadow-sm hover:border-kolloBlue-400 transition cursor-pointer flex items-center gap-3">
+                                <img src="https://github.com/user-attachments/assets/1f09fecc-d248-4a7d-bcc4-7a4cf6ee4fba" alt="AI Productivity Blueprint" class="w-12 h-16 object-cover rounded-lg shadow-sm shrink-0">
+                                <div>
+                                    <span class="inline-block text-[10px] font-bold bg-blue-100 text-blue-800 px-2 py-0.5 rounded-full mb-1">NEW AI</span>
+                                    <h3 class="font-display font-bold text-xs text-slate-900 leading-snug mb-1 line-clamp-2">AI Productivity Blueprint</h3>
+                                    <div class="flex items-baseline gap-1.5">
+                                        <span class="font-extrabold text-emerald-600 text-sm">$4</span>
+                                        <span class="text-[11px] text-slate-400 line-through">$10</span>
+                                    </div>
                                 </div>
                             </div>
 
@@ -376,11 +379,14 @@
     <!-- 6. Product Quick-Preview Modal -->
     <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
         <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200">
-            <div id="modal-header-banner" class="p-6 bg-gradient-to-br from-kolloBlue-600 to-slate-900 text-white relative">
+            <div id="modal-header-banner" class="p-6 bg-gradient-to-br from-kolloBlue-600 to-slate-900 text-white relative flex items-center gap-4">
                 <button onclick="closeProductModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center font-bold cursor-pointer">✕</button>
-                <span id="modal-badge" class="inline-block text-[10px] font-extrabold uppercase tracking-wider bg-amber-400 text-slate-950 px-2.5 py-1 rounded-full mb-2">🔥 BLACK FRIDAY $4</span>
-                <h3 id="modal-title" class="font-display font-extrabold text-xl sm:text-2xl leading-snug"></h3>
-                <p id="modal-category" class="text-xs text-sky-200 mt-1"></p>
+                <img id="modal-cover-img" src="" alt="Product Cover" class="w-20 h-28 object-cover rounded-xl shadow-lg border border-white/20 shrink-0 hidden">
+                <div class="pr-8">
+                    <span id="modal-badge" class="inline-block text-[10px] font-extrabold uppercase tracking-wider bg-amber-400 text-slate-950 px-2.5 py-1 rounded-full mb-2">🔥 BLACK FRIDAY $4</span>
+                    <h3 id="modal-title" class="font-display font-extrabold text-xl sm:text-2xl leading-snug"></h3>
+                    <p id="modal-category" class="text-xs text-sky-200 mt-1"></p>
+                </div>
             </div>
             <div class="p-6 space-y-4">
                 <p id="modal-desc" class="text-sm text-slate-600 leading-relaxed"></p>
@@ -477,6 +483,7 @@
                 badgeColor: "bg-blue-700",
                 cardBackdrop: "from-slate-900 via-blue-950 to-indigo-900",
                 darkCover: true,
+                imageUrl: "https://github.com/user-attachments/assets/1f09fecc-d248-4a7d-bcc4-7a4cf6ee4fba",
                 originalPrice: 10,
                 salePrice: 4,
                 shortDesc: "Using Artificial Intelligence to enable elite personal productivity: 100+ ready-to-copy ChatGPT prompts for deep work, planning, writing, and workflow automation.",
@@ -492,6 +499,7 @@
                 badge: "NEW 2027",
                 badgeColor: "bg-emerald-600",
                 cardBackdrop: "from-emerald-50 to-teal-100",
+                imageUrl: "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=600&q=80",
                 originalPrice: 9,
                 salePrice: 4,
                 shortDesc: "Complete 2027 year-at-a-glance calendar, goal map, 31-day habit tracker, weekly spread & daily time-blocking PDF.",
@@ -507,6 +515,7 @@
                 badge: "KIDS LEARNING",
                 badgeColor: "bg-sky-600",
                 cardBackdrop: "from-sky-50 to-blue-100",
+                imageUrl: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=600&q=80",
                 originalPrice: 7,
                 salePrice: 4,
                 shortDesc: "Fun A–Z letter tracing, phonics illustrations, and handwriting practice pages for preschool and kindergarten.",
@@ -520,6 +529,7 @@
                 badge: "EARLY MATH",
                 badgeColor: "bg-indigo-600",
                 cardBackdrop: "from-indigo-50 to-sky-100",
+                imageUrl: "https://images.unsplash.com/photo-1596495578065-6e0763fa1178?auto=format&fit=crop&w=600&q=80",
                 originalPrice: 7,
                 salePrice: 4,
                 shortDesc: "Counting games, number tracing 1–20, and visual beginner addition puzzles for young learners.",
@@ -535,6 +545,7 @@
                 badge: "BESTSELLER",
                 badgeColor: "bg-blue-600",
                 cardBackdrop: "from-blue-50 to-indigo-100",
+                imageUrl: "https://images.unsplash.com/photo-1611996575749-79a3a250f948?auto=format&fit=crop&w=600&q=80",
                 originalPrice: 7,
                 salePrice: 4,
                 shortDesc: "Large-print themed word search puzzles with complete answer keys — relaxing screen-free fun for all ages.",
@@ -548,6 +559,7 @@
                 badge: "TRAVEL EDITION",
                 badgeColor: "bg-teal-600",
                 cardBackdrop: "from-teal-50 to-emerald-100",
+                imageUrl: "https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=600&q=80",
                 originalPrice: 7,
                 salePrice: 4,
                 shortDesc: "Explore famous landmarks, countries, and global cities through engaging themed word grids.",
@@ -561,6 +573,7 @@
                 badge: "NATURE PUZZLES",
                 badgeColor: "bg-emerald-600",
                 cardBackdrop: "from-emerald-50 to-teal-100",
+                imageUrl: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=600&q=80",
                 originalPrice: 6,
                 salePrice: 4,
                 shortDesc: "Discover forest wildlife, marine creatures, and botanical wonders in clean printable grids.",
@@ -574,6 +587,7 @@
                 badge: "HOLIDAY FAVORITE",
                 badgeColor: "bg-rose-600",
                 cardBackdrop: "from-rose-50 to-amber-100",
+                imageUrl: "https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=600&q=80",
                 originalPrice: 7,
                 salePrice: 4,
                 shortDesc: "Festive winter, autumn, and holiday word puzzles perfect for family game nights and cozy evenings.",
@@ -587,6 +601,7 @@
                 badge: "POP CULTURE",
                 badgeColor: "bg-purple-600",
                 cardBackdrop: "from-purple-50 to-pink-100",
+                imageUrl: "https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=600&q=80",
                 originalPrice: 7,
                 salePrice: 4,
                 shortDesc: "Nostalgic cinema, iconic bands, and entertainment trivia packed into entertaining word searches.",
@@ -600,6 +615,7 @@
                 badge: "COZY EDITION",
                 badgeColor: "bg-amber-600",
                 cardBackdrop: "from-amber-50 to-orange-100",
+                imageUrl: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=80",
                 originalPrice: 6,
                 salePrice: 4,
                 shortDesc: "International cuisines, café favorites, and baking vocabulary in easy-to-read large print.",
@@ -613,6 +629,7 @@
                 badge: "SPORTS EDITION",
                 badgeColor: "bg-blue-700",
                 cardBackdrop: "from-sky-50 to-indigo-100",
+                imageUrl: "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=600&q=80",
                 originalPrice: 6,
                 salePrice: 4,
                 shortDesc: "Action-packed word puzzles covering football, basketball, tennis, and Olympic sports.",
@@ -626,6 +643,7 @@
                 badge: "KIDS PUZZLES",
                 badgeColor: "bg-cyan-600",
                 cardBackdrop: "from-cyan-50 to-blue-100",
+                imageUrl: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80",
                 originalPrice: 6,
                 salePrice: 4,
                 shortDesc: "Kid-friendly vocabulary puzzles featuring planets, astronauts, jungle animals, and dinosaurs.",
@@ -641,6 +659,7 @@
                 badge: "KIDS FAVORITE",
                 badgeColor: "bg-emerald-600",
                 cardBackdrop: "from-emerald-50 to-lime-100",
+                imageUrl: "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=600&q=80",
                 originalPrice: 6,
                 salePrice: 4,
                 shortDesc: "Bold, easy-to-color prehistoric dinosaurs designed for kids ages 4–10. Print unlimited pages!",
@@ -654,6 +673,7 @@
                 badge: "BOLD & EASY",
                 badgeColor: "bg-orange-500",
                 cardBackdrop: "from-orange-50 to-amber-100",
+                imageUrl: "https://images.unsplash.com/photo-1560421683-6856ea585c78?auto=format&fit=crop&w=600&q=80",
                 originalPrice: 6,
                 salePrice: 4,
                 shortDesc: "Adorable woodland and farm animals with thick outlines made for crayons, markers, and colored pencils.",
@@ -667,6 +687,7 @@
                 badge: "2-IN-1 FUN",
                 badgeColor: "bg-violet-600",
                 cardBackdrop: "from-violet-50 to-purple-100",
+                imageUrl: "https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?auto=format&fit=crop&w=600&q=80",
                 originalPrice: 6,
                 salePrice: 4,
                 shortDesc: "Double the fun: find hidden differences between playful scenes and color every page.",
@@ -680,6 +701,7 @@
                 badge: "FINE MOTOR",
                 badgeColor: "bg-pink-600",
                 cardBackdrop: "from-pink-50 to-rose-100",
+                imageUrl: "https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=600&q=80",
                 originalPrice: 7,
                 salePrice: 4,
                 shortDesc: "Interactive cut, match, and glue crafts that build fine motor skills and creativity at home.",
@@ -693,6 +715,7 @@
                 badge: "MINDFUL ART",
                 badgeColor: "bg-indigo-600",
                 cardBackdrop: "from-indigo-50 to-purple-100",
+                imageUrl: "https://images.unsplash.com/photo-1544967082-d9d25d867d66?auto=format&fit=crop&w=600&q=80",
                 originalPrice: 8,
                 salePrice: 4,
                 shortDesc: "Intricate floral mandalas and geometric patterns crafted to help adults unwind and relax.",
@@ -706,6 +729,7 @@
                 badge: "FANTASY",
                 badgeColor: "bg-fuchsia-600",
                 cardBackdrop: "from-fuchsia-50 to-pink-100",
+                imageUrl: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=600&q=80",
                 originalPrice: 6,
                 salePrice: 4,
                 shortDesc: "Enchanting castles, rainbows, and friendly unicorns ready to print and color again and again.",
@@ -719,6 +743,7 @@
                 badge: "ACTION PACK",
                 badgeColor: "bg-blue-600",
                 cardBackdrop: "from-blue-50 to-cyan-100",
+                imageUrl: "https://images.unsplash.com/photo-1517976487492-5750f3195933?auto=format&fit=crop&w=600&q=80",
                 originalPrice: 6,
                 salePrice: 4,
                 shortDesc: "Fire trucks, rockets, race cars, and construction machines in crisp high-resolution line art.",
@@ -734,6 +759,7 @@
                 badge: "BRAIN TRAINING",
                 badgeColor: "bg-slate-800",
                 cardBackdrop: "from-slate-100 to-zinc-200",
+                imageUrl: "https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=600&q=80",
                 originalPrice: 8,
                 salePrice: 4,
                 shortDesc: "Decode famous quotes, clever riddles, and logic challenges with hints and full solutions included.",
@@ -749,6 +775,7 @@
                 badge: "256 PAGES",
                 badgeColor: "bg-slate-800",
                 cardBackdrop: "from-amber-50 to-stone-200",
+                imageUrl: "https://images.unsplash.com/photo-1531346878377-a5be20888e57?auto=format&fit=crop&w=600&q=80",
                 originalPrice: 8,
                 salePrice: 4,
                 shortDesc: "Clean 256-page digital & printable lined notebook for daily journaling, study notes, and GoodNotes.",
@@ -762,6 +789,7 @@
                 badge: "DOT GRID",
                 badgeColor: "bg-teal-700",
                 cardBackdrop: "from-teal-50 to-slate-200",
+                imageUrl: "https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=600&q=80",
                 originalPrice: 8,
                 salePrice: 4,
                 shortDesc: "Versatile 256-page dot-grid PDF built for bullet journaling, sketching, habit layouts, and project planning.",
@@ -775,6 +803,7 @@
                 badge: "WELLNESS",
                 badgeColor: "bg-amber-600",
                 cardBackdrop: "from-amber-50 to-yellow-100",
+                imageUrl: "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=600&q=80",
                 originalPrice: 7,
                 salePrice: 4,
                 shortDesc: "Guided morning & evening prompts to build positivity, clarity, and calm daily routines.",
@@ -788,6 +817,7 @@
                 badge: "STUDENT PRO",
                 badgeColor: "bg-blue-700",
                 cardBackdrop: "from-blue-50 to-slate-100",
+                imageUrl: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=600&q=80",
                 originalPrice: 7,
                 salePrice: 4,
                 shortDesc: "Structured Cornell cue, notes, and summary layout designed for students, researchers, and professionals.",
@@ -801,6 +831,7 @@
                 badge: "FINANCE",
                 badgeColor: "bg-emerald-700",
                 cardBackdrop: "from-emerald-50 to-green-100",
+                imageUrl: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=600&q=80",
                 originalPrice: 8,
                 salePrice: 4,
                 shortDesc: "Take control of your money with bill checklists, debt payoff trackers, and monthly budget sheets.",
@@ -814,6 +845,7 @@
                 badge: "HOME ORGANIZER",
                 badgeColor: "bg-orange-600",
                 cardBackdrop: "from-orange-50 to-amber-100",
+                imageUrl: "https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=600&q=80",
                 originalPrice: 6,
                 salePrice: 4,
                 shortDesc: "Plan weekly meals, track pantry staples, and organize categorized shopping lists effortlessly.",
@@ -829,6 +861,7 @@
                 badge: "SPORTS ROMANCE",
                 badgeColor: "bg-rose-600",
                 cardBackdrop: "from-rose-50 to-orange-100",
+                imageUrl: "https://images.unsplash.com/photo-1522163182402-834f871fd851?auto=format&fit=crop&w=600&q=80",
                 originalPrice: 8,
                 salePrice: 4,
                 shortDesc: "High-stakes climbing, slow-burn chemistry, and an unforgettable romance on the edge of the cliffs.",
@@ -842,6 +875,7 @@
                 badge: "WESTERN ROMANCE",
                 badgeColor: "bg-amber-700",
                 cardBackdrop: "from-amber-50 to-orange-100",
+                imageUrl: "https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&w=600&q=80",
                 originalPrice: 8,
                 salePrice: 4,
                 shortDesc: "A champion bull rider and a fiercely independent small-town veterinarian collide in this heartfelt romance.",
@@ -855,6 +889,7 @@
                 badge: "ROM-COM",
                 badgeColor: "bg-pink-600",
                 cardBackdrop: "from-pink-50 to-rose-100",
+                imageUrl: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=600&q=80",
                 originalPrice: 8,
                 salePrice: 4,
                 shortDesc: "Witty banter, fake-dating chaos, and laugh-out-loud moments when workplace rivals share a cabin.",
@@ -868,6 +903,7 @@
                 badge: "CONTEMPORARY",
                 badgeColor: "bg-indigo-600",
                 cardBackdrop: "from-indigo-50 to-blue-100",
+                imageUrl: "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=600&q=80",
                 originalPrice: 6,
                 salePrice: 4,
                 shortDesc: "A deeply moving second-chance love story about healing, music, and finding home again.",
@@ -918,16 +954,22 @@
                 const salePrice = product.salePrice || 4;
                 const savings = originalPrice - salePrice;
                 const discountPct = Math.round((savings / originalPrice) * 100);
-                const titleColor = product.darkCover ? 'text-white group-hover:text-amber-300' : 'text-slate-900 group-hover:text-kolloBlue-700';
-                const subColor = product.darkCover ? 'text-sky-200' : 'text-slate-500';
-                const previewLinkColor = product.darkCover ? 'text-amber-300' : 'text-kolloBlue-600';
 
                 return `
                     <article class="product-card bg-white rounded-2xl border border-slate-200/90 overflow-hidden flex flex-col justify-between shadow-sm">
                         <div>
-                            <!-- Clean Stylistic Cover Preview -->
-                            <div class="relative aspect-[16/10] bg-gradient-to-br ${product.cardBackdrop} p-5 flex flex-col justify-between cursor-pointer group border-b border-slate-100" onclick="openProductModal(${product.id})">
-                                <div class="flex items-center justify-between gap-2 z-10">
+                            <!-- Product Image Cover Preview -->
+                            <div class="relative aspect-[4/3] bg-gradient-to-br ${product.cardBackdrop} overflow-hidden cursor-pointer group border-b border-slate-100" onclick="openProductModal(${product.id})">
+                                <img
+                                    src="${product.imageUrl}"
+                                    alt="${product.title}"
+                                    loading="lazy"
+                                    onerror="this.style.display='none'"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                                >
+                                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/65 via-slate-950/15 to-transparent"></div>
+
+                                <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 z-10">
                                     <span class="${product.badgeColor} text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-sm">
                                         ${product.badge}
                                     </span>
@@ -936,15 +978,9 @@
                                     </span>
                                 </div>
 
-                                <div class="my-auto pt-2">
-                                    <p class="font-display font-extrabold ${titleColor} text-base leading-snug line-clamp-2 transition">
-                                        ${product.title}
-                                    </p>
-                                </div>
-
-                                <div class="flex items-center justify-between text-[11px] font-semibold ${subColor}">
+                                <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-[11px] font-semibold text-white z-10">
                                     <span>Instant Digital PDF</span>
-                                    <span class="${previewLinkColor} font-bold group-hover:underline">Preview 👁️</span>
+                                    <span class="bg-white/20 backdrop-blur-sm px-2.5 py-0.5 rounded-full font-bold group-hover:bg-white/30 transition">Preview 👁️</span>
                                 </div>
                             </div>
 
@@ -1032,6 +1068,14 @@
             if (!p) return;
             const savings = p.originalPrice - p.salePrice;
             const pct = Math.round((savings / p.originalPrice) * 100);
+
+            const modalImg = document.getElementById('modal-cover-img');
+            if (p.imageUrl) {
+                modalImg.src = p.imageUrl;
+                modalImg.classList.remove('hidden');
+            } else {
+                modalImg.classList.add('hidden');
+            }
 
             document.getElementById('modal-badge').textContent = `🔥 BLACK FRIDAY — SAVE $${savings}`;
             document.getElementById('modal-title').textContent = p.title;
