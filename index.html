@@ -153,6 +153,39 @@
         </div>
     </div>
 
+    <!-- Year-End / December Sale Top Promo Banner -->
+    <div id="promoBanner" class="bg-gradient-to-r from-slate-950 via-kolloBlue-900 to-slate-950 text-white border-b border-amber-400/30 relative z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs sm:text-sm text-center">
+            <div class="flex items-center gap-2 font-bold">
+                <span class="bg-kolloOrange-500 text-white text-[10px] sm:text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full animate-pulse">
+                    🎉 Holiday &amp; Year-End Sale
+                </span>
+                <span>Every Book, Notebook &amp; Story Now Just <strong class="text-amber-300 text-sm sm:text-base">$4.00</strong> (Through Dec 31, 2026)!</span>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <span class="text-slate-300 hidden md:inline">Promo code:</span>
+                <button
+                    onclick="copyPromoCode('KOLLO4')"
+                    class="inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/20 border border-amber-300/60 text-amber-200 font-mono font-extrabold px-2.5 py-1 rounded-lg transition cursor-pointer"
+                    title="Click to copy promo code"
+                >
+                    <span>KOLLO4</span>
+                    <span class="text-[11px] bg-amber-400 text-slate-950 px-1.5 py-0.2 rounded font-sans font-bold">Copy</span>
+                </button>
+            </div>
+
+            <div class="flex items-center gap-1.5 text-amber-200 font-semibold text-xs">
+                <span>⏳ Ends Dec 31:</span>
+                <span id="bfCountdown" class="font-mono font-bold bg-slate-900/90 border border-slate-700 px-2 py-0.5 rounded-md text-white">34d 00h 00m 00s</span>
+            </div>
+
+            <a href="#products" class="underline font-bold text-kolloOrange-400 hover:text-kolloOrange-300 transition hidden sm:inline">
+                Shop $4 Deals →
+            </a>
+        </div>
+    </div>
+
     <!-- 1. Sticky Top Navigation Bar -->
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -319,14 +352,15 @@
 
                             <div class="flex items-center justify-between">
                                 <div>
-                                    <span class="text-xs text-slate-500 block">Starting at just</span>
-                                    <div class="flex items-baseline gap-1.5">
-                                        <span class="font-display font-extrabold text-3xl text-slate-900">$3</span>
-                                        <span class="text-xs font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">Instant Digital</span>
+                                    <span class="text-xs text-slate-500 block">Holiday Special • All 28 Titles</span>
+                                    <div class="flex items-baseline gap-2">
+                                        <span class="text-base font-bold text-slate-400 line-through">$6–$10</span>
+                                        <span class="font-display font-extrabold text-3xl text-kolloRed-600">$4</span>
+                                        <span class="text-xs font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">Through Dec 31</span>
                                     </div>
                                 </div>
                                 <a href="#products" class="px-5 py-3.5 rounded-xl bg-kolloRed-500 hover:bg-kolloRed-600 text-white font-bold text-sm shadow-md transition flex items-center gap-2">
-                                    <span>Shop All 28</span>
+                                    <span>Shop All $4</span>
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
                                     </svg>
@@ -1791,17 +1825,18 @@
                 coverSvg: buildCoverSvg("betweenBreaths"),
                 fileFormat: "Digital eBook (Instant Read)",
                 formatPill: "📖 eBook • Instant Read",
-                shortDesc: "Set in the world of competitive freediving, Mara Voss and her safety partner Kai Bennett train for the World Championships—discovering that true strength lies in trusting someone to bring you back to the surface.",
-                whatsInside: [
-                    "Captivating romantic short story set in competitive freediving",
-                    "Follows champion Mara Voss & safety partner Kai Bennett",
-                    "Instant digital eBook download via Gumroad for immediate reading"
-                ],
-                samplePreview: "Facing danger, painful memories, and a record-breaking dive, trust slowly turns into love beneath the waves."
-            }
-        ];
+        // 2. Application State & Holiday Sale Pricing Helper ($4 Sale through Dec 31, 2026)
+        const SALE_PRICE = 4;
+        function getPricing(product) {
+            const originalPrice = product.price <= 4 ? 6 : product.price;
+            const savePercent = Math.round(((originalPrice - SALE_PRICE) / originalPrice) * 100);
+            return {
+                originalPrice,
+                salePrice: SALE_PRICE,
+                savePercent
+            };
+        }
 
-        // 2. Application State
         let cart = [];
         let activeCategory = 'all';
         let searchQuery = '';
@@ -1847,7 +1882,9 @@
             }
 
             emptyState.classList.add('hidden');
-            grid.innerHTML = filtered.map(product => `
+            grid.innerHTML = filtered.map(product => {
+                const { originalPrice, salePrice, savePercent } = getPricing(product);
+                return `
                 <article class="bg-white rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col overflow-hidden group">
                     <!-- 3D Book Jacket Showcase Preview -->
                     <div onclick="openPreviewModal(${product.id})" class="relative h-56 bg-gradient-to-br ${product.cardBackdrop || 'from-slate-100 to-slate-200'} cursor-pointer overflow-hidden border-b border-slate-100 flex items-center justify-center p-4 pt-9">
@@ -1858,9 +1895,12 @@
                                 ${renderCoverMedia(product)}
                             </div>
                         </div>
-                        <div class="absolute top-3 left-3 flex items-center gap-1.5 z-10">
-                            <span class="${product.badgeColor} text-white text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-sm">
+                        <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-1.5 z-10">
+                            <span class="${product.badgeColor} text-white text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-sm truncate">
                                 ${product.badge}
+                            </span>
+                            <span class="bg-kolloRed-600 text-white text-[10px] font-extrabold uppercase tracking-wider px-2 py-1 rounded-full shadow-sm shrink-0">
+                                -${savePercent}% OFF
                             </span>
                         </div>
                         <span class="absolute bottom-2.5 right-3 text-[11px] font-bold bg-slate-900/80 text-white px-2.5 py-1 rounded-lg backdrop-blur-xs z-10">
@@ -1894,8 +1934,11 @@
                         <!-- Price & Direct Gumroad + Bag Row -->
                         <div class="pt-3.5 border-t border-slate-100 flex items-center justify-between gap-2">
                             <div>
-                                <span class="text-[11px] text-slate-400 block">${product.category === 'stories' ? 'eBook Download' : 'Instant Digital'}</span>
-                                <span class="font-display font-extrabold text-2xl text-slate-900">$${product.price}</span>
+                                <span class="text-[10px] font-bold text-kolloRed-600 uppercase tracking-wide block">Dec Sale • Save $${originalPrice - salePrice}</span>
+                                <div class="flex items-baseline gap-1.5">
+                                    <span class="text-sm font-bold text-slate-400 line-through">$${originalPrice}</span>
+                                    <span class="font-display font-extrabold text-2xl text-slate-900">$${salePrice}</span>
+                                </div>
                             </div>
 
                             <div class="flex items-center gap-1.5">
@@ -1922,7 +1965,8 @@
                         </div>
                     </div>
                 </article>
-            `).join('');
+            `;
+            }).join('');
         }
 
         // 4. Category Filtering & Search
@@ -1956,6 +2000,7 @@
         function openPreviewModal(productId) {
             const p = products.find(item => item.id === productId);
             if (!p) return;
+            const { originalPrice, salePrice, savePercent } = getPricing(p);
 
             const modal = document.getElementById('previewModal');
             const content = document.getElementById('previewModalContent');
@@ -2006,8 +2051,11 @@
 
                 <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-5 border-t border-slate-200">
                     <div>
-                        <span class="text-xs text-slate-500 block">One-time price on Gumroad</span>
-                        <span class="font-display font-extrabold text-3xl text-slate-900">$${p.price}.00</span>
+                        <span class="text-xs font-bold text-kolloRed-600 block">Holiday Sale (${savePercent}% OFF • Ends Dec 31)</span>
+                        <div class="flex items-baseline gap-2">
+                            <span class="text-base font-bold text-slate-400 line-through">$${originalPrice}.00</span>
+                            <span class="font-display font-extrabold text-3xl text-slate-900">$${salePrice}.00</span>
+                        </div>
                     </div>
                     <div class="flex flex-wrap items-center gap-2.5 w-full sm:w-auto justify-end">
                         <button onclick="addToCart(${p.id}); closePreviewModal();" class="px-4 py-3.5 rounded-xl border border-slate-300 text-slate-700 font-bold text-sm hover:bg-slate-50 transition cursor-pointer">
@@ -2020,7 +2068,7 @@
                             rel="noopener noreferrer"
                             class="px-6 py-3.5 rounded-xl bg-kolloRed-500 hover:bg-kolloRed-600 text-white font-bold text-sm shadow-lg transition text-center"
                         >
-                            Buy Now on Gumroad — $${p.price}
+                            Buy Now on Gumroad — $${salePrice}
                         </a>
                     </div>
                 </div>
@@ -2040,13 +2088,18 @@
         function addToCart(productId) {
             const product = products.find(p => p.id === productId);
             if (!product) return;
+            const { originalPrice, salePrice } = getPricing(product);
 
             const existing = cart.find(item => item.id === productId);
             if (existing) {
                 existing.qty += 1;
             } else {
-                cart.push({ ...product, qty: 1 });
+                cart.push({ ...product, originalPrice, price: salePrice, qty: 1 });
             }
+
+            updateCartUI();
+            showToast(`Added "${product.title}" ($${salePrice}) to Bundle Bag!`, '🛒');
+        }
 
             updateCartUI();
             showToast(`Added "${product.title}" to Bundle Bag!`, '🛒');
@@ -2099,7 +2152,10 @@
                         </div>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-xs sm:text-sm text-slate-900 truncate">${item.title}</h4>
-                            <p class="text-xs text-slate-500">$${item.price}.00 each • ${item.pendingUrl ? 'Link Pending' : 'Gumroad Ready'}</p>
+                            <p class="text-xs text-slate-500">
+                                <span class="line-through text-slate-400 mr-1">$${item.originalPrice || 6}.00</span>
+                                <span class="font-bold text-kolloRed-600">$${item.price}.00</span> each
+                            </p>
                             <div class="flex items-center gap-2 mt-2">
                                 <button onclick="updateQuantity(${item.id}, -1)" class="w-6 h-6 rounded-lg bg-white border border-slate-300 text-xs font-bold hover:bg-slate-100 cursor-pointer">-</button>
                                 <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
@@ -2179,6 +2235,44 @@
                 toast.classList.add('translate-y-4', 'opacity-0');
                 setTimeout(() => toast.classList.add('hidden'), 300);
             }, 2800);
+        }
+
+        // Copy Black Friday / Cyber Monday Promo Code Helper
+        function copyPromoCode(code) {
+            const tempInput = document.createElement('input');
+            tempInput.value = code;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast(`Promo code "${code}" copied! Apply at Gumroad checkout.`, '🏷️');
+            } catch (err) {
+                showToast(`Use code "${code}" at Gumroad checkout!`, '🏷️');
+            }
+            document.body.removeChild(tempInput);
+        }
+        // Year-End Holiday Sale Countdown Timer (Ends Dec 31, 2026)
+        function startPromoCountdown() {
+            const countdownEl = document.getElementById('bfCountdown');
+            if (!countdownEl) return;
+            const targetDate = new Date('2026-12-31T23:59:59Z').getTime();
+
+            function updateTimer() {
+                const now = Date.now();
+                let diff = targetDate - now;
+                if (diff <= 0) {
+                    countdownEl.textContent = 'FINAL HOURS';
+                    return;
+                }
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+                countdownEl.textContent = `${days}d ${String(hours).padStart(2, '0')}h ${String(minutes).padStart(2, '0')}m ${String(seconds).padStart(2, '0')}s`;
+            }
+
+            updateTimer();
+            setInterval(updateTimer, 1000);
         }
 
         // 9. Dynamic Footer Year & Backdrop Modal Dismiss
@@ -2268,6 +2362,7 @@
         window.onload = function() {
             renderProducts();
             updateCartUI();
+            startPromoCountdown();
             if (window.GumroadOverlay && typeof window.GumroadOverlay.scanPage === 'function') {
                 window.GumroadOverlay.scanPage();
             }
