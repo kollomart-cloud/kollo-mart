@@ -3,8 +3,46 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kids Zone - 6 Free Fun Online Games | Kollo Mart</title>
-  <meta name="description" content="Play 6 free, safe, and fun online games for kids! Animal memory match, magic coloring pad, star catcher, alphabet word builder, rocket math, and color pop by Kollo Mart." />
+  <title>Kids Zone - 6 Free Safe Online Educational Games for Kids | Kollo Mart</title>
+  <meta name="description" content="Play 6 free, safe, ad-free online educational games for kids! Animal memory match, magic coloring pad, star catcher, alphabet A-Z word builder, rocket math, and color balloon pop by Kollo Mart." />
+  <meta name="keywords" content="free online games for kids, safe educational games for kids, preschool alphabet game, kids math game online, free coloring pad for kids, classroom brain break games, Kollo Mart Kids Zone" />
+  <link rel="canonical" href="https://kollomart-cloud.github.io/kollo-mart/kids-zone.html" />
+
+  <!-- Open Graph / Social Sharing Tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kollomart-cloud.github.io/kollo-mart/kids-zone.html" />
+  <meta property="og:title" content="🎮 Kids Zone — 6 Free & Safe Educational Online Games for Kids!" />
+  <meta property="og:description" content="No downloads, no sign-ups! Play Animal Memory, Alphabet A-Z Word Builder, Rocket Math Blast, Magic Coloring Pad, Color Balloon Pop & Star Catcher for free." />
+  <meta property="og:site_name" content="Kollo Mart Kids Zone" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="🎮 Kids Zone — 6 Free & Safe Educational Games for Kids!" />
+  <meta name="twitter:description" content="6 free browser mini-games for ages 3–8: Alphabet, Math, Memory & Coloring — zero downloads required!" />
+
+  <!-- Google Structured Data (SEO) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Kollo Mart Kids Zone — 6 Free Online Kids Games",
+    "url": "https://kollomart-cloud.github.io/kollo-mart/kids-zone.html",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "All",
+    "audience": {
+      "@type": "PeopleAudience",
+      "suggestedMinAge": 3,
+      "suggestedMaxAge": 9
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "6 free, safe browser games for kids including Animal Memory Match, Magic Coloring Pad, Catch the Star, Alphabet Word Builder, Rocket Math Blast, and Color Balloon Pop."
+  }
+  </script>
+
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
     body { background: #fdfbf7; color: #2d3436; line-height: 1.6; }
@@ -19,9 +57,15 @@
     }
     header h1 { font-size: 2.2rem; margin-bottom: 8px; text-shadow: 1px 1px 3px rgba(0,0,0,0.15); }
     header p { font-size: 1.1rem; opacity: 0.95; }
+    .header-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
     .back-btn {
       display: inline-block;
-      margin-top: 12px;
       background: white;
       color: #d63031;
       padding: 8px 18px;
@@ -33,6 +77,19 @@
       box-shadow: 0 3px 10px rgba(0,0,0,0.1);
     }
     .back-btn:hover { transform: scale(1.05); }
+    .share-kids-btn {
+      background: #0984e3;
+      color: white;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 25px;
+      font-weight: bold;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: transform 0.2s;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+    }
+    .share-kids-btn:hover { transform: scale(1.05); background: #0770c4; }
 
     /* Container */
     .container { max-width: 1000px; margin: 30px auto; padding: 0 15px; }
@@ -332,8 +389,24 @@
       font-size: 1.1rem;
       box-shadow: 0 4px 12px rgba(0,0,0,0.15);
       transition: transform 0.2s;
+      margin: 5px;
     }
     .shop-cta:hover { transform: scale(1.05); }
+
+    #shareToast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #2d3436;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 14px;
+      font-weight: bold;
+      font-size: 0.9rem;
+      display: none;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      z-index: 999;
+    }
 
     footer { text-align: center; padding: 25px; color: #636e72; font-size: 0.9rem; }
   </style>
@@ -343,7 +416,10 @@
   <header>
     <h1>🎨 Kids Zone 🎮</h1>
     <p>6 Free, Safe &amp; Fun Mini-Games for Little Learners!</p>
-    <a href="index.html" class="back-btn">← Back to Kollo Mart Store ($4 Sale)</a>
+    <div class="header-actions">
+      <a href="index.html" class="back-btn">← Back to Kollo Mart Store ($4 Sale)</a>
+      <button class="share-kids-btn" onclick="shareKidsZone()">🔗 Share Free Games with Parents</button>
+    </div>
   </header>
 
   <div class="container">
@@ -451,14 +527,33 @@
       <h2>Did Your Little One Enjoy Playing? 🎉</h2>
       <p>Keep the fun going offline! Explore our Printable Coloring Books, A–Z Tracing Workbooks &amp; Kids Word Search Puzzles — All only <strong>$4 each</strong>!</p>
       <a href="index.html" class="shop-cta">Browse All $4 Printable Kids Books →</a>
+      <button class="shop-cta" style="background:white; cursor:pointer; border:none;" onclick="shareKidsZone()">📤 Share Kids Zone Link</button>
     </div>
   </div>
 
+  <div id="shareToast">✅ Kids Zone link copied! Share it with parents &amp; teachers!</div>
+
   <footer>
-    © 2026 Kollo Mart — Printable Planners, Kids Coloring Books &amp; Digital Fun
+    © 2026 Kollo Mart — Free Kids Games, Printable Planners &amp; Kids Coloring Books
   </footer>
 
   <script>
+    function shareKidsZone() {
+      const url = 'https://kollomart-cloud.github.io/kollo-mart/kids-zone.html';
+      if (navigator.share) {
+        navigator.share({
+          title: 'Kids Zone — 6 Free & Safe Online Games for Kids!',
+          text: 'Play 6 free educational mini-games (Alphabet A-Z, Math Rocket, Coloring & Memory) — no downloads needed!',
+          url: url
+        }).catch(() => {});
+      } else {
+        navigator.clipboard?.writeText(url);
+        const t = document.getElementById('shareToast');
+        t.style.display = 'block';
+        setTimeout(() => { t.style.display = 'none'; }, 3200);
+      }
+    }
+
     // Tab Switcher
     function switchGame(gameId, btn) {
       document.querySelectorAll('.game-section').forEach(s => s.classList.remove('active'));
