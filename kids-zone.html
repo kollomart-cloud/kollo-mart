@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kids Zone - Free Fun Online Games | Kollo Mart</title>
+  <meta name="description" content="Play free, safe, and fun online games for kids! Memory match, coloring pad, and star catcher by Kollo Mart." />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background: #fdfbf7; color: #2d3436; line-height: 1.6; }
+    
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #ff7675, #fdcb6e);
+      color: white;
+      padding: 25px 20px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+    header h1 { font-size: 2.2rem; margin-bottom: 8px; text-shadow: 1px 1px 3px rgba(0,0,0,0.15); }
+    header p { font-size: 1.1rem; opacity: 0.95; }
+    .back-btn {
+      display: inline-block;
+      margin-top: 12px;
+      background: white;
+      color: #d63031;
+      padding: 8px 18px;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 0.95rem;
+      transition: transform 0.2s;
+    }
+    .back-btn:hover { transform: scale(1.05); }
+
+    /* Container */
+    .container { max-width: 1000px; margin: 30px auto; padding: 0 15px; }
+
+    /* Tabs */
+    .game-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 25px;
+    }
+    .tab-btn {
+      background: white;
+      border: 2px solid #dfe6e9;
+      padding: 12px 22px;
+      border-radius: 30px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.2s;
+      color: #2d3436;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: #0984e3;
+      color: white;
+      border-color: #0984e3;
+      transform: translateY(-2px);
+    }
+
+    /* Game Box */
+    .game-section {
+      display: none;
+      background: white;
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+      text-align: center;
+      border: 2px solid #f1f2f6;
+    }
+    .game-section.active { display: block; }
+    .game-title { font-size: 1.5rem; color: #0984e3; margin-bottom: 8px; }
+    .game-desc { color: #636e72; margin-bottom: 20px; font-size: 0.95rem; }
+
+    /* Game 1: Memory */
+    .memory-stats { font-weight: bold; margin-bottom: 15px; font-size: 1.1rem; color: #e17055; }
+    .memory-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 75px);
+      gap: 12px;
+      justify-content: center;
+      margin: 0 auto 20px;
+    }
+    .card {
+      width: 75px;
+      height: 75px;
+      background: #74b9ff;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.2s, background 0.2s;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    .card.flipped, .card.matched { background: #ffeaa7; transform: rotateY(180deg); }
+    .card.matched { background: #55efc4; }
+
+    /* Game 2: Coloring */
+    .color-palette {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 15px;
+    }
+    .color-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 3px solid white;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+    .color-dot.selected { transform: scale(1.2); border-color: #2d3436; }
+    #drawCanvas {
+      border: 3px dashed #b2bec3;
+      border-radius: 15px;
+      background: #ffffff;
+      cursor: crosshair;
+      max-width: 100%;
+      touch-action: none;
+    }
+
+    /* Game 3: Catch the Star */
+    #starArena {
+      width: 100%;
+      max-width: 500px;
+      height: 300px;
+      background: linear-gradient(180deg, #2d3436, #0984e3);
+      margin: 0 auto 15px;
+      border-radius: 16px;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    #starTarget {
+      position: absolute;
+      font-size: 2.5rem;
+      cursor: pointer;
+      user-select: none;
+      transition: top 0.15s, left 0.15s;
+    }
+
+    /* Action Button */
+    .action-btn {
+      background: #00b894;
+      color: white;
+      border: none;
+      padding: 10px 24px;
+      border-radius: 25px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .action-btn:hover { background: #00a884; }
+
+    /* Promo Banner */
+    .promo-box {
+      margin-top: 35px;
+      background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+      color: white;
+      padding: 30px 20px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(108, 92, 231, 0.25);
+    }
+    .promo-box h2 { font-size: 1.6rem; margin-bottom: 10px; }
+    .promo-box p { font-size: 1.05rem; margin-bottom: 18px; opacity: 0.95; }
+    .shop-cta {
+      display: inline-block;
+      background: #ffeaa7;
+      color: #2d3436;
+      padding: 12px 28px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 1.1rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      transition: transform 0.2s;
+    }
+    .shop-cta:hover { transform: scale(1.05); }
+
+    footer { text-align: center; padding: 25px; color: #636e72; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🎨 Kids Zone 🎮</h1>
+    <p>Free, Safe & Fun Mini-Games for Little Learners!</p>
+    <a href="index.html" class="back-btn">← Back to Kollo Mart Store</a>
+  </header>
+
+  <div class="container">
+    <!-- Game Selector Tabs -->
+    <div class="game-tabs">
+      <button class="tab-btn active" onclick="switchGame('memory', this)">🦁 Animal Memory</button>
+      <button class="tab-btn" onclick="switchGame('coloring', this)">🖌️ Magic Coloring Pad</button>
+      <button class="tab-btn" onclick="switchGame('stars', this)">⭐ Catch the Star</button>
+    </div>
+
+    <!-- GAME 1: MEMORY -->
+    <div id="memory" class="game-section active">
+      <h2 class="game-title">Animal Memory Match</h2>
+      <p class="game-desc">Tap two cards to find matching animal pairs!</p>
+      <div class="memory-stats">Moves: <span id="moveCount">0</span> | Pairs Found: <span id="pairCount">0</span>/6</div>
+      <div class="memory-grid" id="memoryGrid"></div>
+      <button class="action-btn" onclick="initMemory()">🔄 Restart Game</button>
+    </div>
+
+    <!-- GAME 2: COLORING -->
+    <div id="coloring" class="game-section">
+      <h2 class="game-title">Magic Coloring Pad</h2>
+      <p class="game-desc">Pick a color and draw anything you imagine!</p>
+      <div class="color-palette" id="palette">
+        <div class="color-dot selected" style="background:#d63031" onclick="setColor('#d63031', this)"></div>
+        <div class="color-dot" style="background:#0984e3" onclick="setColor('#0984e3', this)"></div>
+        <div class="color-dot" style="background:#00b894" onclick="setColor('#00b894', this)"></div>
+        <div class="color-dot" style="background:#fdcb6e" onclick="setColor('#fdcb6e', this)"></div>
+        <div class="color-dot" style="background:#6c5ce7" onclick="setColor('#6c5ce7', this)"></div>
+        <div class="color-dot" style="background:#e84393" onclick="setColor('#e84393', this)"></div>
+        <div class="color-dot" style="background:#e17055" onclick="setColor('#e17055', this)"></div>
+        <div class="color-dot" style="background:#2d3436" onclick="setColor('#2d3436', this)"></div>
+      </div>
+      <canvas id="drawCanvas" width="460" height="300"></canvas><br/>
+      <button class="action-btn" style="background:#d63031;" onclick="clearCanvas()">🗑️ Clear Board</button>
+    </div>
+
+    <!-- GAME 3: CATCH THE STAR -->
+    <div id="stars" class="game-section">
+      <h2 class="game-title">Catch the Shooting Star!</h2>
+      <p class="game-desc">Tap the star as many times as you can in 20 seconds!</p>
+      <div class="memory-stats">Score: <span id="starScore">0</span> | Time Left: <span id="starTime">20</span>s</div>
+      <div id="starArena">
+        <div id="starTarget" onclick="catchStar()" style="top:120px; left:210px;">⭐</div>
+      </div>
+      <button class="action-btn" onclick="startStarGame()">▶️ Start / Reset</button>
+    </div>
+
+    <!-- PROMO BANNER TO CONVERT PARENTS -->
+    <div class="promo-box">
+      <h2>Did Your Little One Enjoy Playing? 🎉</h2>
+      <p>Keep the fun going offline! Explore our Printable Coloring Books, Kids Activity Workbooks & Word Search Puzzles — All only <strong>$4 each</strong>!</p>
+      <a href="index.html" class="shop-cta">Browse Printable Kids Books ($4) →</a>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 Kollo Mart — Printable Planners, Kids Coloring Books & Digital Fun
+  </footer>
+
+  <script>
+    // Tab Switcher
+    function switchGame(gameId, btn) {
+      document.querySelectorAll('.game-section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(gameId).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    // --- GAME 1: MEMORY LOGIC ---
+    const animals = ['🦁', '🐘', '🐼', '🦊', '🐸', '🦄'];
+    let cards = [], flipped = [], matched = 0, moves = 0, lockBoard = false;
+
+    function initMemory() {
+      const grid = document.getElementById('memoryGrid');
+      grid.innerHTML = '';
+      cards = [...animals, ...animals].sort(() => Math.random() - 0.5);
+      flipped = []; matched = 0; moves = 0; lockBoard = false;
+      document.getElementById('moveCount').textContent = moves;
+      document.getElementById('pairCount').textContent = matched;
+
+      cards.forEach((emoji, idx) => {
+        const div = document.createElement('div');
+        div.className = 'card';
+        div.dataset.emoji = emoji;
+        div.dataset.index = idx;
+        div.textContent = '❓';
+        div.onclick = () => flipCard(div);
+        grid.appendChild(div);
+      });
+    }
+
+    function flipCard(card) {
+      if (lockBoard || card.classList.contains('flipped') || card.classList.contains('matched')) return;
+      card.classList.add('flipped');
+      card.textContent = card.dataset.emoji;
+      flipped.push(card);
+
+      if (flipped.length === 2) {
+        moves++;
+        document.getElementById('moveCount').textContent = moves;
+        lockBoard = true;
+        if (flipped[0].dataset.emoji === flipped[1].dataset.emoji) {
+          flipped.forEach(c => c.classList.add('matched'));
+          matched++;
+          document.getElementById('pairCount').textContent = matched;
+          flipped = [];
+          lockBoard = false;
+        } else {
+          setTimeout(() => {
+            flipped.forEach(c => { c.classList.remove('flipped'); c.textContent = '❓'; });
+            flipped = [];
+            lockBoard = false;
+          }, 700);
+        }
+      }
+    }
+    initMemory();
+
+    // --- GAME 2: COLORING LOGIC ---
+    const canvas = document.getElementById('drawCanvas');
+    const ctx = canvas.getContext('2d');
+    let painting = false, brushColor = '#d63031';
+
+    function setColor(color, el) {
+      brushColor = color;
+      document.querySelectorAll('.color-dot').forEach(d => d.classList.remove('selected'));
+      el.classList.add('selected');
+    }
+    function getPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: (clientX - rect.left) * (canvas.width / rect.width),
+        y: (clientY - rect.top) * (canvas.height / rect.height)
+      };
+    }
+    function startDraw(e) { painting = true; draw(e); }
+    function endDraw() { painting = false; ctx.beginPath(); }
+    function draw(e) {
+      if (!painting) return;
+      e.preventDefault();
+      const pos = getPos(e);
+      ctx.lineWidth = 8;
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = brushColor;
+      ctx.lineTo(pos.x, pos.y);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(pos.x, pos.y);
+    }
+    canvas.addEventListener('mousedown', startDraw);
+    canvas.addEventListener('mouseup', endDraw);
+    canvas.addEventListener('mousemove', draw);
+    canvas.addEventListener('touchstart', startDraw);
+    canvas.addEventListener('touchend', endDraw);
+    canvas.addEventListener('touchmove', draw);
+
+    function clearCanvas() { ctx.clearRect(0, 0, canvas.width, canvas.height); }
+
+    // --- GAME 3: STAR CATCHER LOGIC ---
+    let starScore = 0, timeLeft = 20, starTimer = null, gameRunning = false;
+    function moveStar() {
+      const arena = document.getElementById('starArena');
+      const star = document.getElementById('starTarget');
+      const maxX = arena.clientWidth - 50;
+      const maxY = arena.clientHeight - 50;
+      star.style.left = Math.floor(Math.random() * maxX) + 'px';
+      star.style.top = Math.floor(Math.random() * maxY) + 'px';
+    }
+    function catchStar() {
+      if (!gameRunning) return;
+      starScore++;
+      document.getElementById('starScore').textContent = starScore;
+      moveStar();
+    }
+    function startStarGame() {
+      clearInterval(starTimer);
+      starScore = 0; timeLeft = 20; gameRunning = true;
+      document.getElementById('starScore').textContent = starScore;
+      document.getElementById('starTime').textContent = timeLeft;
+      moveStar();
+      starTimer = setInterval(() => {
+        timeLeft--;
+        document.getElementById('starTime').textContent = timeLeft;
+        moveStar();
+        if (timeLeft <= 0) {
+          clearInterval(starTimer);
+          gameRunning = false;
+          alert('Time is up! Amazing job! Your score: ' + starScore + ' stars ⭐');
+        }
+      }, 1000);
+    }
+  </script>
+</body>
+</html>
