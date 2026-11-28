@@ -472,14 +472,93 @@
     <!-- 8. Floating Toast Notification -->
     <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-xl shadow-xl border border-slate-700"></div>
 
-    <!-- Structured Data (JSON-LD) for Google Search -->
+    <!-- Structured Data (JSON-LD) for Google Search Rich Snippets -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Store",
-      "name": "Kollo Mart",
-      "url": "https://kollomart-cloud.github.io/kollo-mart/",
-      "description": "Black Friday & Year-End Sale: All 31 printable planners, auto-calculating Excel trackers, AI prompt toolkits, word search books, coloring books, notebooks & stories are $4 each through Dec 31, 2026."
+      "@graph": [
+        {
+          "@type": "Store",
+          "name": "Kollo Mart",
+          "url": "https://kollomart-cloud.github.io/kollo-mart/",
+          "description": "Black Friday & Year-End Sale: All 31 printable planners, auto-calculating Excel trackers, AI prompt toolkits, word search books, coloring books, notebooks & stories are $4 each through Dec 31, 2026."
+        },
+        {
+          "@type": "ItemList",
+          "name": "Kollo Mart Featured $4 Digital Products",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "item": {
+                "@type": "Product",
+                "name": "2027 Debt Payoff & Savings Tracker (2 Auto-Calculating Excel Files + PDF Guide)",
+                "description": "3-in-1 Smart Finance Kit with 2 automated Excel spreadsheets for debt snowball/avalanche & savings goals plus step-by-step PDF guide.",
+                "offers": {
+                  "@type": "Offer",
+                  "price": "4.00",
+                  "priceCurrency": "USD",
+                  "priceValidUntil": "2026-12-31",
+                  "availability": "https://schema.org/InStock",
+                  "url": "https://kollomart.gumroad.com/l/gaspfh"
+                }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "item": {
+                "@type": "Product",
+                "name": "AI Productivity Blueprint — 100+ ChatGPT Prompts Toolkit",
+                "description": "100+ ready-to-copy ChatGPT prompts for deep work, planning, writing, and workflow automation.",
+                "image": "https://github.com/user-attachments/assets/1f09fecc-d248-4a7d-bcc4-7a4cf6ee4fba",
+                "offers": {
+                  "@type": "Offer",
+                  "price": "4.00",
+                  "priceCurrency": "USD",
+                  "priceValidUntil": "2026-12-31",
+                  "availability": "https://schema.org/InStock",
+                  "url": "https://kollomart.gumroad.com/l/fzapj"
+                }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "item": {
+                "@type": "Product",
+                "name": "2027 Minimalist Planner — Color Edition (Printable PDF)",
+                "description": "Complete 2027 Color Edition year-at-a-glance calendar, goal map, 31-day habit tracker, weekly spread & daily time-blocking PDF.",
+                "offers": {
+                  "@type": "Offer",
+                  "price": "4.00",
+                  "priceCurrency": "USD",
+                  "priceValidUntil": "2026-12-31",
+                  "availability": "https://schema.org/InStock",
+                  "url": "https://kollomart.gumroad.com/l/vpsnvd"
+                }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "item": {
+                "@type": "Product",
+                "name": "Alphabet Coloring & Learn Book: Trace, Color & Match A–Z",
+                "description": "Fun A–Z letter tracing, coloring, and matching activities for preschool and kindergarten learners.",
+                "offers": {
+                  "@type": "Offer",
+                  "price": "4.00",
+                  "priceCurrency": "USD",
+                  "priceValidUntil": "2026-12-31",
+                  "availability": "https://schema.org/InStock",
+                  "url": "https://kollomart.gumroad.com/l/mzrtqn"
+                }
+              }
+            }
+          ]
+        }
+      ]
     }
     </script>
 
