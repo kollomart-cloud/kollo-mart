@@ -881,6 +881,28 @@
             }
         ];
 
+        // Create attractive, consistent, category-themed product cover thumbnails.
+        function coverImage(item) {
+            const themes = {
+                notebooks: ['#0f766e','#99f6e4','✦'],
+                kids: ['#db2777','#fbcfe8','★'],
+                wordsearch: ['#2563eb','#bfdbfe','⌕'],
+                coloring: ['#c026d3','#f5d0fe','✿'],
+                adult: ['#b45309','#fde68a','◆'],
+                stories: ['#7c3aed','#ddd6fe','♥']
+            };
+            const t = themes[item.category] || ['#1e3a8a','#dbeafe','✦'];
+            const title = String(item.title || 'Kollo Mart').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+            const words = title.split(/\s+/);
+            let lines = [], line = '';
+            words.forEach(w => { if ((line+' '+w).trim().length > 22 && line) { lines.push(line); line=w; } else line=(line+' '+w).trim(); });
+            if (line) lines.push(line);
+            lines = lines.slice(0,4);
+            const textLines = lines.map((l,i)=>`<text x="300" y="${330+i*48}" text-anchor="middle" font-family="Arial,sans-serif" font-size="${i===0?36:30}" font-weight="800" fill="#ffffff">${l}</text>`).join('');
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${t[0]}"/><stop offset="1" stop-color="${t[1]}"/></linearGradient></defs><rect width="600" height="600" rx="36" fill="url(#g)"/><circle cx="510" cy="95" r="130" fill="#ffffff" opacity=".12"/><circle cx="70" cy="510" r="160" fill="#ffffff" opacity=".10"/><rect x="38" y="38" width="524" height="524" rx="30" fill="none" stroke="#ffffff" stroke-opacity=".45" stroke-width="3"/><text x="300" y="145" text-anchor="middle" font-family="Arial,sans-serif" font-size="76" font-weight="bold" fill="#ffffff" opacity=".95">${t[2]}</text><text x="300" y="215" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" letter-spacing="4" font-weight="700" fill="#ffffff" opacity=".8">KOLLO MART • DIGITAL EDITION</text>${textLines}<rect x="170" y="485" width="260" height="54" rx="27" fill="#ffffff" fill-opacity=".18"/><text x="300" y="520" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" letter-spacing="2" font-weight="700" fill="#ffffff">INSTANT DOWNLOAD</text></svg>`;
+            return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+        }
+
         let activeCategory = 'all';
         let searchQuery = '';
         let sortBy = 'featured';
@@ -945,7 +967,7 @@
                         <div>
                             <div class="relative aspect-square bg-slate-100 overflow-hidden group cursor-pointer" onclick="openProductModal(${item.id})">
                                 <img
-                                    src="${item.image}"
+                                    src="${coverImage(item)}"
                                     alt="${escapeHtml(item.title)}"
                                     loading="lazy"
                                     onerror="this.onerror=null;this.src='https://placehold.co/600x600/1e293b/ffffff?text=Kollo+Mart+%244';"
@@ -1052,7 +1074,7 @@
                 this.onerror = null;
                 this.src = 'https://placehold.co/600x600/1e293b/ffffff?text=Kollo+Mart+%244';
             };
-            modalImg.src = item.image;
+            modalImg.src = coverImage(item);
             modalImg.alt = item.title;
             document.getElementById('modal-id-badge').textContent = formatId(item.id);
             document.getElementById('modal-category').textContent = item.categoryLabel;
