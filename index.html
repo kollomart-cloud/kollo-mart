@@ -321,6 +321,7 @@
                         <div class="aspect-square w-full max-w-[320px] mx-auto rounded-2xl overflow-hidden bg-white shadow-md border border-slate-200/70 mb-4">
                             <img
                                 src="https://github.com/user-attachments/assets/fa9d7952-a085-45a7-b9f0-2d0d0782f759"
+                                onerror="this.onerror=null;this.src=buildFallbackCover('2027 Vision Board & Goal Action Kit','2027 Planners, Finance & AI');"
                                 alt="2027 Vision Board & Goal Action Kit"
                                 class="w-full h-full object-cover"
                             >
@@ -557,6 +558,44 @@
     <script>
         const SALE_PRICE = 4;
 
+        // Generates a clean, reliable SVG cover image per product when external images fail to load
+        function buildFallbackCover(title, categoryLabel) {
+            const safeTitle = String(title || 'Kollo Mart').replace(/[<>&"]/g, '').slice(0, 34);
+            const safeCat = String(categoryLabel || 'Digital Deal').replace(/[<>&"]/g, '').slice(0, 28);
+            const palette = safeCat.includes('2027')
+                ? ['#1e3a8a', '#2563eb', '#f59e0b']
+                : safeCat.includes('Kids')
+                ? ['#0284c7', '#38bdf8', '#fde047']
+                : safeCat.includes('Word Search')
+                ? ['#047857', '#10b981', '#a7f3d0']
+                : safeCat.includes('Coloring')
+                ? ['#be185d', '#ec4899', '#fbcfe8']
+                : safeCat.includes('Stories')
+                ? ['#6d28d9', '#8b5cf6', '#ddd6fe']
+                : ['#b45309', '#f97316', '#fed7aa'];
+
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+                <defs>
+                    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="${palette[0]}"/>
+                        <stop offset="100%" stop-color="${palette[1]}"/>
+                    </linearGradient>
+                </defs>
+                <rect width="600" height="600" rx="36" fill="url(#bg)"/>
+                <circle cx="510" cy="95" r="110" fill="#ffffff" fill-opacity="0.08"/>
+                <circle cx="85" cy="520" r="130" fill="#ffffff" fill-opacity="0.08"/>
+                <rect x="44" y="44" width="512" height="512" rx="28" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2"/>
+                <rect x="74" y="84" width="260" height="38" rx="19" fill="#ffffff" fill-opacity="0.18"/>
+                <text x="204" y="109" text-anchor="middle" fill="#ffffff" font-family="Arial,sans-serif" font-size="16" font-weight="bold">${safeCat}</text>
+                <text x="300" y="255" text-anchor="middle" fill="#ffffff" font-family="Arial,sans-serif" font-size="34" font-weight="bold">${safeTitle.slice(0, 18)}</text>
+                <text x="300" y="302" text-anchor="middle" fill="#ffffff" font-family="Arial,sans-serif" font-size="34" font-weight="bold">${safeTitle.slice(18, 36)}</text>
+                <rect x="195" y="355" width="210" height="58" rx="29" fill="${palette[2]}"/>
+                <text x="300" y="393" text-anchor="middle" fill="#0f172a" font-family="Arial,sans-serif" font-size="26" font-weight="bold">ONLY $4 DEAL</text>
+                <text x="300" y="512" text-anchor="middle" fill="#ffffff" fill-opacity="0.85" font-family="Arial,sans-serif" font-size="18" font-weight="bold">KOLLO MART • INSTANT DOWNLOAD</text>
+            </svg>`;
+            return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+        }
+
         const products = [
             {
                 id: 32,
@@ -574,7 +613,7 @@
                 category: "notebooks",
                 categoryLabel: "2027 Planners, Finance & AI",
                 originalPrice: 11,
-                image: "https://github.com/user-attachments/assets/a17e76c0-f429-4a1d-935d-f544634873e1",
+                image: buildFallbackCover("2027 Debt Payoff & Savings Tracker", "2027 Planners, Finance & AI"),
                 description: "Complete 3-file personal finance bundle featuring 2 auto-calculating Excel spreadsheets (debt payoff & savings goals) that compute totals and progress automatically, plus a step-by-step PDF guide.",
                 buyUrl: "https://kollomart.gumroad.com/l/gaspfh"
             },
@@ -584,7 +623,7 @@
                 category: "notebooks",
                 categoryLabel: "2027 Planners, Finance & AI",
                 originalPrice: 10,
-                image: "https://github.com/user-attachments/assets/a17e76c0-f429-4a1d-935d-f544634873e1",
+                image: buildFallbackCover("AI Productivity Blueprint", "2027 Planners, Finance & AI"),
                 description: "Master daily productivity, content creation, planning, and business workflows with over 100 structured, ready-to-use ChatGPT prompts.",
                 buyUrl: "https://kollomart.gumroad.com/l/fzapj"
             },
@@ -594,7 +633,7 @@
                 category: "notebooks",
                 categoryLabel: "2027 Planners, Finance & AI",
                 originalPrice: 10,
-                image: "https://github.com/user-attachments/assets/5b0f4d85-15c2-4ab8-8be9-620c1497cb76",
+                image: buildFallbackCover("2027 Minimalist Planner", "2027 Planners, Finance & AI"),
                 description: "A calm, color-accented 2027 minimalist planner designed for clear goal setting, habit tracking, weekly layouts, and stress-free daily organization.",
                 buyUrl: "https://kollomart.gumroad.com/l/vpsnvd"
             },
@@ -604,7 +643,7 @@
                 category: "kids",
                 categoryLabel: "Kids & Learning",
                 originalPrice: 10,
-                image: "https://github.com/user-attachments/assets/a97821fd-d714-4d04-9532-084267a44a8e",
+                image: buildFallbackCover("Alphabet Coloring & Learn A-Z", "Kids & Learning"),
                 description: "An engaging early-learning workbook where young learners trace letters A–Z, color fun illustrations, and match letters with objects.",
                 buyUrl: "https://kollomart.gumroad.com/l/mzrtqn"
             },
@@ -614,7 +653,7 @@
                 category: "kids",
                 categoryLabel: "Kids & Learning",
                 originalPrice: 10,
-                image: "https://github.com/user-attachments/assets/d80e0a7e-7be4-4d15-aa05-71d292241f3f",
+                image: buildFallbackCover("Alphabet Handwriting A-Z", "Kids & Learning"),
                 description: "Guided A–Z handwriting and letter-formation practice paired with coloring activities to build confidence and neat penmanship.",
                 buyUrl: "https://kollomart.gumroad.com/l/a17e76c0-f429-4a1d-935d-f544634873e1"
             },
@@ -624,7 +663,7 @@
                 category: "wordsearch",
                 categoryLabel: "Word Search & Puzzles",
                 originalPrice: 10,
-                image: "https://github.com/user-attachments/assets/a17e76c0-f429-4a1d-935d-f544634873e1",
+                image: buildFallbackCover("Food & Cooking Word Search", "Word Search & Puzzles"),
                 description: "Delicious culinary word search puzzles packed with ingredients, dishes, spices, and kitchen terms for relaxing screen-free fun.",
                 buyUrl: "https://kollomart.gumroad.com/l/a17e76c0-f429-4a1d-935d-f544634873e1"
             },
@@ -634,7 +673,7 @@
                 category: "wordsearch",
                 categoryLabel: "Word Search & Puzzles",
                 originalPrice: 10,
-                image: "https://github.com/user-attachments/assets/5b0f4d85-15c2-4ab8-8be9-620c1497cb76",
+                image: buildFallbackCover("Kids Word Search Puzzle Book", "Word Search & Puzzles"),
                 description: "Kid-friendly word search grids with clear fonts and approachable themes that boost vocabulary, spelling, and focus.",
                 buyUrl: "https://kollomart.gumroad.com/l/a17e76c0-f429-4a1d-935d-f544634873e1"
             },
@@ -644,7 +683,7 @@
                 category: "wordsearch",
                 categoryLabel: "Word Search & Puzzles",
                 originalPrice: 10,
-                image: "https://github.com/user-attachments/assets/a97821fd-d714-4d04-9532-084267a44a8e",
+                image: buildFallbackCover("Nature & Wildlife Word Search", "Word Search & Puzzles"),
                 description: "Explore forests, oceans, mountains, and wildlife through themed word search puzzles crafted for calm unwinding.",
                 buyUrl: "https://kollomart.gumroad.com/l/a17e76c0-f429-4a1d-935d-f544634873e1"
             },
@@ -654,7 +693,7 @@
                 category: "wordsearch",
                 categoryLabel: "Word Search & Puzzles",
                 originalPrice: 10,
-                image: "https://github.com/user-attachments/assets/d80e0a7e-7be4-4d15-aa05-71d292241f3f",
+                image: buildFallbackCover("Holiday Word Search Book", "Word Search & Puzzles"),
                 description: "Festive seasonal and holiday word search puzzles ideal for cozy evenings, travel, and winter break downtime.",
                 buyUrl: "https://kollomart.gumroad.com/l/a17e76c0-f429-4a1d-935d-f544634873e1"
             },
@@ -664,7 +703,7 @@
                 category: "wordsearch",
                 categoryLabel: "Word Search & Puzzles",
                 originalPrice: 10,
-                image: "https://github.com/user-attachments/assets/a17e76c0-f429-4a1d-935d-f544634873e1",
+                image: buildFallbackCover("Travel Word Search Book", "Word Search & Puzzles"),
                 description: "Embark on a puzzle journey across countries, landmarks, capitals, and travel adventures with easy-to-read word searches.",
                 buyUrl: "https://kollomart.gumroad.com/l/a17e76c0-f429-4a1d-935d-f544634873e1"
             },
@@ -674,7 +713,7 @@
                 category: "wordsearch",
                 categoryLabel: "Word Search & Puzzles",
                 originalPrice: 10,
-                image: "https://github.com/user-attachments/assets/5b0f4d85-15c2-4ab8-8be9-620c1497cb76",
+                image: buildFallbackCover("Pop Culture Word Search", "Word Search & Puzzles"),
                 description: "Test your entertainment trivia and spot classic film, music, and pop-culture terms across engaging word search grids.",
                 buyUrl: "https://kollomart.gumroad.com/l/a17e76c0-f429-4a1d-935d-f544634873e1"
             },
@@ -684,7 +723,7 @@
                 category: "wordsearch",
                 categoryLabel: "Word Search & Puzzles",
                 originalPrice: 10,
-                image: "https://github.com/user-attachments/assets/a97821fd-d714-4d04-9532-084267a44a8e",
+                image: buildFallbackCover("Sports & Fitness Word Search", "Word Search & Puzzles"),
                 description: "Active-themed word search puzzles covering major sports, athletic gear, training terms, and championship moments.",
                 buyUrl: "https://kollomart.gumroad.com/l/a17e76c0-f429-4a1d-935d-f544634873e1"
             },
@@ -694,7 +733,7 @@
                 category: "wordsearch",
                 categoryLabel: "Word Search & Puzzles",
                 originalPrice: 10,
-                image: "https://github.com/user-attachments/assets/d80e0a7e-7be4-4d15-aa05-71d292241f3f",
+                image: buildFallbackCover("Science & Space Word Search", "Word Search & Puzzles"),
                 description: "Discover astronomy, planets, physics, chemistry, and natural wonders through clever science word search puzzles.",
                 buyUrl: "https://kollomart.gumroad.com/l/a17e76c0-f429-4a1d-935d-f544634873e1"
             },
@@ -704,7 +743,7 @@
                 category: "coloring",
                 categoryLabel: "Coloring & Activity",
                 originalPrice: 10,
-                image: "https://github.com/user-attachments/assets/a17e76c0-f429-4a1d-935d-f544634873e1",
+                image: buildFallbackCover("Dinosaur Coloring Book", "Coloring & Activity"),
                 description: "Roar into creativity with friendly T-Rexes, Triceratops, volcanoes, and prehistoric scenes designed for kids to color.",
                 buyUrl: "https://kollomart.gumroad.com/l/a17e76c0-f429-4a1d-935d-f544634873e1"
             },
@@ -714,7 +753,7 @@
                 category: "coloring",
                 categoryLabel: "Coloring & Activity",
                 originalPrice: 10,
-                image: "https://github.com/user-attachments/assets/5b0f4d85-15c2-4ab8-8be9-620c1497cb76",
+                image: buildFallbackCover("Unicorns Coloring Book", "Coloring & Activity"),
                 description: "Enchanted castles, rainbows, stars, and whimsical unicorns ready to bring to life with crayons, markers, or colored pencils.",
                 buyUrl: "https://kollomart.gumroad.com/l/a17e76c0-f429-4a1d-935d-f544634873e1"
             },
@@ -724,7 +763,7 @@
                 category: "coloring",
                 categoryLabel: "Coloring & Activity",
                 originalPrice: 10,
-                image: "https://github.com/user-attachments/assets/a97821fd-d714-4d04-9532-084267a44a8e",
+                image: buildFallbackCover("Cute Animals Coloring Book", "Coloring & Activity"),
                 description: "Adorable woodland creatures, pets, flowers, and garden scenes crafted to spark imagination in young artists.",
                 buyUrl: "https://kollomart.gumroad.com/l/a17e76c0-f429-4a1d-935d-f544634873e1"
             },
@@ -734,7 +773,7 @@
                 category: "coloring",
                 categoryLabel: "Coloring & Activity",
                 originalPrice: 10,
-                image: "https://github.com/user-attachments/assets/d80e0a7e-7be4-4d15-aa05-71d292241f3f",
+                image: buildFallbackCover("First Numbers & Math Book", "Coloring & Activity"),
                 description: "Playful counting, number tracing, shapes, and early math activities that make learning numbers fun and approachable.",
                 buyUrl: "https://kollomart.gumroad.com/l/a17e76c0-f429-4a1d-935d-f544634873e1"
             },
@@ -744,7 +783,7 @@
                 category: "coloring",
                 categoryLabel: "Coloring & Activity",
                 originalPrice: 10,
-                image: "https://github.com/user-attachments/assets/a17e76c0-f429-4a1d-935d-f544634873e1",
+                image: buildFallbackCover("Cut & Paste Activity Book", "Coloring & Activity"),
                 description: "Build fine-motor coordination and creative problem solving with hands-on cut-and-paste craft and activity pages.",
                 buyUrl: "https://kollomart.gumroad.com/l/a17e76c0-f429-4a1d-935d-f544634873e1"
             },
@@ -754,7 +793,7 @@
                 category: "coloring",
                 categoryLabel: "Coloring & Activity",
                 originalPrice: 10,
-                image: "https://github.com/user-attachments/assets/5b0f4d85-15c2-4ab8-8be9-620c1497cb76",
+                image: buildFallbackCover("Mindful Mandalas Coloring", "Coloring & Activity"),
                 description: "Intricate geometric mandalas and symmetrical patterns designed to help you slow down, focus, and unwind.",
                 buyUrl: "https://kollomart.gumroad.com/l/a17e76c0-f429-4a1d-935d-f544634873e1"
             },
@@ -764,7 +803,7 @@
                 category: "coloring",
                 categoryLabel: "Coloring & Activity",
                 originalPrice: 10,
-                image: "https://github.com/user-attachments/assets/a97821fd-d714-4d04-9532-084267a44a8e",
+                image: buildFallbackCover("Cozy Botanical Coloring", "Coloring & Activity"),
                 description: "Peaceful floral arrangements, leafy vines, teacups, and cozy garden illustrations for relaxing creative sessions.",
                 buyUrl: "https://kollomart.gumroad.com/l/a17e76c0-f429-4a1d-935d-f544634873e1"
             },
@@ -774,7 +813,7 @@
                 category: "adult",
                 categoryLabel: "Adult Puzzles",
                 originalPrice: 10,
-                image: "https://github.com/user-attachments/assets/d80e0a7e-7be4-4d15-aa05-71d292241f3f",
+                image: buildFallbackCover("Cryptogram Brain Teasers", "Adult Puzzles"),
                 description: "Sharpen pattern recognition and logical deduction with clever encoded quotes and cipher puzzles made for adults.",
                 buyUrl: "https://kollomart.gumroad.com/l/a17e76c0-f429-4a1d-935d-f544634873e1"
             },
@@ -784,7 +823,7 @@
                 category: "stories",
                 categoryLabel: "Stories & eBooks",
                 originalPrice: 10,
-                image: "https://github.com/user-attachments/assets/a17e76c0-f429-4a1d-935d-f544634873e1",
+                image: buildFallbackCover("Free Solo Hearts", "Stories & eBooks"),
                 description: "An emotional, high-stakes romance story about vulnerability, trust, and letting go of fear when everything is on the line.",
                 buyUrl: "https://kollomart.gumroad.com/l/a17e76c0-f429-4a1d-935d-f544634873e1"
             },
@@ -794,7 +833,7 @@
                 category: "stories",
                 categoryLabel: "Stories & eBooks",
                 originalPrice: 10,
-                image: "https://github.com/user-attachments/assets/5b0f4d85-15c2-4ab8-8be9-620c1497cb76",
+                image: buildFallbackCover("Eight Seconds", "Stories & eBooks"),
                 description: "A gripping, fast-paced romance where split-second choices and undeniable chemistry change two lives forever.",
                 buyUrl: "https://kollomart.gumroad.com/l/a17e76c0-f429-4a1d-935d-f544634873e1"
             },
@@ -804,7 +843,7 @@
                 category: "stories",
                 categoryLabel: "Stories & eBooks",
                 originalPrice: 10,
-                image: "https://github.com/user-attachments/assets/a97821fd-d714-4d04-9532-084267a44a8e",
+                image: buildFallbackCover("Absolutely Not in Love", "Stories & eBooks"),
                 description: "Banter, denial, and slow-burn tension collide in this witty contemporary romance about two people swearing off romance.",
                 buyUrl: "https://kollomart.gumroad.com/l/a17e76c0-f429-4a1d-935d-f544634873e1"
             },
@@ -814,7 +853,7 @@
                 category: "stories",
                 categoryLabel: "Stories & eBooks",
                 originalPrice: 10,
-                image: "https://github.com/user-attachments/assets/d80e0a7e-7be4-4d15-aa05-71d292241f3f",
+                image: buildFallbackCover("Between Breaths", "Stories & eBooks"),
                 description: "A tender, atmospheric story of second chances, quiet moments, and finding connection between life's turning points.",
                 buyUrl: "https://kollomart.gumroad.com/l/a17e76c0-f429-4a1d-935d-f544634873e1"
             },
@@ -824,7 +863,7 @@
                 category: "notebooks",
                 categoryLabel: "2027 Planners, Finance & AI",
                 originalPrice: 10,
-                image: "https://github.com/user-attachments/assets/a17e76c0-f429-4a1d-935d-f544634873e1",
+                image: buildFallbackCover("The Compass Notebook", "2027 Planners, Finance & AI"),
                 description: "A spacious 256-page notebook inspired by direction and purpose—ideal for journaling, strategy notes, and daily reflections.",
                 buyUrl: "https://kollomart.gumroad.com/l/a17e76c0-f429-4a1d-935d-f544634873e1"
             },
@@ -834,7 +873,7 @@
                 category: "notebooks",
                 categoryLabel: "2027 Planners, Finance & AI",
                 originalPrice: 10,
-                image: "https://github.com/user-attachments/assets/5b0f4d85-15c2-4ab8-8be9-620c1497cb76",
+                image: buildFallbackCover("The Mountain Notebook", "2027 Planners, Finance & AI"),
                 description: "A 256-page notebook built for steady climbs and long-term ambitions—great for project logs, study notes, and big ideas.",
                 buyUrl: "https://kollomart.gumroad.com/l/a17e76c0-f429-4a1d-935d-f544634873e1"
             },
@@ -844,7 +883,7 @@
                 category: "notebooks",
                 categoryLabel: "2027 Planners, Finance & AI",
                 originalPrice: 10,
-                image: "https://github.com/user-attachments/assets/a97821fd-d714-4d04-9532-084267a44a8e",
+                image: buildFallbackCover("The River Notebook", "2027 Planners, Finance & AI"),
                 description: "A flowing 256-page notebook designed for free writing, creative brainstorming, and everyday thoughts.",
                 buyUrl: "https://kollomart.gumroad.com/l/a17e76c0-f429-4a1d-935d-f544634873e1"
             },
@@ -854,7 +893,7 @@
                 category: "notebooks",
                 categoryLabel: "2027 Planners, Finance & AI",
                 originalPrice: 10,
-                image: "https://github.com/user-attachments/assets/d80e0a7e-7be4-4d15-aa05-71d292241f3f",
+                image: buildFallbackCover("The Sky Notebook", "2027 Planners, Finance & AI"),
                 description: "An open-ended 256-page notebook for wide-ranging ideas, vision notes, sketches, and personal growth.",
                 buyUrl: "https://kollomart.gumroad.com/l/a17e76c0-f429-4a1d-935d-f544634873e1"
             },
@@ -864,7 +903,7 @@
                 category: "notebooks",
                 categoryLabel: "2027 Planners, Finance & AI",
                 originalPrice: 10,
-                image: "https://github.com/user-attachments/assets/a17e76c0-f429-4a1d-935d-f544634873e1",
+                image: buildFallbackCover("2027 Planner B&W Edition", "2027 Planners, Finance & AI"),
                 description: "Crisp, ink-friendly black-and-white minimalist planner pages built for distraction-free focus and easy home printing.",
                 buyUrl: "https://kollomart.gumroad.com/l/a17e76c0-f429-4a1d-935d-f544634873e1"
             },
@@ -874,7 +913,7 @@
                 category: "notebooks",
                 categoryLabel: "2027 Planners, Finance & AI",
                 originalPrice: 10,
-                image: "https://github.com/user-attachments/assets/5b0f4d85-15c2-4ab8-8be9-620c1497cb76",
+                image: buildFallbackCover("2027 Planner Color Edition", "2027 Planners, Finance & AI"),
                 description: "Vibrant yet clean minimalist planner edition combining structured daily/weekly layouts with subtle color highlights.",
                 buyUrl: "https://kollomart.gumroad.com/l/a17e76c0-f429-4a1d-935d-f544634873e1"
             }
@@ -947,6 +986,7 @@
                                     src="${item.image}"
                                     alt="${escapeHtml(item.title)}"
                                     loading="lazy"
+                                    onerror="this.onerror=null;this.src=buildFallbackCover(${JSON.stringify(item.title)},${JSON.stringify(item.categoryLabel)});"
                                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                                 >
                                 <span class="absolute top-3 left-3 bg-slate-900/80 backdrop-blur-xs text-white text-[11px] font-bold px-2.5 py-1 rounded-lg">
@@ -1045,8 +1085,13 @@
             if (!item) return;
 
             const savings = item.originalPrice - SALE_PRICE;
-            document.getElementById('modal-img').src = item.image;
-            document.getElementById('modal-img').alt = item.title;
+            const modalImg = document.getElementById('modal-img');
+            modalImg.onerror = function() {
+                this.onerror = null;
+                this.src = buildFallbackCover(item.title, item.categoryLabel);
+            };
+            modalImg.src = item.image;
+            modalImg.alt = item.title;
             document.getElementById('modal-id-badge').textContent = formatId(item.id);
             document.getElementById('modal-category').textContent = item.categoryLabel;
             document.getElementById('modal-title').textContent = item.title;
