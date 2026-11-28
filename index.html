@@ -69,8 +69,8 @@
         /* Explicit Guaranteed Product Grid & Card Styles */
         #product-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-            gap: 24px;
+            grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+            gap: 22px;
             width: 100%;
             min-height: 120px;
         }
@@ -201,6 +201,7 @@
         .km-btn-buy:hover { background: #1e40af; }
 
         /* Kids Zone Styles */
+        .kz-panel-hidden { display: none !important; }
         .kz-memory-grid {
             display: grid;
             grid-template-columns: repeat(4, 68px);
@@ -248,6 +249,7 @@
                 All <strong class="text-white">30</strong> Digital Books, 2027 Planners, AI Toolkits &amp; Stories are <strong class="text-amber-300 font-extrabold">JUST $4 EACH</strong> through <strong class="text-white">Dec 31, 2026</strong>!
             </span>
             <button
+                type="button"
                 onclick="copyPromoCode('KOLLO4')"
                 class="inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 border border-white/25 text-amber-200 font-mono font-bold px-2.5 py-0.5 rounded-lg text-xs transition cursor-pointer"
                 title="Click to copy promo code"
@@ -301,6 +303,7 @@
                 </div>
 
                 <button
+                    type="button"
                     onclick="shareStore()"
                     class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs sm:text-sm transition flex items-center gap-1.5 cursor-pointer shrink-0"
                     title="Share Kollo Mart Store"
@@ -310,6 +313,7 @@
                 </button>
 
                 <button
+                    type="button"
                     onclick="openCartDrawer()"
                     class="relative px-3.5 py-2 rounded-xl bg-kolloBlue-600 hover:bg-kolloBlue-700 text-white font-semibold text-xs sm:text-sm shadow-sm transition flex items-center gap-2 cursor-pointer shrink-0"
                 >
@@ -355,7 +359,7 @@
                             <span>🎮</span>
                             <span>Play Free Kids Zone Games</span>
                         </a>
-                        <button onclick="openCartDrawer()" class="w-full sm:w-auto px-5 py-3.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm border border-slate-200 transition flex items-center justify-center gap-2 cursor-pointer">
+                        <button type="button" onclick="openCartDrawer()" class="w-full sm:w-auto px-5 py-3.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm border border-slate-200 transition flex items-center justify-center gap-2 cursor-pointer">
                             <span>🛍️</span>
                             <span>Open Bundle Bag</span>
                         </button>
@@ -459,25 +463,25 @@
 
         <!-- Filter Pills Bar -->
         <div class="flex items-center gap-2 overflow-x-auto pb-3 mb-6 no-scrollbar" id="category-filters">
-            <button onclick="filterCategory('all')" data-cat="all" class="filter-pill active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-kolloBlue-600 text-white shadow-sm transition cursor-pointer">
+            <button type="button" onclick="filterCategory('all')" data-cat="all" class="filter-pill active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-kolloBlue-600 text-white shadow-sm transition cursor-pointer">
                 All Deals (30)
             </button>
-            <button onclick="filterCategory('notebooks')" data-cat="notebooks" class="filter-pill px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-white text-slate-600 border border-slate-200 hover:border-kolloBlue-300 transition cursor-pointer">
+            <button type="button" onclick="filterCategory('notebooks')" data-cat="notebooks" class="filter-pill px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-white text-slate-600 border border-slate-200 hover:border-kolloBlue-300 transition cursor-pointer">
                 🚀 Planners, AI &amp; Notebooks (8)
             </button>
-            <button onclick="filterCategory('kids')" data-cat="kids" class="filter-pill px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-white text-slate-600 border border-slate-200 hover:border-kolloBlue-300 transition cursor-pointer">
+            <button type="button" onclick="filterCategory('kids')" data-cat="kids" class="filter-pill px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-white text-slate-600 border border-slate-200 hover:border-kolloBlue-300 transition cursor-pointer">
                 ✏️ Kids &amp; Learning (2)
             </button>
-            <button onclick="filterCategory('wordsearch')" data-cat="wordsearch" class="filter-pill px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-white text-slate-600 border border-slate-200 hover:border-kolloBlue-300 transition cursor-pointer">
+            <button type="button" onclick="filterCategory('wordsearch')" data-cat="wordsearch" class="filter-pill px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-white text-slate-600 border border-slate-200 hover:border-kolloBlue-300 transition cursor-pointer">
                 🧩 Word Search &amp; Puzzles (8)
             </button>
-            <button onclick="filterCategory('coloring')" data-cat="coloring" class="filter-pill px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-white text-slate-600 border border-slate-200 hover:border-kolloBlue-300 transition cursor-pointer">
+            <button type="button" onclick="filterCategory('coloring')" data-cat="coloring" class="filter-pill px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-white text-slate-600 border border-slate-200 hover:border-kolloBlue-300 transition cursor-pointer">
                 🎨 Coloring &amp; Activity (7)
             </button>
-            <button onclick="filterCategory('adult')" data-cat="adult" class="filter-pill px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-white text-slate-600 border border-slate-200 hover:border-kolloBlue-300 transition cursor-pointer">
+            <button type="button" onclick="filterCategory('adult')" data-cat="adult" class="filter-pill px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-white text-slate-600 border border-slate-200 hover:border-kolloBlue-300 transition cursor-pointer">
                 🧠 Adult Puzzles (1)
             </button>
-            <button onclick="filterCategory('stories')" data-cat="stories" class="filter-pill px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-white text-slate-600 border border-slate-200 hover:border-kolloBlue-300 transition cursor-pointer">
+            <button type="button" onclick="filterCategory('stories')" data-cat="stories" class="filter-pill px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-white text-slate-600 border border-slate-200 hover:border-kolloBlue-300 transition cursor-pointer">
                 📖 Stories &amp; eBooks (4)
             </button>
         </div>
@@ -485,13 +489,11 @@
         <!-- Results Counter -->
         <div class="flex items-center justify-between text-xs text-slate-500 mb-5">
             <span id="results-label">Showing 30 products</span>
-            <button id="reset-filters-btn" onclick="resetFilters()" class="hidden text-kolloBlue-600 font-semibold hover:underline cursor-pointer">Reset filters</button>
+            <button type="button" id="reset-filters-btn" onclick="resetFilters()" class="hidden text-kolloBlue-600 font-semibold hover:underline cursor-pointer">Reset filters</button>
         </div>
 
         <!-- Product Grid -->
-        <div id="product-grid">
-            <!-- Products injected cleanly via JavaScript -->
-        </div>
+        <div id="product-grid"></div>
     </main>
 
     <!-- 3.5 Free Kids Zone Mini-Games Section -->
@@ -505,13 +507,13 @@
 
             <!-- Game Switcher Tabs -->
             <div class="flex flex-wrap items-center justify-center gap-2.5 mb-6">
-                <button onclick="switchKidsGame('kz-memory', this)" class="kz-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-kolloBlue-600 text-white shadow cursor-pointer transition">
+                <button type="button" onclick="switchKidsGame('kz-memory', this)" class="kz-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-kolloBlue-600 text-white shadow cursor-pointer transition">
                     🦁 Animal Memory
                 </button>
-                <button onclick="switchKidsGame('kz-coloring', this)" class="kz-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:border-kolloBlue-400 cursor-pointer transition">
+                <button type="button" onclick="switchKidsGame('kz-coloring', this)" class="kz-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:border-kolloBlue-400 cursor-pointer transition">
                     🖌️ Magic Coloring Pad
                 </button>
-                <button onclick="switchKidsGame('kz-stars', this)" class="kz-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:border-kolloBlue-400 cursor-pointer transition">
+                <button type="button" onclick="switchKidsGame('kz-stars', this)" class="kz-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:border-kolloBlue-400 cursor-pointer transition">
                     ⭐ Catch the Star
                 </button>
             </div>
@@ -522,4 +524,209 @@
                 <p class="text-xs text-slate-500 mb-3">Tap two cards to match pairs of animals!</p>
                 <p class="text-xs font-bold text-amber-700 mb-4">Moves: <span id="kz-moves">0</span> • Pairs Found: <span id="kz-pairs">0</span>/6</p>
                 <div id="kz-memory-grid" class="kz-memory-grid"></div>
-                <button onclick="initKzMemory()" class
+                <button type="button" onclick="initKzMemory()" class="px-5 py-2 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs cursor-pointer transition">
+                    🔄 Restart Memory Game
+                </button>
+            </div>
+
+            <!-- Game 2: Coloring Pad -->
+            <div id="kz-coloring" class="kz-game-panel kz-panel-hidden bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 text-center max-w-xl mx-auto shadow-sm">
+                <h3 class="font-display font-bold text-lg text-kolloBlue-700 mb-1">Magic Coloring Pad</h3>
+                <p class="text-xs text-slate-500 mb-3">Pick a color and draw freely with mouse or touch!</p>
+                <div class="flex items-center justify-center gap-2.5 flex-wrap mb-4">
+                    <div class="kz-dot selected" style="background:#d63031" onclick="setKzColor('#d63031', this)"></div>
+                    <div class="kz-dot" style="background:#0984e3" onclick="setKzColor('#0984e3', this)"></div>
+                    <div class="kz-dot" style="background:#00b894" onclick="setKzColor('#00b894', this)"></div>
+                    <div class="kz-dot" style="background:#fdcb6e" onclick="setKzColor('#fdcb6e', this)"></div>
+                    <div class="kz-dot" style="background:#6c5ce7" onclick="setKzColor('#6c5ce7', this)"></div>
+                    <div class="kz-dot" style="background:#e84393" onclick="setKzColor('#e84393', this)"></div>
+                    <div class="kz-dot" style="background:#2d3436" onclick="setKzColor('#2d3436', this)"></div>
+                </div>
+                <canvas id="kz-canvas" width="420" height="250" class="border-2 border-dashed border-slate-300 rounded-xl mx-auto max-w-full touch-none bg-white cursor-crosshair"></canvas>
+                <div class="mt-3">
+                    <button type="button" onclick="clearKzCanvas()" class="px-5 py-2 rounded-full bg-rose-500 hover:bg-rose-600 text-white font-bold text-xs cursor-pointer transition">
+                        🗑️ Clear Drawing
+                    </button>
+                </div>
+            </div>
+
+            <!-- Game 3: Catch the Star -->
+            <div id="kz-stars" class="kz-game-panel kz-panel-hidden bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 text-center max-w-xl mx-auto shadow-sm">
+                <h3 class="font-display font-bold text-lg text-kolloBlue-700 mb-1">Catch the Shooting Star!</h3>
+                <p class="text-xs text-slate-500 mb-3">Tap the star as many times as you can in 20 seconds!</p>
+                <p class="text-xs font-bold text-amber-700 mb-3">Score: <span id="kz-star-score">0</span> • Time: <span id="kz-star-time">20</span>s</p>
+                <div id="kz-star-arena" class="relative w-full max-w-md h-56 mx-auto rounded-2xl bg-gradient-to-b from-slate-900 to-kolloBlue-700 overflow-hidden mb-3">
+                    <span id="kz-star-target" onclick="catchKzStar()" class="absolute text-4xl cursor-pointer select-none transition-all duration-150" style="top:85px; left:180px;">⭐</span>
+                </div>
+                <button type="button" onclick="startKzStarGame()" class="px-5 py-2 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs cursor-pointer transition">
+                    ▶️ Start / Reset Game
+                </button>
+            </div>
+
+            <!-- Upsell CTA to Coloring & Kids Books -->
+            <div class="mt-7 text-center">
+                <button type="button" onclick="filterCategory('coloring'); document.getElementById('products').scrollIntoView({behavior:'smooth'});" class="px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 font-bold text-xs sm:text-sm shadow transition cursor-pointer">
+                    🎨 Love Kids Activities? See Printable Coloring &amp; Kids Books ($4 Each) →
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. How It Works Section -->
+    <section class="bg-white border-t border-slate-200/80 py-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-xs font-bold uppercase tracking-widest text-kolloOrange-500">Simple &amp; Instant</span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 mt-1">How Kollo Mart Works</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/70">
+                    <div class="w-11 h-11 rounded-xl bg-kolloBlue-100 text-kolloBlue-600 flex items-center justify-center font-bold text-lg mb-4">1</div>
+                    <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Pick Any $4 Black Friday Deal</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Browse all 30 planners, AI prompt toolkits, puzzle books, coloring workbooks, notebooks, and stories — every single item is $4 through Dec 31.</p>
+                </div>
+
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/70">
+                    <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-bold text-lg mb-4">2</div>
+                    <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Instant Gumroad Checkout</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Pay securely via Card, PayPal, or Apple Pay on Gumroad with immediate digital access.</p>
+                </div>
+
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/70">
+                    <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-lg mb-4">3</div>
+                    <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Print or Use on Any Device</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Download high-resolution PDF files to print unlimited copies at home or use immediately on iPad, laptop, and phone.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Footer -->
+    <footer class="bg-slate-900 text-slate-300 py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-slate-800">
+                <div>
+                    <span class="font-display font-extrabold text-2xl text-white">Kollo<span class="text-kolloOrange-500">Mart</span></span>
+                    <p class="text-xs text-slate-400 mt-1">Printable Planners, AI Prompt Toolkits, Puzzle Books, Coloring Workbooks, Notebooks &amp; Stories.</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-3">
+                    <a href="#kids-zone" class="px-4 py-2 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-bold text-xs transition">
+                        🎮 Free Kids Zone
+                    </a>
+                    <button type="button" onclick="copyPromoCode('KOLLO4')" class="px-4 py-2 rounded-xl bg-amber-400 text-slate-950 font-extrabold text-xs cursor-pointer hover:bg-amber-300 transition">
+                        🔥 Copy Code: KOLLO4 ($4 Sale)
+                    </button>
+                    <button type="button" onclick="shareStore()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-xs border border-slate-700 cursor-pointer transition">
+                        🔗 Share Store Link
+                    </button>
+                </div>
+            </div>
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>© 2026 Kollo Mart Digital Studio. All rights reserved.</p>
+                <p>Instant Digital Delivery powered by Gumroad.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 6. Product Quick-Preview Modal -->
+    <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200">
+            <div id="modal-header-banner" class="p-6 bg-gradient-to-br from-kolloBlue-600 to-slate-900 text-white relative flex items-center gap-4">
+                <button type="button" onclick="closeProductModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center font-bold cursor-pointer">✕</button>
+                <img id="modal-cover-img" src="" alt="Product Cover" class="w-20 h-28 object-cover rounded-xl shadow-lg border border-white/20 shrink-0 hidden">
+                <div class="pr-8">
+                    <span id="modal-badge" class="inline-block text-[10px] font-extrabold uppercase tracking-wider bg-amber-400 text-slate-950 px-2.5 py-1 rounded-full mb-2">🔥 BLACK FRIDAY $4</span>
+                    <h3 id="modal-title" class="font-display font-extrabold text-xl sm:text-2xl leading-snug"></h3>
+                    <p id="modal-category" class="text-xs text-sky-200 mt-1"></p>
+                </div>
+            </div>
+            <div class="p-6 space-y-4">
+                <p id="modal-desc" class="text-sm text-slate-600 leading-relaxed"></p>
+                <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80 flex items-center justify-between">
+                    <div>
+                        <span class="text-xs font-bold text-amber-700 block">Black Friday &amp; Year-End Price</span>
+                        <div class="flex items-baseline gap-2">
+                            <span class="font-display font-extrabold text-2xl text-emerald-600">$4</span>
+                            <span id="modal-orig-price" class="text-sm text-slate-400 line-through">$8</span>
+                            <span id="modal-discount-tag" class="text-xs font-extrabold text-rose-600 bg-rose-50 px-2 py-0.5 rounded">-50% OFF</span>
+                        </div>
+                    </div>
+                    <span class="text-xs font-semibold text-slate-500">Instant PDF Download</span>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                    <button type="button" id="modal-add-bag-btn" class="flex-1 py-3 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-sm cursor-pointer transition">
+                        + Add to Bundle Bag
+                    </button>
+                    <a id="modal-buy-link" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 px-4 rounded-xl bg-kolloBlue-600 hover:bg-kolloBlue-700 text-white font-semibold text-sm text-center shadow-md transition">
+                        Buy $4 Deal on Gumroad ↗
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 7. Bundle Bag Slide-Over Drawer -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 hidden justify-end bg-slate-950/60 backdrop-blur-sm">
+        <div class="bg-white w-full max-w-md h-full flex flex-col justify-between shadow-2xl">
+            <div class="p-5 border-b border-slate-200 flex items-center justify-between">
+                <div>
+                    <h3 class="font-display font-extrabold text-lg text-slate-900">Your Black Friday Bag</h3>
+                    <p class="text-xs text-slate-500">Every item is discounted to $4 through Dec 31</p>
+                </div>
+                <button type="button" onclick="closeCartDrawer()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold cursor-pointer">✕</button>
+            </div>
+
+            <div class="p-5 flex-1 overflow-y-auto space-y-4">
+                <div class="bg-slate-900 rounded-2xl p-4 border border-amber-400/40 text-white">
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-amber-300">🔥 Black Friday &amp; Year-End Sale</span>
+                        <span class="text-xs font-extrabold text-emerald-400">ALL ITEMS $4</span>
+                    </div>
+                    <p class="text-xs text-slate-300">
+                        Every title in your bag is discounted to <strong class="text-white">$4</strong> through <strong class="text-amber-200">Dec 31, 2026</strong>.
+                    </p>
+                </div>
+
+                <div id="cart-items-list" class="space-y-3"></div>
+            </div>
+
+            <div class="p-5 border-t border-slate-200 bg-slate-50 space-y-3">
+                <div class="flex items-center justify-between text-sm">
+                    <span class="text-slate-600">Original Total:</span>
+                    <span id="cart-orig-total" class="text-slate-400 line-through font-semibold">$0</span>
+                </div>
+                <div class="flex items-center justify-between text-base font-extrabold text-slate-900">
+                    <span>Black Friday Total ($4 each):</span>
+                    <span id="cart-sale-total" class="text-emerald-600 text-xl">$0</span>
+                </div>
+                <button type="button" onclick="clearCart()" class="w-full py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 font-semibold text-xs hover:bg-slate-100 transition cursor-pointer">
+                    Clear Bag
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-xl shadow-xl border border-slate-700"></div>
+
+    <script>
+        (function () {
+            const SALE_PRICE = 4;
+
+            const products = [
+                { id: 30, title: "AI Productivity Blueprint", category: "notebooks", categoryLabel: "AI & Productivity", origPrice: 10, badge: "NEW AI", desc: "Actionable AI workflows, daily automation checklists, and prompt systems to save hours every week.", link: "https://gumroad.com", cover: "https://github.com/user-attachments/assets/1f09fecc-d248-4a7d-bcc4-7a4cf6ee4fba", icon: "🤖" },
+                { id: 29, title: "2027 Minimalist Daily & Weekly Planner", category: "notebooks", categoryLabel: "2027 Planners & AI", origPrice: 9, badge: "NEW 2027", desc: "Clean undated/dated 2027 daily and weekly planning layouts designed for calm focus and goal execution.", link: "https://gumroad.com", icon: "📅" },
+                { id: 28, title: "100 High-Impact ChatGPT Prompts Toolkit", category: "notebooks", categoryLabel: "2027 Planners & AI", origPrice: 9, badge: "AI TOOLKIT", desc: "Copy-paste prompts for writing, marketing, brainstorming, study, and daily organization.", link: "https://gumroad.com", icon: "⚡" },
+                { id: 27, title: "Habit Tracker & Goal Journal", category: "notebooks", categoryLabel: "2027 Planners & AI", origPrice: 7, badge: "PLANNER", desc: "Printable monthly habit trackers, weekly reflections, and milestone sheets.", link: "https://gumroad.com", icon: "🎯" },
+                { id: 26, title: "Minimalist Lined Journal", category: "notebooks", categoryLabel: "2027 Planners & AI", origPrice: 6, badge: "NOTEBOOK", desc: "Clean lined pages ready to print or annotate on tablets for notes and journaling.", link: "https://gumroad.com", icon: "📓" },
+                { id: 25, title: "Grid & Dot Bullet Notebook", category: "notebooks", categoryLabel: "2027 Planners & AI", origPrice: 6, badge: "NOTEBOOK", desc: "Versatile dot-grid and square-grid pages for sketching, diagrams, and bullet notes.", link: "https://gumroad.com", icon: "📐" },
+                { id: 24, title: "Free Solo Hearts — Sports Romance", category: "stories", categoryLabel: "Stories & eBooks", origPrice: 8, badge: "ROMANCE", desc: "An uplifting, high-chemistry romance novella filled with ambition, second chances, and heart.", link: "https://gumroad.com", icon: "❤️" },
+                { id: 23, title: "Midnight Letters at Cedar Bay", category: "stories", categoryLabel: "Stories & eBooks", origPrice: 7, badge: "STORY", desc: "A cozy coastal story about secrets, handwritten letters, and unexpected new beginnings.", link: "https://gumroad.com", icon: "🌊" },
+                { id: 22, title: "The Coffee Shop Alibi", category: "stories", categoryLabel: "Stories & eBooks", origPrice: 7, badge: "MYSTERY ROMANCE", desc: "Witty banter and a clever twist set in a late-night neighborhood cafe.", link: "https://gumroad.com", icon: "☕" },
+                { id: 21, title: "Autumn Sparks on Maple Lane", category: "stories", categoryLabel: "Stories & eBooks", origPrice: 7, badge: "SEASONAL", desc: "Warm autumn vibes, small-town charm, and sweet romantic tension.", link: "https://gumroad.com", icon: "🍂" },
+                { id: 20, title: "Kids Tracing & First Words Workbook", category: "kids", categoryLabel: "Kids & Learning", origPrice: 7, badge: "KIDS", desc: "Beginner-friendly letter tracing, phonics practice, and early vocabulary pages for young learners.", link: "https://gumroad.com", icon: "✏️" },
+                { id: 19, title: "Fun Math & Counting Adventure", category: "kids", categoryLabel: "Kids & Learning", origPrice: 7, badge: "KIDS MATH", desc: "Engaging counting, addition, and number puzzles designed to build confidence.", link: "https://gumroad.com", icon: "🔢" },
+                { id: 18, title: "Cute Animals Coloring Book", category: "coloring", categoryLabel: "Coloring & Activity", origPrice: 6, badge: "COLORING", desc: "Adorable woodland, farm, and jungle animals ready for crayons, markers, or colored pencils.", link: "https://gumroad.com", icon: "🦁" },
+                { id: 17, title: "Magical Unicorns & Fairies Coloring", category: "coloring", categoryLabel: "Coloring & Activity", origPrice: 6, badge: "COLORING", desc: "Whimsical fantasy scenes crafted for creative screen-free afternoon fun.", link: "https://gumroad.com", icon: "🦄" },
+                { id: 16, title: "Dinosaurs & Space Explorers Coloring
