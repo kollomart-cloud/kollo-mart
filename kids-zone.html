@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kids Zone - Free Fun Online Games | Kollo Mart</title>
-  <meta name="description" content="Play free, safe, and fun online games for kids! Memory match, coloring pad, and star catcher by Kollo Mart." />
+  <title>Kids Zone - 6 Free Fun Online Games | Kollo Mart</title>
+  <meta name="description" content="Play 6 free, safe, and fun online games for kids! Animal memory match, magic coloring pad, star catcher, alphabet word builder, rocket math, and color pop by Kollo Mart." />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
     body { background: #fdfbf7; color: #2d3436; line-height: 1.6; }
@@ -30,6 +30,7 @@
       font-weight: bold;
       font-size: 0.95rem;
       transition: transform 0.2s;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
     }
     .back-btn:hover { transform: scale(1.05); }
 
@@ -40,20 +41,21 @@
     .game-tabs {
       display: flex;
       justify-content: center;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
       margin-bottom: 25px;
     }
     .tab-btn {
       background: white;
       border: 2px solid #dfe6e9;
-      padding: 12px 22px;
+      padding: 11px 18px;
       border-radius: 30px;
-      font-size: 1rem;
+      font-size: 0.95rem;
       font-weight: bold;
       cursor: pointer;
       transition: all 0.2s;
       color: #2d3436;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
     }
     .tab-btn.active, .tab-btn:hover {
       background: #0984e3;
@@ -73,11 +75,24 @@
       border: 2px solid #f1f2f6;
     }
     .game-section.active { display: block; }
-    .game-title { font-size: 1.5rem; color: #0984e3; margin-bottom: 8px; }
-    .game-desc { color: #636e72; margin-bottom: 20px; font-size: 0.95rem; }
+    .game-title { font-size: 1.55rem; color: #0984e3; margin-bottom: 6px; }
+    .game-desc { color: #636e72; margin-bottom: 18px; font-size: 0.95rem; }
+
+    .stats-bar { font-weight: bold; margin-bottom: 15px; font-size: 1.1rem; color: #e17055; }
+    .status-banner {
+      display: inline-block;
+      min-height: 28px;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-weight: bold;
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+      background: #f1f2f6;
+      color: #2d3436;
+    }
+    .status-banner.win { background: #55efc4; color: #006266; }
 
     /* Game 1: Memory */
-    .memory-stats { font-weight: bold; margin-bottom: 15px; font-size: 1.1rem; color: #e17055; }
     .memory-grid {
       display: grid;
       grid-template-columns: repeat(4, 75px);
@@ -148,7 +163,123 @@
       transition: top 0.15s, left 0.15s;
     }
 
-    /* Action Button */
+    /* Game 4: Alphabet Word Builder */
+    .word-emoji { font-size: 4.5rem; margin: 10px 0; }
+    .word-slots {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 15px 0 20px;
+    }
+    .letter-slot {
+      width: 52px;
+      height: 58px;
+      border: 3px dashed #0984e3;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #0984e3;
+      background: #f0f8ff;
+    }
+    .letter-slot.filled {
+      border-style: solid;
+      background: #55efc4;
+      border-color: #00b894;
+      color: #2d3436;
+    }
+    .letter-choices {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .letter-btn {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      border: none;
+      background: #fdcb6e;
+      color: #2d3436;
+      font-size: 1.5rem;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #e1b12c;
+      transition: transform 0.1s;
+    }
+    .letter-btn:active { transform: translateY(3px); }
+    .letter-btn:disabled { opacity: 0.35; cursor: default; }
+
+    /* Game 5: Rocket Math Blast */
+    .math-stage {
+      background: linear-gradient(135deg, #1e272e, #3c40c6);
+      color: white;
+      border-radius: 18px;
+      padding: 24px 16px;
+      max-width: 520px;
+      margin: 0 auto 18px;
+    }
+    .rocket-track {
+      font-size: 2.4rem;
+      margin-bottom: 10px;
+      transition: transform 0.3s ease;
+    }
+    .math-question {
+      font-size: 2.2rem;
+      font-weight: bold;
+      margin: 12px 0;
+      letter-spacing: 2px;
+    }
+    .math-visual { font-size: 1.4rem; margin-bottom: 16px; min-height: 30px; }
+    .math-options {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .math-opt-btn {
+      background: #ffeaa7;
+      color: #2d3436;
+      border: none;
+      padding: 12px 26px;
+      border-radius: 16px;
+      font-size: 1.4rem;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #fdcb6e;
+      transition: transform 0.15s;
+    }
+    .math-opt-btn:hover { transform: scale(1.06); }
+
+    /* Game 6: Balloon Pop */
+    .balloon-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      max-width: 480px;
+      margin: 15px auto 20px;
+    }
+    .balloon-item {
+      height: 82px;
+      border-radius: 50% 50% 48% 48%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: bold;
+      font-size: 1.6rem;
+      cursor: pointer;
+      user-select: none;
+      box-shadow: inset -6px -8px 14px rgba(0,0,0,0.15), 0 4px 8px rgba(0,0,0,0.1);
+      transition: transform 0.15s, opacity 0.2s;
+    }
+    .balloon-item:hover { transform: scale(1.07); }
+    .balloon-item.popped { opacity: 0.18; transform: scale(0.85); pointer-events: none; }
+
+    /* Action & Book Link Buttons */
     .action-btn {
       background: #00b894;
       color: white;
@@ -158,9 +289,25 @@
       font-size: 1rem;
       font-weight: bold;
       cursor: pointer;
-      margin-top: 10px;
+      margin: 8px 5px 0;
     }
     .action-btn:hover { background: #00a884; }
+
+    .mini-book-tip {
+      margin-top: 18px;
+      padding: 12px 16px;
+      background: #fff9e6;
+      border: 1px solid #ffeaa7;
+      border-radius: 14px;
+      font-size: 0.9rem;
+      color: #636e72;
+    }
+    .mini-book-tip a {
+      color: #0984e3;
+      font-weight: bold;
+      text-decoration: none;
+    }
+    .mini-book-tip a:hover { text-decoration: underline; }
 
     /* Promo Banner */
     .promo-box {
@@ -195,31 +342,38 @@
 
   <header>
     <h1>🎨 Kids Zone 🎮</h1>
-    <p>Free, Safe & Fun Mini-Games for Little Learners!</p>
-    <a href="index.html" class="back-btn">← Back to Kollo Mart Store</a>
+    <p>6 Free, Safe &amp; Fun Mini-Games for Little Learners!</p>
+    <a href="index.html" class="back-btn">← Back to Kollo Mart Store ($4 Sale)</a>
   </header>
 
   <div class="container">
-    <!-- Game Selector Tabs -->
+    <!-- Game Selector Tabs (6 Games) -->
     <div class="game-tabs">
       <button class="tab-btn active" onclick="switchGame('memory', this)">🦁 Animal Memory</button>
       <button class="tab-btn" onclick="switchGame('coloring', this)">🖌️ Magic Coloring Pad</button>
       <button class="tab-btn" onclick="switchGame('stars', this)">⭐ Catch the Star</button>
+      <button class="tab-btn" onclick="switchGame('alphabet', this)">🔤 Alphabet Word Builder</button>
+      <button class="tab-btn" onclick="switchGame('math', this)">🚀 Rocket Math Blast</button>
+      <button class="tab-btn" onclick="switchGame('balloons', this)">🎈 Color Balloon Pop</button>
     </div>
 
     <!-- GAME 1: MEMORY -->
     <div id="memory" class="game-section active">
       <h2 class="game-title">Animal Memory Match</h2>
       <p class="game-desc">Tap two cards to find matching animal pairs!</p>
-      <div class="memory-stats">Moves: <span id="moveCount">0</span> | Pairs Found: <span id="pairCount">0</span>/6</div>
+      <div class="stats-bar">Moves: <span id="moveCount">0</span> | Pairs Found: <span id="pairCount">0</span>/6</div>
+      <div id="memoryStatus" class="status-banner">Find all 6 animal pairs!</div>
       <div class="memory-grid" id="memoryGrid"></div>
       <button class="action-btn" onclick="initMemory()">🔄 Restart Game</button>
+      <div class="mini-book-tip">
+        🐾 Love cute animals? Check out our <a href="index.html">Children Coloring Book — Cute Animals &amp; Nature ($4 Printable PDF)</a>!
+      </div>
     </div>
 
     <!-- GAME 2: COLORING -->
     <div id="coloring" class="game-section">
       <h2 class="game-title">Magic Coloring Pad</h2>
-      <p class="game-desc">Pick a color and draw anything you imagine!</p>
+      <p class="game-desc">Pick a bright color and draw anything you imagine!</p>
       <div class="color-palette" id="palette">
         <div class="color-dot selected" style="background:#d63031" onclick="setColor('#d63031', this)"></div>
         <div class="color-dot" style="background:#0984e3" onclick="setColor('#0984e3', this)"></div>
@@ -232,29 +386,76 @@
       </div>
       <canvas id="drawCanvas" width="460" height="300"></canvas><br/>
       <button class="action-btn" style="background:#d63031;" onclick="clearCanvas()">🗑️ Clear Board</button>
+      <div class="mini-book-tip">
+        🦖 Want real pages to print &amp; color? Grab our <a href="index.html">Dinosaur &amp; Unicorn Coloring Books ($4 each)</a>!
+      </div>
     </div>
 
     <!-- GAME 3: CATCH THE STAR -->
     <div id="stars" class="game-section">
       <h2 class="game-title">Catch the Shooting Star!</h2>
       <p class="game-desc">Tap the star as many times as you can in 20 seconds!</p>
-      <div class="memory-stats">Score: <span id="starScore">0</span> | Time Left: <span id="starTime">20</span>s</div>
+      <div class="stats-bar">Score: <span id="starScore">0</span> | Time Left: <span id="starTime">20</span>s</div>
+      <div id="starStatus" class="status-banner">Press Start and tap the star!</div>
       <div id="starArena">
         <div id="starTarget" onclick="catchStar()" style="top:120px; left:210px;">⭐</div>
       </div>
       <button class="action-btn" onclick="startStarGame()">▶️ Start / Reset</button>
     </div>
 
+    <!-- GAME 4: ALPHABET WORD BUILDER -->
+    <div id="alphabet" class="game-section">
+      <h2 class="game-title">Alphabet Word Builder (A–Z)</h2>
+      <p class="game-desc">Look at the picture and tap the letters in order to spell the word!</p>
+      <div class="stats-bar">Words Spelled: <span id="wordScore">0</span></div>
+      <div id="wordStatus" class="status-banner">Tap the first letter!</div>
+      <div class="word-emoji" id="wordEmoji">🐱</div>
+      <div class="word-slots" id="wordSlots"></div>
+      <div class="letter-choices" id="letterChoices"></div>
+      <button class="action-btn" onclick="nextWord()">⏭️ Next Word</button>
+      <div class="mini-book-tip">
+        ✏️ Practice A–Z tracing &amp; coloring at home with <a href="https://kollomart.gumroad.com/l/mzrtqn" target="_blank" rel="noopener noreferrer">Alphabet Coloring &amp; Learn Book: Trace, Color &amp; Match A–Z ($4) ↗</a>
+      </div>
+    </div>
+
+    <!-- GAME 5: ROCKET MATH BLAST -->
+    <div id="math" class="game-section">
+      <h2 class="game-title">Rocket Math Blast</h2>
+      <p class="game-desc">Solve the fun counting &amp; addition puzzle to launch the rocket higher!</p>
+      <div class="stats-bar">Stars Earned: <span id="mathScore">0</span> | Streak: <span id="mathStreak">0</span> 🔥</div>
+      <div class="math-stage">
+        <div class="rocket-track" id="rocketIcon">🚀</div>
+        <div class="math-question" id="mathQuestion">2 + 3 = ?</div>
+        <div class="math-visual" id="mathVisual">🍎🍎 + 🍎🍎🍎</div>
+        <div class="math-options" id="mathOptions"></div>
+      </div>
+      <div id="mathStatus" class="status-banner">Pick the right number to blast off!</div><br/>
+      <button class="action-btn" onclick="nextMathQuestion()">🔄 New Question</button>
+      <div class="mini-book-tip">
+        🔢 Build early math confidence with our <a href="index.html">First Numbers &amp; Early Math Activity Book ($4 Printable PDF)</a>!
+      </div>
+    </div>
+
+    <!-- GAME 6: COLOR BALLOON POP -->
+    <div id="balloons" class="game-section">
+      <h2 class="game-title">Color Balloon Pop</h2>
+      <p class="game-desc">Pop ONLY the balloons matching the target color!</p>
+      <div class="stats-bar">Target Color: <span id="targetColorName" style="padding:3px 12px; border-radius:12px; color:white; background:#d63031;">RED</span> | Score: <span id="balloonScore">0</span></div>
+      <div id="balloonStatus" class="status-banner">Pop all the matching color balloons!</div>
+      <div class="balloon-grid" id="balloonGrid"></div>
+      <button class="action-btn" onclick="initBalloons()">🎈 New Balloons</button>
+    </div>
+
     <!-- PROMO BANNER TO CONVERT PARENTS -->
     <div class="promo-box">
       <h2>Did Your Little One Enjoy Playing? 🎉</h2>
-      <p>Keep the fun going offline! Explore our Printable Coloring Books, Kids Activity Workbooks & Word Search Puzzles — All only <strong>$4 each</strong>!</p>
-      <a href="index.html" class="shop-cta">Browse Printable Kids Books ($4) →</a>
+      <p>Keep the fun going offline! Explore our Printable Coloring Books, A–Z Tracing Workbooks &amp; Kids Word Search Puzzles — All only <strong>$4 each</strong>!</p>
+      <a href="index.html" class="shop-cta">Browse All $4 Printable Kids Books →</a>
     </div>
   </div>
 
   <footer>
-    © 2026 Kollo Mart — Printable Planners, Kids Coloring Books & Digital Fun
+    © 2026 Kollo Mart — Printable Planners, Kids Coloring Books &amp; Digital Fun
   </footer>
 
   <script>
@@ -272,11 +473,14 @@
 
     function initMemory() {
       const grid = document.getElementById('memoryGrid');
+      const status = document.getElementById('memoryStatus');
       grid.innerHTML = '';
       cards = [...animals, ...animals].sort(() => Math.random() - 0.5);
       flipped = []; matched = 0; moves = 0; lockBoard = false;
       document.getElementById('moveCount').textContent = moves;
       document.getElementById('pairCount').textContent = matched;
+      status.textContent = 'Find all 6 animal pairs!';
+      status.classList.remove('win');
 
       cards.forEach((emoji, idx) => {
         const div = document.createElement('div');
@@ -305,6 +509,11 @@
           document.getElementById('pairCount').textContent = matched;
           flipped = [];
           lockBoard = false;
+          if (matched === 6) {
+            const status = document.getElementById('memoryStatus');
+            status.textContent = `🎉 You found all pairs in ${moves} moves!`;
+            status.classList.add('win');
+          }
         } else {
           setTimeout(() => {
             flipped.forEach(c => { c.classList.remove('flipped'); c.textContent = '❓'; });
@@ -363,8 +572,8 @@
     function moveStar() {
       const arena = document.getElementById('starArena');
       const star = document.getElementById('starTarget');
-      const maxX = arena.clientWidth - 50;
-      const maxY = arena.clientHeight - 50;
+      const maxX = Math.max(40, arena.clientWidth - 55);
+      const maxY = Math.max(40, arena.clientHeight - 55);
       star.style.left = Math.floor(Math.random() * maxX) + 'px';
       star.style.top = Math.floor(Math.random() * maxY) + 'px';
     }
@@ -377,6 +586,9 @@
     function startStarGame() {
       clearInterval(starTimer);
       starScore = 0; timeLeft = 20; gameRunning = true;
+      const status = document.getElementById('starStatus');
+      status.textContent = 'Go! Tap the star fast!';
+      status.classList.remove('win');
       document.getElementById('starScore').textContent = starScore;
       document.getElementById('starTime').textContent = timeLeft;
       moveStar();
@@ -387,10 +599,199 @@
         if (timeLeft <= 0) {
           clearInterval(starTimer);
           gameRunning = false;
-          alert('Time is up! Amazing job! Your score: ' + starScore + ' stars ⭐');
+          status.textContent = `🌟 Time's up! Amazing job — you caught ${starScore} stars!`;
+          status.classList.add('win');
         }
       }, 1000);
     }
+
+    // --- GAME 4: ALPHABET WORD BUILDER ---
+    const wordList = [
+      { word: 'CAT', emoji: '🐱' },
+      { word: 'DOG', emoji: '🐶' },
+      { word: 'SUN', emoji: '☀️' },
+      { word: 'FOX', emoji: '🦊' },
+      { word: 'BEE', emoji: '🐝' },
+      { word: 'STAR', emoji: '⭐' },
+      { word: 'FISH', emoji: '🐠' },
+      { word: 'LION', emoji: '🦁' },
+      { word: 'FROG', emoji: '🐸' },
+      { word: 'MOON', emoji: '🌙' }
+    ];
+    let currentWordObj = null, currentLetterIdx = 0, wordsCompleted = 0;
+
+    function nextWord() {
+      currentWordObj = wordList[Math.floor(Math.random() * wordList.length)];
+      currentLetterIdx = 0;
+      document.getElementById('wordEmoji').textContent = currentWordObj.emoji;
+      const status = document.getElementById('wordStatus');
+      status.textContent = `Spell the ${currentWordObj.word.length}-letter word!`;
+      status.classList.remove('win');
+
+      const slotsEl = document.getElementById('wordSlots');
+      slotsEl.innerHTML = '';
+      for (let i = 0; i < currentWordObj.word.length; i++) {
+        const slot = document.createElement('div');
+        slot.className = 'letter-slot';
+        slot.id = 'slot-' + i;
+        slot.textContent = '_';
+        slotsEl.appendChild(slot);
+      }
+
+      const letters = currentWordObj.word.split('');
+      const extraLetters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').filter(l => !letters.includes(l));
+      const pool = [...letters, extraLetters[Math.floor(Math.random() * extraLetters.length)], extraLetters[Math.floor(Math.random() * extraLetters.length)]]
+        .sort(() => Math.random() - 0.5);
+
+      const choicesEl = document.getElementById('letterChoices');
+      choicesEl.innerHTML = '';
+      pool.forEach(letter => {
+        const btn = document.createElement('button');
+        btn.className = 'letter-btn';
+        btn.textContent = letter;
+        btn.onclick = () => pickLetter(letter, btn);
+        choicesEl.appendChild(btn);
+      });
+    }
+
+    function pickLetter(letter, btn) {
+      const expected = currentWordObj.word[currentLetterIdx];
+      const status = document.getElementById('wordStatus');
+      if (letter === expected) {
+        const slot = document.getElementById('slot-' + currentLetterIdx);
+        slot.textContent = letter;
+        slot.classList.add('filled');
+        btn.disabled = true;
+        currentLetterIdx++;
+
+        if (currentLetterIdx === currentWordObj.word.length) {
+          wordsCompleted++;
+          document.getElementById('wordScore').textContent = wordsCompleted;
+          status.textContent = `🎉 Awesome! You spelled ${currentWordObj.word}!`;
+          status.classList.add('win');
+          setTimeout(nextWord, 1400);
+        } else {
+          status.textContent = 'Great! Now pick the next letter!';
+        }
+      } else {
+        status.textContent = `Oops! Try looking for "${expected}"!`;
+      }
+    }
+    nextWord();
+
+    // --- GAME 5: ROCKET MATH BLAST ---
+    const mathFruits = ['🍎', '🍓', '🍌', '🍊', '⭐'];
+    let mathAnswer = 0, mathScore = 0, mathStreak = 0;
+
+    function nextMathQuestion() {
+      const a = Math.floor(Math.random() * 5) + 1;
+      const b = Math.floor(Math.random() * 5) + 1;
+      mathAnswer = a + b;
+      const fruit = mathFruits[Math.floor(Math.random() * mathFruits.length)];
+
+      document.getElementById('mathQuestion').textContent = `${a} + ${b} = ?`;
+      document.getElementById('mathVisual').textContent = `${fruit.repeat(a)}  +  ${fruit.repeat(b)}`;
+      const status = document.getElementById('mathStatus');
+      status.textContent = 'Pick the right number to blast off!';
+      status.classList.remove('win');
+
+      const opts = new Set([mathAnswer]);
+      while (opts.size < 3) {
+        const fake = Math.max(1, mathAnswer + (Math.floor(Math.random() * 5) - 2));
+        opts.add(fake);
+      }
+
+      const optionsEl = document.getElementById('mathOptions');
+      optionsEl.innerHTML = '';
+      Array.from(opts).sort(() => Math.random() - 0.5).forEach(num => {
+        const btn = document.createElement('button');
+        btn.className = 'math-opt-btn';
+        btn.textContent = num;
+        btn.onclick = () => checkMathAnswer(num);
+        optionsEl.appendChild(btn);
+      });
+    }
+
+    function checkMathAnswer(chosen) {
+      const status = document.getElementById('mathStatus');
+      const rocket = document.getElementById('rocketIcon');
+      if (chosen === mathAnswer) {
+        mathScore++;
+        mathStreak++;
+        document.getElementById('mathScore').textContent = mathScore;
+        document.getElementById('mathStreak').textContent = mathStreak;
+        status.textContent = `🚀 BLAST OFF! ${chosen} is correct!`;
+        status.classList.add('win');
+        rocket.style.transform = 'translateY(-14px) scale(1.2)';
+        setTimeout(() => {
+          rocket.style.transform = 'translateY(0) scale(1)';
+          nextMathQuestion();
+        }, 900);
+      } else {
+        mathStreak = 0;
+        document.getElementById('mathStreak').textContent = mathStreak;
+        status.textContent = 'Almost! Count the pictures and try again!';
+        status.classList.remove('win');
+      }
+    }
+    nextMathQuestion();
+
+    // --- GAME 6: COLOR BALLOON POP ---
+    const balloonColors = [
+      { name: 'RED', hex: '#d63031' },
+      { name: 'BLUE', hex: '#0984e3' },
+      { name: 'GREEN', hex: '#00b894' },
+      { name: 'PURPLE', hex: '#6c5ce7' }
+    ];
+    let targetColorObj = balloonColors[0], remainingTarget = 0, balloonScore = 0;
+
+    function initBalloons() {
+      const grid = document.getElementById('balloonGrid');
+      const status = document.getElementById('balloonStatus');
+      grid.innerHTML = '';
+      targetColorObj = balloonColors[Math.floor(Math.random() * balloonColors.length)];
+
+      const badge = document.getElementById('targetColorName');
+      badge.textContent = targetColorObj.name;
+      badge.style.background = targetColorObj.hex;
+      status.textContent = `Pop all the ${targetColorObj.name} balloons!`;
+      status.classList.remove('win');
+
+      const items = [];
+      remainingTarget = 4;
+      for (let i = 0; i < 4; i++) items.push(targetColorObj);
+      for (let i = 0; i < 8; i++) {
+        const others = balloonColors.filter(c => c.name !== targetColorObj.name);
+        items.push(others[Math.floor(Math.random() * others.length)]);
+      }
+      items.sort(() => Math.random() - 0.5);
+
+      items.forEach(c => {
+        const div = document.createElement('div');
+        div.className = 'balloon-item';
+        div.style.background = c.hex;
+        div.textContent = '🎈';
+        div.onclick = () => {
+          if (div.classList.contains('popped')) return;
+          if (c.name === targetColorObj.name) {
+            div.classList.add('popped');
+            div.textContent = '💥';
+            balloonScore++;
+            remainingTarget--;
+            document.getElementById('balloonScore').textContent = balloonScore;
+            if (remainingTarget === 0) {
+              status.textContent = `🎉 Great job! All ${targetColorObj.name} balloons popped!`;
+              status.classList.add('win');
+              setTimeout(initBalloons, 1200);
+            }
+          } else {
+            status.textContent = `Careful! Only pop ${targetColorObj.name} balloons!`;
+          }
+        };
+        grid.appendChild(div);
+      });
+    }
+    initBalloons();
   </script>
 </body>
 </html>
