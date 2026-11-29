@@ -391,6 +391,92 @@
     }
     .mem-card.open { background: #fef3c7; border: 2px solid #f59e0b; }
 
+    /* Phase 3 Interactive Stages (Maze, Coloring, Jigsaw, Connect Dots, Sorting) */
+    .maze-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 54px);
+      gap: 6px;
+      margin: 12px auto;
+      background: #e2e8f0;
+      padding: 10px;
+      border-radius: 18px;
+    }
+    .maze-cell {
+      width: 54px;
+      height: 54px;
+      border-radius: 12px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.65rem;
+      font-weight: 900;
+    }
+    .maze-cell.wall { background: #334155; color: #94a3b8; }
+    .maze-dpad {
+      display: grid;
+      grid-template-columns: repeat(3, 56px);
+      gap: 8px;
+      justify-content: center;
+      margin-top: 10px;
+    }
+    .dpad-btn {
+      height: 50px;
+      border-radius: 14px;
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 1.3rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .dpad-btn:hover { background: #ffedd5; border-color: #fb923c; }
+    .palette-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .swatch-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 3px solid white;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      cursor: pointer;
+    }
+    .swatch-btn.active { transform: scale(1.18); outline: 3px solid #1e293b; }
+    .paint-canvas {
+      border: 3px solid #cbd5e1;
+      border-radius: 18px;
+      background: #ffffff;
+      touch-action: none;
+      cursor: crosshair;
+      max-width: 100%;
+    }
+    .jigsaw-slots {
+      display: grid;
+      grid-template-columns: repeat(2, 92px);
+      gap: 8px;
+      margin: 12px auto;
+      background: #fef3c7;
+      padding: 12px;
+      border-radius: 18px;
+      border: 2px dashed #f59e0b;
+    }
+    .jigsaw-slot {
+      height: 82px;
+      border-radius: 14px;
+      background: white;
+      border: 2px solid #fde68a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: 900;
+    }
+
     /* Achievement Wall & Certificates */
     .wall-grid {
       display: grid;
@@ -883,30 +969,30 @@
       { id: 3, title: 'Match the Shadow', cat: 'puzzle', icon: '👤', free: false, ready: true, desc: 'Match each animal or object to its dark silhouette shadow!' },
       { id: 4, title: 'Find the Difference', cat: 'puzzle', icon: '🔍', free: false, ready: true, desc: 'Compare two scenes carefully and tap what changed!' },
       { id: 5, title: 'Follow the Sequence', cat: 'puzzle', icon: '🎵', free: false, ready: true, desc: 'Watch Koko’s glowing order and repeat the sequence!' },
-      { id: 6, title: 'Jigsaw Puzzle', cat: 'puzzle', icon: '🧩', free: false, ready: false, desc: 'Put colorful animal & space puzzle pieces into place.' },
-      { id: 7, title: 'Puzzle Explorer', cat: 'puzzle', icon: '🗝️', free: false, ready: false, desc: 'Solve clever mini brain teasers to unlock Koko’s treasure.' },
+      { id: 6, title: 'Jigsaw Puzzle', cat: 'puzzle', icon: '🧩', free: false, ready: true, desc: 'Put colorful animal & space puzzle pieces into place.' },
+      { id: 7, title: 'Puzzle Explorer', cat: 'puzzle', icon: '🗝️', free: false, ready: true, desc: 'Solve clever mini brain teasers to unlock Koko’s treasure.' },
 
       // 🧭 ADVENTURES & DISCOVERY (4)
-      { id: 8, title: 'Maze Adventure', cat: 'adventure', icon: '🗺️', free: false, ready: false, desc: 'Guide Koko through winding forest paths to the golden star.' },
-      { id: 9, title: "Koko's Maze Quest", cat: 'adventure', icon: '🦊', free: false, ready: false, desc: 'Help Koko collect acorns and dodge tricky dead ends!' },
-      { id: 10, title: 'Hidden Objects Hunt', cat: 'adventure', icon: '🔦', free: false, ready: false, desc: 'Search busy playful scenes to find Koko’s hidden items.' },
-      { id: 11, title: 'Connect the Dots', cat: 'adventure', icon: '✨', free: false, ready: false, desc: 'Connect numbers in order to reveal a surprise drawing!' },
+      { id: 8, title: 'Maze Adventure', cat: 'adventure', icon: '🗺️', free: false, ready: true, desc: 'Guide Koko through winding forest paths to the golden star.' },
+      { id: 9, title: "Koko's Maze Quest", cat: 'adventure', icon: '🦊', free: false, ready: true, desc: 'Help Koko collect acorns and dodge tricky dead ends!' },
+      { id: 10, title: 'Hidden Objects Hunt', cat: 'adventure', icon: '🔦', free: false, ready: true, desc: 'Search busy playful scenes to find Koko’s hidden items.' },
+      { id: 11, title: 'Connect the Dots', cat: 'adventure', icon: '✨', free: false, ready: true, desc: 'Connect numbers in order to reveal a surprise drawing!' },
 
       // 🔢 LEARNING & MATH (6)
       { id: 12, title: 'Rocket Math Blast', cat: 'math', icon: '🚀', free: true, ready: true, desc: 'Solve addition challenges to launch Koko’s rocket into space!' },
       { id: 13, title: 'Alphabet Word Builder', cat: 'math', icon: '🔤', free: true, ready: true, desc: 'Pick the missing letter to complete cute animal & object words.' },
       { id: 14, title: 'Count & Learn', cat: 'math', icon: '🍓', free: false, ready: true, desc: 'Count the yummy fruits and stars on screen with Koko!' },
-      { id: 15, title: 'Number Hunt', cat: 'math', icon: '🔢', free: false, ready: false, desc: 'Find the target number hiding among colorful tiles.' },
-      { id: 16, title: 'Picture Word Match', cat: 'math', icon: '🖼️', free: false, ready: false, desc: 'Match each picture to its right spelling word!' },
-      { id: 17, title: 'Pattern Challenge', cat: 'math', icon: '🚂', free: false, ready: false, desc: 'Complete the missing shape or color in Koko’s train pattern.' },
+      { id: 15, title: 'Number Hunt', cat: 'math', icon: '🔢', free: false, ready: true, desc: 'Find the target number hiding among colorful tiles.' },
+      { id: 16, title: 'Picture Word Match', cat: 'math', icon: '🖼️', free: false, ready: true, desc: 'Match each picture to its right spelling word!' },
+      { id: 17, title: 'Pattern Challenge', cat: 'math', icon: '🚂', free: false, ready: true, desc: 'Complete the missing shape or color in Koko’s train pattern.' },
 
       // 🎨 CREATIVITY & FUN (6)
       { id: 18, title: 'Color Balloon Pop', cat: 'creative', icon: '🎈', free: false, ready: true, desc: 'Pop only the balloons matching Koko’s target color!' },
       { id: 19, title: 'Healthy Food Sort', cat: 'creative', icon: '🥗', free: false, ready: true, desc: 'Pick the healthy fruits & veggies to fill Koko’s lunchbox!' },
-      { id: 20, title: 'Magic Coloring Pad', cat: 'creative', icon: '🖌️', free: false, ready: false, desc: 'Paint bright rainbow colors on adorable illustrations.' },
-      { id: 21, title: 'Shape Builder', cat: 'creative', icon: '🔺', free: false, ready: false, desc: 'Build rockets, houses, and animals using geometric shapes.' },
-      { id: 22, title: 'Sorting Adventure', cat: 'creative', icon: '🧺', free: false, ready: false, desc: 'Sort animals, toys, and colors into their right baskets.' },
-      { id: 23, title: 'Koko Star Celebration', cat: 'creative', icon: '🌟', free: false, ready: false, desc: 'Bonus creative musical star party with Koko!' }
+      { id: 20, title: 'Magic Coloring Pad', cat: 'creative', icon: '🖌️', free: false, ready: true, desc: 'Paint bright rainbow colors on adorable illustrations.' },
+      { id: 21, title: 'Shape Builder', cat: 'creative', icon: '🔺', free: false, ready: true, desc: 'Build rockets, houses, and animals using geometric shapes.' },
+      { id: 22, title: 'Sorting Adventure', cat: 'creative', icon: '🧺', free: false, ready: true, desc: 'Sort animals, toys, and colors into their right baskets.' },
+      { id: 23, title: 'Koko Star Celebration', cat: 'creative', icon: '🌟', free: false, ready: true, desc: 'Bonus creative musical star party with Koko!' }
     ];
 
     // =========================================================
@@ -1075,21 +1161,24 @@
       else if (id === 3) renderShadowMatchGame(stage, reward);
       else if (id === 4) renderFindDifferenceGame(stage, reward);
       else if (id === 5) renderSequenceGame(stage, reward);
+      else if (id === 6) renderJigsawPuzzleGame(stage, reward);
+      else if (id === 7) renderPuzzleExplorerGame(stage, reward);
+      else if (id === 8) renderMazeGame(stage, reward, false);
+      else if (id === 9) renderMazeGame(stage, reward, true);
+      else if (id === 10) renderHiddenObjectsGame(stage, reward);
+      else if (id === 11) renderConnectDotsGame(stage, reward);
       else if (id === 12) renderMathGame(stage, reward);
       else if (id === 13) renderAlphabetGame(stage, reward);
       else if (id === 14) renderCountLearnGame(stage, reward);
+      else if (id === 15) renderNumberHuntGame(stage, reward);
+      else if (id === 16) renderPictureWordGame(stage, reward);
+      else if (id === 17) renderPatternChallengeGame(stage, reward);
       else if (id === 18) renderBalloonPopGame(stage, reward);
       else if (id === 19) renderHealthyFoodGame(stage, reward);
-      else {
-        stage.innerHTML = `
-          <div style="font-size:4rem; margin-bottom:10px;">${game.icon}</div>
-          <h3>${game.title} — Next Batch Module</h3>
-          <p style="color:var(--muted); max-width:440px; margin:10px auto 20px;">
-            This game slot is wired into Koko’s Star &amp; Certificate engine. Ready for Phase 3 drop-in!
-          </p>
-          <button class="nav-btn active" onclick="awardStars(${reward}, true); setTimeout(() => returnToLobby(), 1300);">⭐ Claim +${reward} Test Stars &amp; Return</button>
-        `;
-      }
+      else if (id === 20) renderMagicColoringGame(stage, reward);
+      else if (id === 21) renderShapeBuilderGame(stage, reward);
+      else if (id === 22) renderSortingAdventureGame(stage, reward);
+      else if (id === 23) renderStarCelebrationGame(stage, reward);
     }
 
     // --- MODULE: ROCKET MATH BLAST (3 DIFFICULTY LEVELS) ---
@@ -1356,6 +1445,369 @@
       } else {
         setKokoState('wrong');
       }
+    }
+
+    // =========================================================
+    // PHASE 3 MODULES (COMPLETING ALL 23 GAMES)
+    // =========================================================
+
+    // --- #06 JIGSAW PUZZLE ---
+    function renderJigsawPuzzleGame(container, reward) {
+      const puzzles = [
+        { title: 'Jungle Friends', pieces: ['🦁', '🦒', '🐘', '🐒'] },
+        { title: 'Space Mission', pieces: ['🚀', '🪐', '👨‍🚀', '⭐'] },
+        { title: 'Ocean Wonders', pieces: ['🐳', '🐙', '🐠', '🦀'] }
+      ];
+      const puz = puzzles[Math.floor(Math.random() * puzzles.length)];
+      let step = 0;
+      const tray = [...puz.pieces].sort(() => Math.random() - 0.5);
+
+      function draw() {
+        container.innerHTML = `
+          <h3 style="font-size:1.3rem; margin-bottom:4px;">Assemble "${puz.title}" in order (1 → 4)!</h3>
+          <div class="jigsaw-slots">
+            ${puz.pieces.map((em, idx) => `
+              <div class="jigsaw-slot">
+                ${idx < step ? em : `<span style="font-size:1rem; color:#d97706;">#${idx + 1} (${em})</span>`}
+              </div>
+            `).join('')}
+          </div>
+          <div class="choices-row" id="jigTray"></div>
+        `;
+        const trayEl = document.getElementById('jigTray');
+        tray.forEach(em => {
+          const btn = document.createElement('button');
+          btn.className = 'choice-tile';
+          btn.style.fontSize = '2.2rem';
+          btn.textContent = em;
+          btn.onclick = () => {
+            if (em === puz.pieces[step]) {
+              step++;
+              if (step === puz.pieces.length) {
+                awardStars(reward, true);
+                setTimeout(() => renderJigsawPuzzleGame(container, reward), 1200);
+              } else {
+                setKokoState('correct');
+                draw();
+              }
+            } else {
+              setKokoState('wrong');
+            }
+          };
+          trayEl.appendChild(btn);
+        });
+      }
+      draw();
+    }
+
+    // --- #07 PUZZLE EXPLORER (TREASURE RIDDLES) ---
+    function renderPuzzleExplorerGame(container, reward) {
+      const riddles = [
+        { q: 'I have wings, feathers, and lay eggs in a nest. Who am I?', ans: '🐦', opts: ['🐦', '🐟', '🐢'] },
+        { q: 'I am cold, sweet, and melt in the sunny summer! What am I?', ans: '🍦', opts: ['🍦', '🥦', '🔑'] },
+        { q: 'I shine bright in the daytime sky and keep Earth warm!', ans: '☀️', opts: ['☀️', '🌙', '❄️'] }
+      ];
+      const r = riddles[Math.floor(Math.random() * riddles.length)];
+      const shuffled = [...r.opts].sort(() => Math.random() - 0.5);
+      container.innerHTML = `
+        <div style="font-size:3rem; margin-bottom:6px;">🗝️</div>
+        <h3 style="max-width:460px; font-size:1.25rem; margin-bottom:8px;">"${r.q}"</h3>
+        <div class="choices-row">
+          ${shuffled.map(em => `<button class="choice-tile" style="font-size:2.4rem;" onclick="checkSimpleMatch('${em}', '${r.ans}', ${reward}, renderPuzzleExplorerGame)">${em}</button>`).join('')}
+        </div>
+      `;
+    }
+
+    // --- #08 MAZE ADVENTURE & #09 KOKO'S MAZE QUEST ---
+    function renderMazeGame(container, reward, withAcorns) {
+      // 5x5 grid: 0=path, 1=wall, 2=acorn
+      const maps = [
+        [
+          [0, 0, 1, 0, 0],
+          [1, 0, 1, 2, 1],
+          [0, 0, 0, 0, 0],
+          [0, 1, 1, 1, 0],
+          [2, 0, 0, 0, 0]
+        ],
+        [
+          [0, 1, 0, 2, 0],
+          [0, 1, 0, 1, 0],
+          [0, 0, 0, 1, 0],
+          [1, 1, 2, 0, 0],
+          [0, 0, 0, 1, 0]
+        ]
+      ];
+      const grid = maps[Math.floor(Math.random() * maps.length)].map(row => [...row]);
+      let pos = { r: 0, c: 0 };
+      const goal = { r: 4, c: 4 };
+      let acorns = 0;
+
+      function renderGrid() {
+        let cellsHtml = '';
+        for (let r = 0; r < 5; r++) {
+          for (let c = 0; c < 5; c++) {
+            const isKoko = pos.r === r && pos.c === c;
+            const isGoal = goal.r === r && goal.c === c;
+            const val = grid[r][c];
+            let content = '';
+            if (isKoko) content = '🦊';
+            else if (isGoal) content = '⭐';
+            else if (val === 1) content = '🌲';
+            else if (withAcorns && val === 2) content = '🌰';
+            cellsHtml += `<div class="maze-cell ${val === 1 ? 'wall' : ''}">${content}</div>`;
+          }
+        }
+        container.innerHTML = `
+          <p style="font-weight:800; color:var(--muted);">
+            ${withAcorns ? `Collect acorns 🌰 (${acorns}) & reach the Golden Star ⭐!` : 'Guide Koko 🦊 to the Golden Star ⭐!'}
+          </p>
+          <div class="maze-grid">${cellsHtml}</div>
+          <div class="maze-dpad">
+            <div></div>
+            <button class="dpad-btn" onclick="window._moveMaze(-1, 0)">⬆️</button>
+            <div></div>
+            <button class="dpad-btn" onclick="window._moveMaze(0, -1)">⬅️</button>
+            <button class="dpad-btn" onclick="window._moveMaze(1, 0)">⬇️</button>
+            <button class="dpad-btn" onclick="window._moveMaze(0, 1)">➡️</button>
+          </div>
+        `;
+      }
+
+      window._moveMaze = (dr, dc) => {
+        const nr = pos.r + dr;
+        const nc = pos.c + dc;
+        if (nr < 0 || nr > 4 || nc < 0 || nc > 4 || grid[nr][nc] === 1) {
+          setKokoState('wrong');
+          return;
+        }
+        pos = { r: nr, c: nc };
+        if (withAcorns && grid[nr][nc] === 2) {
+          grid[nr][nc] = 0;
+          acorns++;
+          setKokoState('correct', `Yummy acorn! (+1 Acorn)`);
+        }
+        if (nr === goal.r && nc === goal.c) {
+          awardStars(reward + acorns, true);
+          setTimeout(() => renderMazeGame(container, reward, withAcorns), 1200);
+          return;
+        }
+        renderGrid();
+      };
+      renderGrid();
+    }
+
+    // --- #10 HIDDEN OBJECTS HUNT ---
+    function renderHiddenObjectsGame(container, reward) {
+      const scenes = [
+        { target: '🔑', name: 'Golden Key', board: ['🌲', '🍄', '🐿️', '🔑', '🌸', '🪨', '🦋', '🍂'] },
+        { target: '💎', name: 'Blue Diamond', board: ['🐠', '🦀', '🐚', '🌊', '🐙', '💎', '⚓', '🐡'] },
+        { target: '👑', name: 'Royal Crown', board: ['🏰', '🐉', '🛡️', '⚔️', '🦄', '👑', '🌟', '🎪'] }
+      ];
+      const s = scenes[Math.floor(Math.random() * scenes.length)];
+      const shuffled = [...s.board].sort(() => Math.random() - 0.5);
+      container.innerHTML = `
+        <h3 style="font-size:1.35rem; margin-bottom:8px;">Find Koko’s hidden <span style="color:#ea580c;">${s.name}</span>!</h3>
+        <div class="choices-row" style="max-width:440px;">
+          ${shuffled.map(em => `<button class="choice-tile" style="font-size:2.2rem;" onclick="checkSimpleMatch('${em}', '${s.target}', ${reward}, renderHiddenObjectsGame)">${em}</button>`).join('')}
+        </div>
+      `;
+    }
+
+    // --- #11 CONNECT THE DOTS (1 -> 5) ---
+    function renderConnectDotsGame(container, reward) {
+      const surprises = [
+        { icon: '🚀', name: 'Space Rocket' },
+        { icon: '🦄', name: 'Magical Unicorn' },
+        { icon: '🦖', name: 'Friendly Dino' }
+      ];
+      const sur = surprises[Math.floor(Math.random() * surprises.length)];
+      let nextNum = 1;
+      const nums = [1, 2, 3, 4, 5].sort(() => Math.random() - 0.5);
+
+      function renderDots() {
+        container.innerHTML = `
+          <h3 style="font-size:1.3rem; margin-bottom:6px;">Tap the numbers in order: 1 → 2 → 3 → 4 → 5!</h3>
+          <p style="font-weight:800; color:#ea580c; margin-bottom:8px;">Next Number: #${nextNum}</p>
+          <div class="choices-row">
+            ${nums.map(n => `
+              <button class="choice-tile" style="${n < nextNum ? 'background:#dcfce7; border-color:#10b981; opacity:0.6;' : ''}" onclick="window._tapDot(${n})">
+                ${n < nextNum ? '✅' : n}
+              </button>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      window._tapDot = (n) => {
+        if (n === nextNum) {
+          nextNum++;
+          if (nextNum > 5) {
+            container.innerHTML = `
+              <div style="font-size:5rem; animation:floatKoko 1s infinite;">${sur.icon}</div>
+              <h3 style="font-size:1.6rem; margin-top:8px;">You revealed a ${sur.name}!</h3>
+            `;
+            awardStars(reward, true);
+            setTimeout(() => renderConnectDotsGame(container, reward), 1500);
+          } else {
+            setKokoState('correct');
+            renderDots();
+          }
+        } else {
+          setKokoState('wrong');
+        }
+      };
+      renderDots();
+    }
+
+    // --- #15 NUMBER HUNT ---
+    function renderNumberHuntGame(container, reward) {
+      const target = Math.floor(Math.random() * 20) + 1;
+      const pool = new Set([target]);
+      while (pool.size < 6) pool.add(Math.floor(Math.random() * 25) + 1);
+      const tiles = [...pool].sort(() => Math.random() - 0.5);
+      container.innerHTML = `
+        <h3 style="font-size:1.45rem; margin-bottom:6px;">Hunt for Number <span style="color:#2563eb; font-size:2rem;">${target}</span>!</h3>
+        <div class="choices-row" style="max-width:380px;">
+          ${tiles.map(n => `<button class="choice-tile" onclick="checkSimpleMatch(${n}, ${target}, ${reward}, renderNumberHuntGame)">${n}</button>`).join('')}
+        </div>
+      `;
+    }
+
+    // --- #16 PICTURE WORD MATCH ---
+    function renderPictureWordGame(container, reward) {
+      const pairs = [
+        { icon: '🐢', word: 'TURTLE', opts: ['TURTLE', 'TIGER', 'RABBIT'] },
+        { icon: '🍓', word: 'STRAWBERRY', opts: ['BANANA', 'STRAWBERRY', 'APPLE'] },
+        { icon: '🚀', word: 'ROCKET', opts: ['BICYCLE', 'TRAIN', 'ROCKET'] },
+        { icon: '🦉', word: 'OWL', opts: ['OWL', 'FISH', 'HORSE'] }
+      ];
+      const p = pairs[Math.floor(Math.random() * pairs.length)];
+      const shuffled = [...p.opts].sort(() => Math.random() - 0.5);
+      container.innerHTML = `
+        <div style="font-size:4.5rem; margin-bottom:8px;">${p.icon}</div>
+        <p style="font-weight:800; color:var(--muted);">Tap the matching word for this picture!</p>
+        <div class="choices-row">
+          ${shuffled.map(w => `<button class="choice-tile" style="font-size:1.15rem;" onclick="checkSimpleMatch('${w}', '${p.word}', ${reward}, renderPictureWordGame)">${w}</button>`).join('')}
+        </div>
+      `;
+    }
+
+    // --- #17 PATTERN CHALLENGE ---
+    function renderPatternChallengeGame(container, reward) {
+      const trains = [
+        { row: ['🔺', '🟦', '🔺', '🟦', '❓'], ans: '🔺', opts: ['🔺', '🟡', '⭐'] },
+        { row: ['🍎', '🍎', '🍌', '🍎', '🍎', '❓'], ans: '🍌', opts: ['🍌', '🍇', '🍉'] },
+        { row: ['1️⃣', '2️⃣', '3️⃣', '4️⃣', '❓'], ans: '5️⃣', opts: ['5️⃣', '9️⃣', '0️⃣'] }
+      ];
+      const t = trains[Math.floor(Math.random() * trains.length)];
+      const shuffled = [...t.opts].sort(() => Math.random() - 0.5);
+      container.innerHTML = `
+        <h3 style="font-size:1.3rem; margin-bottom:10px;">🚂 Complete Koko’s Pattern Train!</h3>
+        <div style="font-size:2.3rem; background:#eff6ff; border:2px solid #93c5fd; padding:14px 20px; border-radius:18px; letter-spacing:6px;">
+          ${t.row.join(' ')}
+        </div>
+        <div class="choices-row">
+          ${shuffled.map(em => `<button class="choice-tile" style="font-size:2.2rem;" onclick="checkSimpleMatch('${em}', '${t.ans}', ${reward}, renderPatternChallengeGame)">${em}</button>`).join('')}
+        </div>
+      `;
+    }
+
+    // --- #20 MAGIC COLORING PAD ---
+    function renderMagicColoringGame(container, reward) {
+      const swatches = ['#ef4444', '#f97316', '#eab308', '#22c55e', '#3b82f6', '#a855f7', '#ec4899', '#1e293b'];
+      let activeColor = swatches[0];
+      let painting = false;
+
+      container.innerHTML = `
+        <p style="font-weight:800; color:var(--muted); margin-bottom:8px;">Pick a rainbow color and draw with your finger or mouse!</p>
+        <div class="palette-row" id="swatchRow">
+          ${swatches.map((c, idx) => `<button class="swatch-btn ${idx === 0 ? 'active' : ''}" style="background:${c};" onclick="window._pickColor('${c}', this)"></button>`).join('')}
+        </div>
+        <canvas id="magicPad" class="paint-canvas" width="340" height="220"></canvas>
+        <div style="display:flex; gap:10px; margin-top:12px;">
+          <button class="back-lobby-btn" onclick="renderMagicColoringGame(document.getElementById('stageBody'), ${reward})">🧹 Clear Pad</button>
+          <button class="nav-btn active" onclick="awardStars(${reward}, true)">⭐ Finish Art &amp; Earn +${reward} Stars</button>
+        </div>
+      `;
+
+      const canvas = document.getElementById('magicPad');
+      const ctx = canvas.getContext('2d');
+      ctx.lineWidth = 8;
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = activeColor;
+
+      window._pickColor = (c, btn) => {
+        activeColor = c;
+        ctx.strokeStyle = c;
+        document.querySelectorAll('.swatch-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      };
+
+      const getPos = (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: clientX - rect.left, y: clientY - rect.top };
+      };
+
+      const start = (e) => { painting = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); };
+      const move = (e) => { if (!painting) return; e.preventDefault(); const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); };
+      const end = () => { painting = false; };
+
+      canvas.addEventListener('mousedown', start);
+      canvas.addEventListener('mousemove', move);
+      window.addEventListener('mouseup', end);
+      canvas.addEventListener('touchstart', start, { passive: false });
+      canvas.addEventListener('touchmove', move, { passive: false });
+      canvas.addEventListener('touchend', end);
+    }
+
+    // --- #21 SHAPE BUILDER ---
+    function renderShapeBuilderGame(container, reward) {
+      const shapes = [
+        { name: 'TRIANGLE (3 sides)', icon: '🔺', opts: ['🔺', '🟦', '🟠'] },
+        { name: 'CIRCLE (Round)', icon: '🟠', opts: ['🔺', '🟦', '🟠'] },
+        { name: 'SQUARE (4 equal sides)', icon: '🟦', opts: ['🔺', '🟦', '⭐'] },
+        { name: 'STAR (5 points)', icon: '⭐', opts: ['⭐', '🟠', '🟦'] }
+      ];
+      const s = shapes[Math.floor(Math.random() * shapes.length)];
+      const shuffled = [...s.opts].sort(() => Math.random() - 0.5);
+      container.innerHTML = `
+        <h3 style="font-size:1.35rem; margin-bottom:6px;">Tap the <span style="color:#8b5cf6;">${s.name}</span> to build Koko’s house!</h3>
+        <div class="choices-row">
+          ${shuffled.map(em => `<button class="choice-tile" style="font-size:2.7rem;" onclick="checkSimpleMatch('${em}', '${s.icon}', ${reward}, renderShapeBuilderGame)">${em}</button>`).join('')}
+        </div>
+      `;
+    }
+
+    // --- #22 SORTING ADVENTURE ---
+    function renderSortingAdventureGame(container, reward) {
+      const categories = [
+        { basket: '🌊 Ocean Animals', ans: '🐳', opts: ['🐳', '🦁', '🦅'] },
+        { basket: '🌲 Forest Animals', ans: '🦊', opts: ['🦊', '🐙', '🦈'] },
+        { basket: '✈️ Things That Fly', ans: '✈️', opts: ['✈️', '🚗', '🚢'] }
+      ];
+      const c = categories[Math.floor(Math.random() * categories.length)];
+      const shuffled = [...c.opts].sort(() => Math.random() - 0.5);
+      container.innerHTML = `
+        <h3 style="font-size:1.35rem; margin-bottom:6px;">Which one belongs in the <span style="color:#0d9488;">${c.basket}</span> basket? 🧺</h3>
+        <div class="choices-row">
+          ${shuffled.map(em => `<button class="choice-tile" style="font-size:2.6rem;" onclick="checkSimpleMatch('${em}', '${c.ans}', ${reward}, renderSortingAdventureGame)">${em}</button>`).join('')}
+        </div>
+      `;
+    }
+
+    // --- #23 KOKO STAR CELEBRATION ---
+    function renderStarCelebrationGame(container, reward) {
+      const stars = ['⭐', '🌟', '✨', '💫', '🎉'];
+      container.innerHTML = `
+        <div style="font-size:3.5rem; margin-bottom:6px;">🦊🎶</div>
+        <h3 style="font-size:1.4rem; margin-bottom:6px;">Tap the glowing celebration stars with Koko!</h3>
+        <div class="choices-row">
+          ${stars.map(st => `<button class="choice-tile" style="font-size:2.4rem;" onclick="awardStars(1, false); this.style.transform='scale(1.25)';">${st}</button>`).join('')}
+        </div>
+        <button class="nav-btn active" onclick="awardStars(${reward}, true); returnToLobby();">🏆 Finish Star Party</button>
+      `;
     }
 
     // =========================================================
