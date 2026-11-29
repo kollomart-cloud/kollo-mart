@@ -149,6 +149,82 @@
       0%, 100% { transform: translateY(0); }
       50% { transform: translateY(-4px); }
     }
+    @keyframes kokoCelebrateBounce {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      25% { transform: scale(1.18) rotate(-8deg); }
+      50% { transform: scale(1.22) rotate(8deg); }
+      75% { transform: scale(1.12) rotate(-4deg); }
+    }
+    @keyframes kokoSadShake {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      20% { transform: translateX(-8px) rotate(-6deg); }
+      40% { transform: translateX(8px) rotate(6deg); }
+      60% { transform: translateX(-6px) rotate(-4deg); }
+      80% { transform: translateX(6px) rotate(4deg); }
+    }
+    .koko-anim-celebrate { animation: kokoCelebrateBounce 0.65s ease-in-out 2 !important; }
+    .koko-anim-sad { animation: kokoSadShake 0.55s ease-in-out 1 !important; }
+
+    /* Live Koko Reaction Box Inside Every Active Game */
+    .stage-koko-dock {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      background: linear-gradient(135deg, #fff7ed, #fef3c7);
+      border: 3px solid #fdba74;
+      border-radius: 22px;
+      padding: 12px 20px;
+      margin: 0 auto 18px;
+      max-width: 620px;
+      box-shadow: 0 8px 20px rgba(249, 115, 22, 0.14);
+      transition: all 0.25s ease;
+    }
+    .stage-koko-dock.mood-correct {
+      background: linear-gradient(135deg, #dcfce7, #fef9c3);
+      border-color: #10b981;
+      box-shadow: 0 10px 25px rgba(16, 185, 129, 0.22);
+    }
+    .stage-koko-dock.mood-wrong {
+      background: linear-gradient(135deg, #fee2e2, #ffedd5);
+      border-color: #ef4444;
+      box-shadow: 0 10px 25px rgba(239, 68, 68, 0.2);
+    }
+    .stage-koko-face {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      background: white;
+      border: 4px solid #f97316;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      position: relative;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .stage-koko-bubble {
+      text-align: left;
+      flex: 1;
+    }
+    .stage-koko-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: #ffedd5;
+      color: #c2410c;
+      margin-bottom: 4px;
+    }
+    .stage-koko-line {
+      font-family: 'Fredoka', cursive, sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #1e293b;
+      line-height: 1.25;
+    }
     .koko-speech {
       flex: 1;
     }
@@ -620,6 +696,9 @@
         <button class="hud-pill hud-btn" onclick="openNameModal()" title="Change Kid Name">
           👧 <span id="hudKidName">Little Explorer</span> ✏️
         </button>
+        <button id="soundToggleBtn" class="hud-pill hud-btn" onclick="toggleKokoVoice()" title="Toggle Koko Voice & Sound Effects">
+          🔊 Sound ON
+        </button>
         <div class="hud-pill">
           ⭐ <span id="hudStars">0</span> Stars
         </div>
@@ -689,6 +768,19 @@
             ⭐ Session Stars: <span id="sessionStars">0</span>
           </div>
         </div>
+
+        <!-- LIVE INTERACTIVE KOKO COMPANION INSIDE THE GAME STAGE -->
+        <div class="stage-koko-dock" id="stageKokoDock">
+          <div class="stage-koko-face" id="stageKokoFace">
+            <div id="stageKokoSvgMount"></div>
+            <span class="koko-mood-badge" id="stageKokoBadge" style="font-size:1.15rem;">👍</span>
+          </div>
+          <div class="stage-koko-bubble">
+            <div class="stage-koko-tag" id="stageKokoTag">🦊 Koko is watching!</div>
+            <div class="stage-koko-line" id="stageKokoLine">Ready for a fun challenge?</div>
+          </div>
+        </div>
+
         <div class="stage-body" id="stageBody"></div>
       </div>
     </section>
@@ -811,6 +903,102 @@
     let state = loadState();
     let activeCategory = 'all';
     let currentGameId = null;
+    let soundEnabled = true;
+
+    // =========================================================
+    // KOKO SOUND EFFECTS & SPOKEN VOICE ENGINE (WEB AUDIO + TTS)
+    // =========================================================
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playKokoTone(type) {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+
+        if (type === 'correct' || type === 'star' || type === 'finish') {
+          // Cheerful rising arpeggio melody
+          const notes = type === 'finish' ? [523.25, 659.25, 783.99, 1046.5] : [523.25, 659.25, 783.99];
+          notes.forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.11);
+            gain.gain.setValueAtTime(0.001, now + idx * 0.11);
+            gain.gain.exponentialRampToValueAtTime(0.22, now + idx * 0.11 + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.11 + 0.28);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + idx * 0.11);
+            osc.stop(now + idx * 0.11 + 0.3);
+          });
+        } else if (type === 'wrong') {
+          // Gentle encouraging "boing / sad" two-note descent
+          const notes = [330, 246.94];
+          notes.forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.16);
+            gain.gain.setValueAtTime(0.001, now + idx * 0.16);
+            gain.gain.exponentialRampToValueAtTime(0.2, now + idx * 0.16 + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.16 + 0.26);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + idx * 0.16);
+            osc.stop(now + idx * 0.16 + 0.28);
+          });
+        } else if (type === 'start') {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(440, now);
+          osc.frequency.exponentialRampToValueAtTime(660, now + 0.16);
+          gain.gain.setValueAtTime(0.15, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.22);
+        }
+      } catch (e) {}
+    }
+
+    function speakKokoVoice(text, mood) {
+      if (!soundEnabled || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'en-US';
+        utter.rate = mood === 'sad' ? 0.94 : 1.08;
+        utter.pitch = mood === 'sad' ? 0.92 : 1.32;
+        utter.volume = 1.0;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    function toggleKokoVoice() {
+      soundEnabled = !soundEnabled;
+      const btn = document.getElementById('soundToggleBtn');
+      if (btn) btn.textContent = soundEnabled ? '🔊 Sound ON' : '🔇 Sound OFF';
+      if (soundEnabled) {
+        playKokoTone('start');
+        speakKokoVoice('Hi! Koko voice is on!', 'happy');
+      } else if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
 
     function loadState() {
       try {
@@ -951,6 +1139,51 @@
       if (subEl) {
         subEl.textContent = customSubText || `Player: ${state.kidName} • Total Stars: ⭐ ${state.stars}`;
       }
+
+      // Sync Live Koko Companion inside the active game stage
+      const stageDock = document.getElementById('stageKokoDock');
+      const stageFace = document.getElementById('stageKokoFace');
+      const stageSvg = document.getElementById('stageKokoSvgMount');
+      const stageBadge = document.getElementById('stageKokoBadge');
+      const stageTag = document.getElementById('stageKokoTag');
+      const stageLine = document.getElementById('stageKokoLine');
+
+      if (stageSvg) stageSvg.innerHTML = getKokoSvg(cfg.mood);
+      if (stageBadge) stageBadge.textContent = cfg.badge;
+      if (stageTag) stageTag.textContent = `🦊 Koko • ${cfg.label}`;
+      if (stageLine) stageLine.textContent = cfg.message;
+
+      if (stageDock) {
+        stageDock.classList.remove('mood-correct', 'mood-wrong');
+        if (stateKey === 'correct' || stateKey === 'star' || stateKey === 'finish') {
+          stageDock.classList.add('mood-correct');
+        } else if (stateKey === 'wrong') {
+          stageDock.classList.add('mood-wrong');
+        }
+      }
+
+      if (stageFace) {
+        stageFace.classList.remove('koko-anim-celebrate', 'koko-anim-sad');
+        void stageFace.offsetWidth; // trigger reflow for animation replay
+        if (stateKey === 'correct' || stateKey === 'star' || stateKey === 'finish') {
+          stageFace.classList.add('koko-anim-celebrate');
+        } else if (stateKey === 'wrong') {
+          stageFace.classList.add('koko-anim-sad');
+        }
+      }
+
+      // Trigger Koko Sound Effects & Spoken Voice (skip auto-voice on initial page load before user click)
+      if (stateKey !== 'enter') {
+        playKokoTone(stateKey);
+        speakKokoVoice(cfg.message, cfg.mood);
+      }
+    }
+
+    function kokoSay(msg) {
+      const el = document.getElementById('kokoMessage');
+      if (el) el.textContent = msg;
+      const stageLine = document.getElementById('stageKokoLine');
+      if (stageLine) stageLine.textContent = msg;
     }
 
     function kokoSay(msg) {
