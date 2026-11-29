@@ -3,638 +3,613 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>🦊 Kollomart Kids – Full Edition | 23 Educational Games & Printable Certificates</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <title>🦊 Kollomart Kids – Full Edition (23 Educational Games + Koko + Certificates)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #fff9f0;
+      --bg: #fff9f2;
       --card: #ffffff;
-      --primary: #ff6b35;
-      --primary-dark: #e8531e;
-      --secondary: #3b82f6;
-      --accent: #fbbf24;
-      --mint: #10b981;
-      --purple: #8b5cf6;
-      --pink: #ec4899;
       --ink: #1e293b;
       --muted: #64748b;
-      --border: #e2e8f0;
+      --orange: #f97316;
+      --orange-dark: #ea580c;
+      --blue: #2563eb;
+      --green: #10b981;
+      --purple: #8b5cf6;
+      --pink: #ec4899;
+      --gold: #f59e0b;
       --radius: 22px;
       --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
       font-family: 'Nunito', sans-serif;
-      background: var(--bg);
+      background: radial-gradient(circle at top right, #ffedd5 0%, #fff9f2 45%, #e0f2fe 100%);
       color: var(--ink);
       min-height: 100vh;
-      overflow-x: hidden;
+      padding-bottom: 50px;
     }
 
-    h1, h2, h3, .brand-font { font-family: 'Fredoka', cursive, sans-serif; }
+    h1, h2, h3, .brand-font { font-family: 'Fredoka', sans-serif; }
 
     /* Top Bar */
     .topbar {
-      background: linear-gradient(135deg, #ff6b35, #f59e0b);
-      color: white;
-      padding: 12px 20px;
-      box-shadow: 0 4px 15px rgba(255, 107, 53, 0.25);
-      position: sticky;
-      top: 0;
-      z-index: 50;
-    }
-    .topbar-inner {
-      max-width: 1180px;
-      margin: 0 auto;
+      background: linear-gradient(90deg, #1e1b4b, #312e81, #1e1b4b);
+      color: #fff;
+      padding: 10px 16px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 1.45rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .brand-badge {
-      background: rgba(255,255,255,0.22);
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      letter-spacing: 0.5px;
+      font-size: 0.88rem;
     }
 
-    .hud-pills {
-      display: flex;
-      flex-wrap: wrap;
+    .edition-pill {
+      display: inline-flex;
       align-items: center;
       gap: 8px;
-    }
-    .hud-pill {
-      background: rgba(255, 255, 255, 0.95);
-      color: var(--ink);
-      padding: 6px 14px;
+      background: rgba(255,255,255,0.14);
+      padding: 5px 12px;
       border-radius: 999px;
       font-weight: 800;
-      font-size: 0.88rem;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
     }
-    .hud-btn {
+
+    .edition-toggle-btn {
+      background: #f59e0b;
+      color: #0f172a;
       border: none;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 0.82rem;
       cursor: pointer;
       transition: transform 0.15s;
     }
-    .hud-btn:hover { transform: scale(1.04); }
-    .edition-pill.full { background: #10b981; color: white; }
-    .edition-pill.free { background: #1e293b; color: #fbbf24; }
+    .edition-toggle-btn:hover { transform: scale(1.04); }
 
-    /* Main Container */
     .container {
-      max-width: 1180px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 20px 16px 60px;
+      padding: 16px;
     }
 
-    /* Koko Mentor Banner */
-    .koko-banner {
-      background: white;
-      border: 3px solid #fed7aa;
+    /* Main Header & Profile Strip */
+    .hero-header {
+      background: var(--card);
       border-radius: var(--radius);
-      padding: 16px 20px;
+      padding: 18px 22px;
+      box-shadow: var(--shadow);
+      border: 2px solid #fed7aa;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #f97316, #fbbf24);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      box-shadow: 0 6px 14px rgba(249, 115, 22, 0.3);
+    }
+
+    .brand-title h1 { font-size: 1.55rem; color: #0f172a; line-height: 1.1; }
+    .brand-title p { font-size: 0.88rem; color: var(--muted); font-weight: 700; }
+
+    .hud-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .kid-name-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 5px 10px;
+    }
+
+    .kid-name-box input {
+      border: none;
+      background: transparent;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--ink);
+      width: 130px;
+      outline: none;
+    }
+
+    .star-wallet {
+      background: linear-gradient(135deg, #fef3c7, #fde68a);
+      border: 2px solid #f59e0b;
+      color: #92400e;
+      padding: 7px 14px;
+      border-radius: 14px;
+      font-weight: 900;
+      font-size: 0.98rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-btn {
+      border: 2px solid #e2e8f0;
+      background: #fff;
+      color: var(--ink);
+      padding: 8px 14px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .nav-btn:hover { border-color: var(--orange); color: var(--orange-dark); }
+    .nav-btn.active-view {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: #fff;
+    }
+
+    /* Koko Banner & Live Companion */
+    .koko-banner {
+      background: linear-gradient(135deg, #fff7ed 0%, #fef3c7 100%);
+      border: 3px solid #fdba74;
+      border-radius: var(--radius);
+      padding: 14px 18px;
       display: flex;
       align-items: center;
       gap: 16px;
+      margin-bottom: 18px;
       box-shadow: var(--shadow);
-      margin-bottom: 22px;
-      position: relative;
-      transition: border-color 0.25s, background 0.25s;
+      transition: all 0.25s ease;
     }
+
+    .koko-banner.mood-happy, .stage-koko-dock.mood-happy {
+      background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+      border-color: #10b981;
+    }
+    .koko-banner.mood-sad, .stage-koko-dock.mood-sad {
+      background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+      border-color: #ef4444;
+    }
+    .koko-banner.mood-star, .stage-koko-dock.mood-star {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef08a 100%);
+      border-color: #f59e0b;
+    }
+
     .koko-avatar {
       width: 78px;
       height: 78px;
-      flex-shrink: 0;
-      background: #fff7ed;
-      border-radius: 50%;
+      border-radius: 20px;
+      background: #fff;
       border: 3px solid #fb923c;
       display: flex;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
-      animation: floatKoko 3s ease-in-out infinite;
-      position: relative;
-    }
-    .koko-mood-badge {
-      position: absolute;
-      bottom: -2px;
-      right: -2px;
-      background: white;
-      border: 2px solid #fb923c;
-      border-radius: 999px;
-      font-size: 0.9rem;
-      padding: 1px 5px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
-    }
-    @keyframes floatKoko {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-4px); }
-    }
-    @keyframes kokoCelebrateBounce {
-      0%, 100% { transform: scale(1) rotate(0deg); }
-      25% { transform: scale(1.18) rotate(-8deg); }
-      50% { transform: scale(1.22) rotate(8deg); }
-      75% { transform: scale(1.12) rotate(-4deg); }
-    }
-    @keyframes kokoSadShake {
-      0%, 100% { transform: translateX(0) rotate(0deg); }
-      20% { transform: translateX(-8px) rotate(-6deg); }
-      40% { transform: translateX(8px) rotate(6deg); }
-      60% { transform: translateX(-6px) rotate(-4deg); }
-      80% { transform: translateX(6px) rotate(4deg); }
-    }
-    .koko-anim-celebrate { animation: kokoCelebrateBounce 0.65s ease-in-out 2 !important; }
-    .koko-anim-sad { animation: kokoSadShake 0.55s ease-in-out 1 !important; }
-
-    /* Live Koko Reaction Box Inside Every Active Game */
-    .stage-koko-dock {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 16px;
-      background: linear-gradient(135deg, #fff7ed, #fef3c7);
-      border: 3px solid #fdba74;
-      border-radius: 22px;
-      padding: 12px 20px;
-      margin: 0 auto 18px;
-      max-width: 620px;
-      box-shadow: 0 8px 20px rgba(249, 115, 22, 0.14);
-      transition: all 0.25s ease;
-    }
-    .stage-koko-dock.mood-correct {
-      background: linear-gradient(135deg, #dcfce7, #fef9c3);
-      border-color: #10b981;
-      box-shadow: 0 10px 25px rgba(16, 185, 129, 0.22);
-    }
-    .stage-koko-dock.mood-wrong {
-      background: linear-gradient(135deg, #fee2e2, #ffedd5);
-      border-color: #ef4444;
-      box-shadow: 0 10px 25px rgba(239, 68, 68, 0.2);
-    }
-    .stage-koko-face {
-      width: 92px;
-      height: 92px;
-      border-radius: 50%;
-      background: white;
-      border: 4px solid #f97316;
-      display: flex;
-      align-items: center;
-      justify-content: center;
       flex-shrink: 0;
       position: relative;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-    }
-    .stage-koko-bubble {
-      text-align: left;
-      flex: 1;
-    }
-    .stage-koko-tag {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 900;
-      text-transform: uppercase;
-      padding: 2px 10px;
-      border-radius: 999px;
-      background: #ffedd5;
-      color: #c2410c;
-      margin-bottom: 4px;
-    }
-    .stage-koko-line {
-      font-family: 'Fredoka', cursive, sans-serif;
-      font-size: 1.35rem;
-      font-weight: 700;
-      color: #1e293b;
-      line-height: 1.25;
-    }
-    .koko-speech {
-      flex: 1;
-    }
-    .koko-name {
-      font-size: 0.82rem;
-      font-weight: 900;
-      text-transform: uppercase;
-      color: var(--primary);
-      letter-spacing: 0.6px;
-      margin-bottom: 3px;
-    }
-    .koko-text {
-      font-size: 1.12rem;
-      font-weight: 900;
-      color: var(--ink);
-      line-height: 1.4;
-    }
-    .koko-sub {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--muted);
-      margin-top: 2px;
+      box-shadow: 0 6px 14px rgba(249,115,22,0.18);
     }
 
-    /* Navigation Tabs */
-    .main-nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 22px;
-    }
-    .nav-btn {
-      background: white;
-      border: 2px solid var(--border);
-      color: var(--ink);
-      padding: 10px 18px;
-      border-radius: 16px;
-      font-weight: 800;
-      font-size: 0.95rem;
-      cursor: pointer;
-      transition: all 0.2s;
+    .koko-badge {
+      position: absolute;
+      bottom: -6px;
+      right: -6px;
+      background: #fff;
+      border: 2px solid #fb923c;
+      border-radius: 999px;
+      width: 28px;
+      height: 28px;
       display: flex;
       align-items: center;
-      gap: 7px;
-    }
-    .nav-btn:hover { border-color: var(--primary); transform: translateY(-2px); }
-    .nav-btn.active {
-      background: var(--primary);
-      color: white;
-      border-color: var(--primary);
-      box-shadow: 0 6px 15px rgba(255, 107, 53, 0.3);
+      justify-content: center;
+      font-size: 15px;
     }
 
-    /* Views */
-    .view-section { display: none; }
-    .view-section.active { display: block; animation: fadeIn 0.25s ease; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .koko-bounce { animation: kokoJump 0.55s ease; }
+    .koko-shake { animation: kokoWobble 0.45s ease; }
 
-    /* Difficulty & Category Filter Bar */
-    .control-bar {
-      background: white;
-      border-radius: 18px;
-      padding: 14px 18px;
-      border: 2px solid var(--border);
+    @keyframes kokoJump {
+      0%, 100% { transform: translateY(0) scale(1); }
+      40% { transform: translateY(-12px) scale(1.08); }
+      70% { transform: translateY(-4px) scale(1.02); }
+    }
+    @keyframes kokoWobble {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-8deg); }
+      75% { transform: rotate(8deg); }
+    }
+
+    .koko-speech h3 { font-size: 1.05rem; color: #9a3412; margin-bottom: 3px; }
+    .koko-speech p { font-size: 1.08rem; font-weight: 800; color: #1e293b; }
+
+    /* Difficulty & Category Filter Bars */
+    .controls-strip {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
-    .diff-group, .cat-group {
+
+    .pill-group {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
       gap: 8px;
     }
-    .diff-btn, .cat-btn {
-      padding: 7px 14px;
-      border-radius: 12px;
-      border: 2px solid var(--border);
-      background: #f8fafc;
+
+    .pill-btn {
+      border: 2px solid #e2e8f0;
+      background: #fff;
+      color: var(--ink);
+      padding: 8px 14px;
+      border-radius: 999px;
       font-weight: 800;
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       cursor: pointer;
       transition: all 0.15s;
     }
-    .diff-btn.active { background: #3b82f6; color: white; border-color: #3b82f6; }
-    .cat-btn.active { background: #8b5cf6; color: white; border-color: #8b5cf6; }
+    .pill-btn:hover { transform: translateY(-1px); border-color: #94a3b8; }
+    .pill-btn.active {
+      background: #1e293b;
+      color: #fff;
+      border-color: #1e293b;
+    }
+    .pill-btn.diff-active {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+    }
 
-    /* Games Grid */
-    .games-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-      gap: 16px;
-    }
-    .game-card {
-      background: white;
-      border-radius: var(--radius);
-      border: 2px solid var(--border);
-      padding: 18px;
+    /* Section Headings & Game Cards */
+    .category-section { margin-bottom: 28px; }
+    .category-header {
       display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: var(--shadow);
-      transition: transform 0.2s, border-color 0.2s;
-      position: relative;
-      overflow: hidden;
-    }
-    .game-card:hover { transform: translateY(-4px); border-color: var(--primary); }
-    .game-card.locked { opacity: 0.88; background: #f8fafc; }
-    .card-top {
-      display: flex;
-      justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding: 0 4px;
     }
-    .game-num {
+    .category-header h2 { font-size: 1.35rem; color: #0f172a; }
+    .category-count {
+      background: #e2e8f0;
+      color: #334155;
+      font-weight: 800;
       font-size: 0.78rem;
-      font-weight: 900;
-      background: #f1f5f9;
-      color: var(--muted);
-      padding: 3px 9px;
-      border-radius: 8px;
-    }
-    .status-tag {
-      font-size: 0.75rem;
-      font-weight: 900;
-      padding: 3px 9px;
+      padding: 4px 10px;
       border-radius: 999px;
     }
-    .tag-ready { background: #dcfce7; color: #15803d; }
-    .tag-pro { background: #fef3c7; color: #b45309; }
-    .tag-soon { background: #e0e7ff; color: #4338ca; }
 
-    .game-icon {
-      font-size: 2.7rem;
-      margin-bottom: 8px;
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 16px;
     }
-    .game-card h3 {
-      font-size: 1.15rem;
-      margin-bottom: 5px;
-      color: var(--ink);
+
+    .game-card {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 18px;
+      border: 2px solid #e2e8f0;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s;
+      position: relative;
     }
-    .game-card p {
-      font-size: 0.88rem;
-      color: var(--muted);
-      line-height: 1.4;
-      margin-bottom: 14px;
+    .game-card:hover { transform: translateY(-4px); border-color: var(--orange); }
+    .game-card.locked-card { background: #f8fafc; opacity: 0.92; }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
     }
+
+    .game-emoji {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: #fff7ed;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+    }
+
+    .badge-free {
+      background: #dcfce7;
+      color: #166534;
+      font-size: 0.74rem;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .badge-pro {
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 0.74rem;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .game-card h3 { font-size: 1.12rem; margin-bottom: 5px; color: #0f172a; }
+    .game-card p { font-size: 0.86rem; color: var(--muted); line-height: 1.4; margin-bottom: 14px; }
+
     .play-card-btn {
       width: 100%;
-      padding: 10px;
       border: none;
       border-radius: 14px;
-      font-weight: 800;
+      padding: 10px 14px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
       font-size: 0.92rem;
       cursor: pointer;
-      background: var(--primary);
-      color: white;
-      transition: background 0.15s;
+      background: linear-gradient(135deg, #f97316, #fb923c);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(249,115,22,0.25);
+      transition: transform 0.15s;
     }
-    .play-card-btn:hover { background: var(--primary-dark); }
-    .play-card-btn.locked-btn { background: #334155; color: #fbbf24; }
+    .play-card-btn:hover { transform: scale(1.02); }
+    .play-card-btn.locked-btn {
+      background: linear-gradient(135deg, #475569, #334155);
+      box-shadow: none;
+    }
 
     /* Active Game Stage */
-    .game-stage-wrapper {
-      background: white;
-      border-radius: 26px;
-      border: 3px solid var(--border);
-      padding: 22px;
+    .game-stage {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 20px;
+      border: 3px solid #cbd5e1;
       box-shadow: var(--shadow);
+      display: none;
     }
-    .stage-header {
+
+    .stage-topbar {
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      justify-content: space-between;
+      gap: 10px;
       padding-bottom: 14px;
-      border-bottom: 2px dashed var(--border);
-      margin-bottom: 20px;
+      border-bottom: 2px dashed #e2e8f0;
+      margin-bottom: 16px;
     }
-    .back-lobby-btn {
-      background: #f1f5f9;
-      border: none;
-      padding: 9px 16px;
-      border-radius: 12px;
-      font-weight: 800;
-      cursor: pointer;
-      color: var(--ink);
+
+    .stage-koko-dock {
+      background: #fff7ed;
+      border: 3px solid #fb923c;
+      border-radius: 18px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+      transition: all 0.25s ease;
     }
-    .stage-body {
-      min-height: 320px;
+
+    .stage-canvas-box {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 20px;
+      padding: 22px 16px;
+      text-align: center;
+      min-height: 310px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      text-align: center;
     }
 
-    /* Interactive Mini-Game Styles */
-    .choices-row {
+    /* Interactive Game Elements */
+    .prompt-big {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.55rem;
+      color: #0f172a;
+      margin-bottom: 16px;
+    }
+
+    .visual-items {
+      font-size: 2.3rem;
+      letter-spacing: 6px;
+      margin: 10px 0 18px;
+      background: #fff;
+      padding: 12px 20px;
+      border-radius: 18px;
+      border: 2px solid #e2e8f0;
+    }
+
+    .options-row {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 14px;
-      margin: 20px 0;
+      gap: 12px;
+      margin-top: 10px;
     }
-    .choice-tile {
-      min-width: 96px;
-      padding: 16px 20px;
+
+    .opt-btn {
+      min-width: 82px;
+      padding: 14px 20px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.35rem;
       border-radius: 18px;
       border: 3px solid #cbd5e1;
-      background: #f8fafc;
-      font-size: 1.6rem;
-      font-weight: 900;
+      background: #fff;
+      color: #0f172a;
       cursor: pointer;
-      transition: transform 0.15s, border-color 0.15s;
+      transition: all 0.15s;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
     }
-    .choice-tile:hover { transform: scale(1.06); border-color: var(--secondary); }
-    .memory-grid {
+    .opt-btn:hover { transform: translateY(-3px); border-color: var(--blue); }
+    .opt-btn.correct-flash { background: #10b981 !important; color: #fff !important; border-color: #059669 !important; }
+    .opt-btn.wrong-flash { background: #ef4444 !important; color: #fff !important; border-color: #dc2626 !important; }
+
+    /* Memory Grid */
+    .mem-grid {
       display: grid;
       grid-template-columns: repeat(4, 72px);
       gap: 10px;
-      margin: 16px auto;
+      justify-content: center;
     }
-    .mem-card {
+    .mem-tile {
+      width: 72px;
       height: 72px;
-      border-radius: 14px;
-      background: var(--secondary);
-      color: white;
-      font-size: 1.9rem;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      color: #fff;
+      font-size: 2rem;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      font-weight: 900;
       user-select: none;
+      box-shadow: 0 4px 10px rgba(37,99,235,0.25);
     }
-    .mem-card.open { background: #fef3c7; border: 2px solid #f59e0b; }
+    .mem-tile.revealed { background: #fff; border: 3px solid #3b82f6; color: #0f172a; }
+    .mem-tile.matched { background: #dcfce7; border: 3px solid #10b981; }
 
-    /* Phase 3 Interactive Stages (Maze, Coloring, Jigsaw, Connect Dots, Sorting) */
+    /* Maze Grid */
     .maze-grid {
       display: grid;
-      grid-template-columns: repeat(5, 54px);
+      grid-template-columns: repeat(5, 52px);
       gap: 6px;
-      margin: 12px auto;
-      background: #e2e8f0;
-      padding: 10px;
-      border-radius: 18px;
+      justify-content: center;
+      margin: 12px 0;
     }
     .maze-cell {
-      width: 54px;
-      height: 54px;
+      width: 52px;
+      height: 52px;
       border-radius: 12px;
-      background: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.65rem;
-      font-weight: 900;
-    }
-    .maze-cell.wall { background: #334155; color: #94a3b8; }
-    .maze-dpad {
-      display: grid;
-      grid-template-columns: repeat(3, 56px);
-      gap: 8px;
-      justify-content: center;
-      margin-top: 10px;
-    }
-    .dpad-btn {
-      height: 50px;
-      border-radius: 14px;
+      background: #fff;
       border: 2px solid #cbd5e1;
-      background: #f8fafc;
-      font-size: 1.3rem;
-      font-weight: 900;
-      cursor: pointer;
-    }
-    .dpad-btn:hover { background: #ffedd5; border-color: #fb923c; }
-    .palette-row {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-    .swatch-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: 3px solid white;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
-      cursor: pointer;
-    }
-    .swatch-btn.active { transform: scale(1.18); outline: 3px solid #1e293b; }
-    .paint-canvas {
-      border: 3px solid #cbd5e1;
-      border-radius: 18px;
-      background: #ffffff;
-      touch-action: none;
-      cursor: crosshair;
-      max-width: 100%;
-    }
-    .jigsaw-slots {
-      display: grid;
-      grid-template-columns: repeat(2, 92px);
-      gap: 8px;
-      margin: 12px auto;
-      background: #fef3c7;
-      padding: 12px;
-      border-radius: 18px;
-      border: 2px dashed #f59e0b;
-    }
-    .jigsaw-slot {
-      height: 82px;
-      border-radius: 14px;
-      background: white;
-      border: 2px solid #fde68a;
-      display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      font-size: 2rem;
-      font-weight: 900;
+      font-size: 1.5rem;
     }
+    .maze-cell.wall { background: #334155; border-color: #1e293b; }
+
+    /* Coloring Pad */
+    .color-palette {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .swatch {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 3px solid #fff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      cursor: pointer;
+    }
+    .swatch.active-swatch { transform: scale(1.2); outline: 3px solid #0f172a; }
 
     /* Achievement Wall & Certificates */
-    .wall-grid {
+    .wall-section { display: none; }
+
+    .certs-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
       gap: 18px;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
     }
+
     .cert-card {
-      background: white;
+      background: #fff;
       border-radius: 22px;
-      border: 3px solid var(--border);
       padding: 20px;
+      border: 3px solid #e2e8f0;
       text-align: center;
       box-shadow: var(--shadow);
     }
-    .cert-card.unlocked { border-color: #fbbf24; background: linear-gradient(180deg, #fffbeb, #ffffff); }
-    .cert-badge-icon { font-size: 3rem; margin-bottom: 8px; }
+    .cert-card.unlocked { border-color: #f59e0b; background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%); }
+    .cert-badge-icon { font-size: 46px; margin-bottom: 8px; }
+
     .cert-progress {
-      background: #e2e8f0;
+      width: 100%;
       height: 12px;
+      background: #e2e8f0;
       border-radius: 999px;
       overflow: hidden;
-      margin: 12px 0;
+      margin: 12px 0 8px;
     }
     .cert-progress-fill {
-      background: linear-gradient(90deg, #f59e0b, #10b981);
       height: 100%;
-      transition: width 0.3s;
+      background: linear-gradient(90deg, #f59e0b, #f97316);
+      transition: width 0.3s ease;
     }
 
-    /* Printable Certificate Preview Sheet */
-    .certificate-sheet {
-      background: #fffdf7;
-      border: 12px double #d97706;
-      border-radius: 16px;
-      padding: 36px 28px;
-      max-width: 820px;
-      margin: 24px auto;
+    /* Printable Certificate Frame */
+    #certificatePreviewWrapper {
+      display: none;
+      margin-top: 20px;
       text-align: center;
+    }
+
+    .printable-cert {
+      background: #fffdf7;
+      border: 10px double #d97706;
+      border-radius: 24px;
+      padding: 34px 24px;
+      max-width: 780px;
+      margin: 0 auto 16px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.12);
       position: relative;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.12);
     }
-    .cert-header-sub {
-      text-transform: uppercase;
-      letter-spacing: 3px;
-      font-weight: 900;
-      color: #b45309;
-      font-size: 0.9rem;
-    }
-    .cert-main-title {
+
+    .cert-kid-name {
+      font-family: 'Fredoka', sans-serif;
       font-size: 2.3rem;
-      color: #1e293b;
-      margin: 8px 0;
-    }
-    .cert-child-name {
-      font-family: 'Fredoka', cursive;
-      font-size: 2.5rem;
-      color: #ff6b35;
+      color: #ea580c;
       border-bottom: 3px dashed #fbbf24;
       display: inline-block;
       padding: 4px 28px;
-      margin: 14px 0;
-    }
-    .cert-footer {
-      display: flex;
-      justify-content: space-around;
-      align-items: flex-end;
-      margin-top: 28px;
-      flex-wrap: wrap;
-      gap: 20px;
-    }
-    .koko-sign-box {
-      text-align: center;
-    }
-    .koko-signature {
-      font-family: 'Fredoka', cursive;
-      font-size: 1.5rem;
-      color: #ea580c;
-      font-style: italic;
+      margin: 12px 0;
     }
 
-    /* Modal */
+    .cert-footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-around;
+      gap: 16px;
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 2px solid #fde68a;
+    }
+
+    /* Paywall Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -643,30 +618,19 @@
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 100;
+      z-index: 999;
     }
-    .modal-backdrop.open { display: flex; }
     .modal-box {
-      background: white;
+      background: #fff;
       border-radius: 24px;
-      padding: 26px;
       max-width: 440px;
       width: 100%;
+      padding: 26px;
       text-align: center;
+      border: 3px solid #fbbf24;
       box-shadow: 0 25px 50px rgba(0,0,0,0.25);
     }
-    .name-input {
-      width: 100%;
-      padding: 12px 16px;
-      border-radius: 14px;
-      border: 2px solid #cbd5e1;
-      font-size: 1.05rem;
-      font-weight: 800;
-      margin: 14px 0;
-      text-align: center;
-    }
 
-    /* Print Styles for PDF Certificate Export */
     @media print {
       body * { visibility: hidden; }
       #printableCertificateArea, #printableCertificateArea * { visibility: visible; }
@@ -675,302 +639,260 @@
         left: 0;
         top: 0;
         width: 100%;
-        margin: 0;
         box-shadow: none;
       }
-      .no-print { display: none !important; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Top Navigation & HUD -->
-  <header class="topbar no-print">
-    <div class="topbar-inner">
-      <div class="brand" onclick="switchTab('lobby')">
-        <span>🦊 Kollomart Kids</span>
-        <span class="brand-badge">FULL EDITION • 23 GAMES</span>
-      </div>
-
-      <div class="hud-pills">
-        <button class="hud-pill hud-btn" onclick="openNameModal()" title="Change Kid Name">
-          👧 <span id="hudKidName">Little Explorer</span> ✏️
-        </button>
-        <button id="soundToggleBtn" class="hud-pill hud-btn" onclick="toggleKokoVoice()" title="Toggle Koko Voice & Sound Effects">
-          🔊 Sound ON
-        </button>
-        <div class="hud-pill">
-          ⭐ <span id="hudStars">0</span> Stars
-        </div>
-        <button id="editionToggleBtn" class="hud-pill hud-btn edition-pill full" onclick="openEditionModal()">
-          👑 Full Edition ($2.99)
-        </button>
-      </div>
+  <!-- Top Gumroad / Edition Bar -->
+  <div class="topbar">
+    <div class="edition-pill">
+      <span>🦊 Kollomart Kids</span>
+      <span id="editionStatusBadge">• Full Edition (All 23 Games Unlocked)</span>
     </div>
-  </header>
+    <div style="display:flex; gap:8px; align-items:center;">
+      <button class="edition-toggle-btn" id="voiceToggleBtn" onclick="toggleKokoVoice()">🔊 Koko Voice: ON</button>
+      <button class="edition-toggle-btn" style="background:#38bdf8;" onclick="toggleEditionMode()">🔄 Switch Free / Full ($2.99)</button>
+    </div>
+  </div>
 
-  <main class="container">
+  <div class="container">
+    <!-- Header -->
+    <header class="hero-header">
+      <div class="brand-title">
+        <div class="brand-logo">🦊</div>
+        <div>
+          <h1>Kollomart Kids</h1>
+          <p>23 Interactive Learning Games • Guided by Koko</p>
+        </div>
+      </div>
 
-    <!-- Koko Character Mentor Banner (7 Dynamic States) -->
-    <section class="koko-banner no-print" id="kokoBanner">
-      <div class="koko-avatar" id="kokoAvatarBox" aria-hidden="true">
-        <!-- Dynamic Koko SVG Expression Rendered by JS -->
-        <div id="kokoSvgMount"></div>
-        <span class="koko-mood-badge" id="kokoMoodBadge">👋</span>
+      <div class="hud-controls">
+        <div class="kid-name-box" title="Enter child's name for certificates">
+          <span>🧒</span>
+          <input type="text" id="kidNameInput" value="Super Explorer" placeholder="Child's Name" oninput="updateKidName(this.value)" />
+        </div>
+        <div class="star-wallet">
+          <span>⭐</span>
+          <span id="starCountDisplay">0</span> Stars
+        </div>
+        <button class="nav-btn active-view" id="navGamesBtn" onclick="showMainView('games')">🎮 All 23 Games</button>
+        <button class="nav-btn" id="navWallBtn" onclick="showMainView('wall')">🏆 Achievement Wall &amp; Certificates</button>
+      </div>
+    </header>
+
+    <!-- Main Koko Banner -->
+    <div class="koko-banner" id="mainKokoBanner">
+      <div class="koko-avatar" id="mainKokoAvatar">
+        <div id="mainKokoSvgBox"></div>
+        <div class="koko-badge" id="mainKokoBadge">👋</div>
       </div>
       <div class="koko-speech">
-        <div class="koko-name">🦊 Koko the Mentor • <span id="kokoStateLabel">Welcome</span></div>
-        <div class="koko-text" id="kokoMessage">Hi! Welcome to my fun world!</div>
-        <div class="koko-sub" id="kokoSubText">Tap any game below to start collecting shiny stars!</div>
+        <h3>🦊 Koko says:</h3>
+        <p id="mainKokoText">Hi! Welcome to my fun world!</p>
       </div>
-    </section>
+    </div>
 
-    <!-- Primary Navigation -->
-    <nav class="main-nav no-print">
-      <button class="nav-btn active" id="tab-lobby" onclick="switchTab('lobby')">🎮 All 23 Games</button>
-      <button class="nav-btn" id="tab-wall" onclick="switchTab('wall')">🏆 My Achievement Wall &amp; Certificates</button>
-      <button class="nav-btn" id="tab-parents" onclick="switchTab('parents')">👨‍👩‍👧 Parents &amp; Gumroad Info</button>
-    </nav>
-
-    <!-- VIEW 1: GAMES LOBBY (23 GAMES ARCHITECTURE) -->
-    <section id="view-lobby" class="view-section active">
-      <div class="control-bar">
-        <div class="cat-group">
-          <span style="font-weight:900; font-size:0.85rem; color:var(--muted);">Sections:</span>
-          <button class="cat-btn active" onclick="setCategory('all', this)">All (23)</button>
-          <button class="cat-btn" onclick="setCategory('puzzle', this)">🧩 Puzzle &amp; Brain (7)</button>
-          <button class="cat-btn" onclick="setCategory('adventure', this)">🧭 Adventures &amp; Discovery (4)</button>
-          <button class="cat-btn" onclick="setCategory('math', this)">🔢 Learning &amp; Math (6)</button>
-          <button class="cat-btn" onclick="setCategory('creative', this)">🎨 Creativity &amp; Fun (6)</button>
+    <!-- VIEW 1: GAMES HUB -->
+    <div id="gamesHubView">
+      <div class="controls-strip">
+        <div class="pill-group" id="categoryFilterBar">
+          <button class="pill-btn active" onclick="setCategoryFilter('all', this)">✨ All (23)</button>
+          <button class="pill-btn" onclick="setCategoryFilter('puzzle', this)">🧩 Puzzle &amp; Brain (7)</button>
+          <button class="pill-btn" onclick="setCategoryFilter('adventure', this)">🧭 Adventures (4)</button>
+          <button class="pill-btn" onclick="setCategoryFilter('math', this)">🔢 Learning &amp; Math (6)</button>
+          <button class="pill-btn" onclick="setCategoryFilter('creative', this)">🎨 Creativity &amp; Fun (6)</button>
         </div>
 
-        <div class="diff-group">
-          <span style="font-weight:900; font-size:0.85rem; color:var(--muted);">Difficulty:</span>
-          <button class="diff-btn active" onclick="setDifficulty('level1', this)">🌱 Level 1</button>
-          <button class="diff-btn" onclick="setDifficulty('level2', this)">🚀 Level 2</button>
-          <button class="diff-btn" onclick="setDifficulty('advanced', this)">👑 Advanced</button>
+        <div class="pill-group">
+          <button class="pill-btn diff-active" onclick="setDifficulty('level1', this)">🌱 Level 1</button>
+          <button class="pill-btn" onclick="setDifficulty('level2', this)">🚀 Level 2</button>
+          <button class="pill-btn" onclick="setDifficulty('advanced', this)">👑 Advanced</button>
         </div>
       </div>
 
-      <div class="games-grid" id="gamesGrid"></div>
-    </section>
+      <div id="gamesCatalogContainer"></div>
+    </div>
 
-    <!-- VIEW 2: ACTIVE GAME ENGINE STAGE -->
-    <section id="view-stage" class="view-section">
-      <div class="game-stage-wrapper">
-        <div class="stage-header">
-          <button class="back-lobby-btn" onclick="returnToLobby()">← Back to 23 Games</button>
-          <div>
-            <h2 id="stageTitle" style="font-size:1.35rem;">Game Title</h2>
-            <span id="stageSub" style="font-size:0.85rem; color:var(--muted); font-weight:700;">Level 1 • +2 Stars per win</span>
-          </div>
-          <div class="hud-pill" style="background:#fef3c7;">
-            ⭐ Session Stars: <span id="sessionStars">0</span>
-          </div>
-        </div>
-
-        <!-- LIVE INTERACTIVE KOKO COMPANION INSIDE THE GAME STAGE -->
-        <div class="stage-koko-dock" id="stageKokoDock">
-          <div class="stage-koko-face" id="stageKokoFace">
-            <div id="stageKokoSvgMount"></div>
-            <span class="koko-mood-badge" id="stageKokoBadge" style="font-size:1.15rem;">👍</span>
-          </div>
-          <div class="stage-koko-bubble">
-            <div class="stage-koko-tag" id="stageKokoTag">🦊 Koko is watching!</div>
-            <div class="stage-koko-line" id="stageKokoLine">Ready for a fun challenge?</div>
-          </div>
-        </div>
-
-        <div class="stage-body" id="stageBody"></div>
+    <!-- VIEW 2: ACTIVE GAME STAGE -->
+    <div id="activeGameStage" class="game-stage">
+      <div class="stage-topbar">
+        <button class="nav-btn" onclick="exitGameToHub()">⬅️ Back to Games</button>
+        <h2 id="stageGameTitle" style="font-size:1.35rem;">Game Title</h2>
+        <div style="font-weight:900; color:#d97706;">Round Stars: <span id="stageRoundStars">0</span> ⭐</div>
       </div>
-    </section>
 
-    <!-- VIEW 3: MY ACHIEVEMENT WALL & CERTIFICATES -->
-    <section id="view-wall" class="view-section">
-      <div class="wall-grid" id="certificatesGrid"></div>
-
-      <!-- Printable Certificate Preview Box -->
-      <div id="certificatePreviewWrapper" style="display:none;">
-        <div class="no-print" style="text-align:center; margin-bottom:12px;">
-          <button class="nav-btn active" style="display:inline-flex;" onclick="window.print()">🖨️ Print Certificate or Save as PDF</button>
+      <!-- Koko Live Companion Inside Game -->
+      <div class="stage-koko-dock" id="stageKokoDock">
+        <div class="koko-avatar" id="stageKokoAvatar">
+          <div id="stageKokoSvgBox"></div>
+          <div class="koko-badge" id="stageKokoBadge">👍</div>
         </div>
+        <div class="koko-speech">
+          <h3>🦊 Koko is cheering for <span id="stageKidNameLabel">Super Explorer</span>:</h3>
+          <p id="stageKokoText">Ready for a fun challenge?</p>
+        </div>
+      </div>
 
-        <div id="printableCertificateArea" class="certificate-sheet">
-          <div class="cert-header-sub">Kollomart Kids Official Award</div>
-          <h2 class="cert-main-title" id="certDisplayTitle">Level 1 Explorer Certificate</h2>
+      <div class="stage-canvas-box" id="stageCanvasBox"></div>
+    </div>
+
+    <!-- VIEW 3: ACHIEVEMENT WALL & CERTIFICATES -->
+    <div id="achievementWallView" class="wall-section">
+      <div class="certs-grid" id="certificatesGrid"></div>
+
+      <div id="certificatePreviewWrapper">
+        <div class="printable-cert" id="printableCertificateArea">
+          <div style="font-size:0.9rem; font-weight:900; letter-spacing:2px; color:#b45309; text-transform:uppercase;">
+            🦊 Kollomart Kids Official Award
+          </div>
+          <h2 id="certDisplayTitle" style="font-size:2rem; color:#0f172a; margin:8px 0;">Level 1 Explorer Certificate</h2>
           <p style="font-size:1.05rem; color:#475569; font-weight:700;">This certificate is proudly awarded to</p>
-          <div class="cert-child-name" id="certDisplayKidName">Little Explorer</div>
-          <p id="certDisplayBody" style="max-width:580px; margin:8px auto; font-size:1.05rem; line-height:1.6; color:#334155; font-weight:700;">
-            For outstanding curiosity, smart problem solving, and collecting stars in Kollomart Kids!
+          <div class="cert-kid-name" id="certDisplayKidName">Super Explorer</div>
+          <p id="certDisplayBody" style="max-width:560px; margin:8px auto; font-size:1rem; color:#334155; font-weight:700;">
+            For amazing curiosity, focus, and learning achievements!
           </p>
+          <div style="font-weight:900; font-size:1.15rem; color:#d97706; margin-top:8px;" id="certDisplayStars">⭐ 5 Stars</div>
 
-          <div class="cert-footer">
+          <div class="cert-footer-row">
             <div>
-              <div style="font-weight:900; color:#64748b; font-size:0.85rem;">DATE AWARDED</div>
-              <div id="certDisplayDate" style="font-weight:800; font-size:1rem; margin-top:4px;">2026</div>
+              <div style="font-weight:800; color:#64748b; font-size:0.85rem;">Date Awarded</div>
+              <div id="certDisplayDate" style="font-weight:900; color:#0f172a;">November 30, 2026</div>
             </div>
-
-            <div class="koko-sign-box">
-              <!-- Koko Seal SVG -->
-              <svg width="64" height="64" viewBox="0 0 100 100" style="margin:0 auto;">
-                <circle cx="50" cy="50" r="46" fill="#fff7ed" stroke="#f97316" stroke-width="5"/>
-                <polygon points="24,42 32,18 46,35" fill="#ea580c"/>
-                <polygon points="76,42 68,18 54,35" fill="#ea580c"/>
-                <ellipse cx="50" cy="58" rx="28" ry="23" fill="#f97316"/>
-                <path d="M22,58 Q36,80 50,81 Q64,80 78,58 Q62,64 50,57 Q38,64 22,58 Z" fill="#fff7ed"/>
-                <circle cx="39" cy="51" r="4" fill="#1e293b"/>
-                <circle cx="61" cy="51" r="4" fill="#1e293b"/>
-                <ellipse cx="50" cy="62" rx="4.5" ry="3.2" fill="#1e293b"/>
-              </svg>
-              <div class="koko-signature">Koko the Fox</div>
-              <div style="font-size:0.78rem; font-weight:800; color:#64748b;">Official Learning Mentor</div>
-            </div>
-
-            <div>
-              <div style="font-weight:900; color:#64748b; font-size:0.85rem;">STARS EARNED</div>
-              <div id="certDisplayStars" style="font-weight:900; font-size:1.1rem; color:#d97706; margin-top:4px;">⭐ 10 Stars</div>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <div id="certKokoSeal"></div>
+              <div style="text-align:left;">
+                <div style="font-family:'Fredoka', cursive; font-size:1.3rem; color:#ea580c;">Koko the Fox</div>
+                <div style="font-size:0.8rem; font-weight:800; color:#64748b;">Official Learning Mentor</div>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- VIEW 4: PARENTS & GUMROAD EDITION CONTROLS -->
-    <section id="view-parents" class="view-section">
-      <div class="game-stage-wrapper" style="text-align:left;">
-        <h2 style="margin-bottom:10px;">🦊 Kollomart Kids – Gumroad Launch &amp; Edition Manager</h2>
-        <p style="color:var(--muted); margin-bottom:18px; line-height:1.6;">
-          Configured for Gumroad Launch: <strong>3 Free Games</strong> to hook parents &amp; kids, and <strong>20 Paid Games</strong> unlocked in the <strong>Full Edition ($2.99 Launch Price)</strong> with 3 printable PDF certificates.
-        </p>
-        <div style="display:flex; flex-wrap:wrap; gap:12px;">
-          <button class="nav-btn active" onclick="setEditionMode(true)">👑 Test Full Edition ($2.99 — All 23 Unlocked)</button>
-          <button class="nav-btn" onclick="setEditionMode(false)">🆓 Test Free Preview Mode (3 Free Games)</button>
-          <button class="nav-btn" onclick="addBonusStars(10)">⭐ +10 Test Stars (Preview Certificates)</button>
-          <button class="nav-btn" style="color:#dc2626;" onclick="resetProgress()">🗑️ Reset Saved Progress</button>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- Kid Name Modal -->
-  <div class="modal-backdrop" id="nameModal">
-    <div class="modal-box">
-      <div style="font-size:3rem;">🦊</div>
-      <h2>What is your name?</h2>
-      <p style="color:var(--muted); font-size:0.92rem; margin-top:4px;">Koko will write your name on your stars &amp; printable certificates!</p>
-      <input type="text" id="kidNameInput" class="name-input" placeholder="Enter child's name..." maxlength="24" />
-      <div style="display:flex; gap:10px; justify-content:center;">
-        <button class="nav-btn active" onclick="saveKidName()">Save Name</button>
-        <button class="nav-btn" onclick="closeModals()">Cancel</button>
+        <button class="play-card-btn" style="max-width:280px; margin:0 auto;" onclick="window.print()">
+          🖨️ Print / Save Certificate as PDF
+        </button>
       </div>
     </div>
   </div>
 
-  <!-- Edition / Gumroad Upsell Modal -->
-  <div class="modal-backdrop" id="editionModal">
+  <!-- Gumroad $2.99 Upgrade Modal (Shown only when testing Free Preview Mode) -->
+  <div class="modal-backdrop" id="upgradeModal">
     <div class="modal-box">
-      <div style="font-size:3rem;">👑</div>
-      <h2>Kollomart Kids – Full Edition</h2>
-      <div style="display:inline-block; background:#dcfce7; color:#15803d; font-weight:900; padding:4px 14px; border-radius:999px; font-size:0.9rem; margin-top:6px;">
-        Launch Price: $2.99 (One-Time Download)
-      </div>
-      <p style="color:var(--muted); font-size:0.92rem; margin:12px 0 16px; line-height:1.5;">
-        Play <strong>3 free games</strong> anytime, or unlock all <strong>23 educational games</strong>, progressive difficulty levels, and <strong>3 personalized printable PDF certificates</strong>!
+      <div style="font-size:52px; margin-bottom:8px;">🦊🔒</div>
+      <h2 style="font-size:1.5rem; margin-bottom:8px;">Unlock All 23 Games!</h2>
+      <p style="color:#475569; font-weight:700; margin-bottom:16px; line-height:1.5;">
+        You are currently testing the <strong>Free Preview (3 Free Games)</strong>. Get the Full Edition with all 23 games, Koko voice encouragement &amp; 3 printable certificates for just <strong>$2.99</strong>!
       </p>
       <div style="display:flex; flex-direction:column; gap:10px;">
-        <button class="nav-btn active" style="justify-content:center;" onclick="setEditionMode(true); closeModals();">✨ Unlock Full Edition ($2.99 Demo)</button>
-        <button class="nav-btn" style="justify-content:center;" onclick="setEditionMode(false); closeModals();">Play Free Edition (3 Games)</button>
-        <button class="nav-btn" style="justify-content:center;" onclick="closeModals()">Close</button>
+        <a href="https://kollomart.gumroad.com" target="_blank" rel="noopener noreferrer" class="play-card-btn" style="text-decoration:none; display:block;">
+          🛒 Get Full Edition on Gumroad ($2.99) ↗
+        </a>
+        <button class="nav-btn" onclick="unlockFullLocally()">🔓 Test Full Edition Now</button>
+        <button class="nav-btn" onclick="closeUpgradeModal()">Maybe Later</button>
       </div>
     </div>
   </div>
 
   <script>
     // =========================================================
-    // 1. PERSISTENT STATE (LOCALSTORAGE)
+    // 1. STATE & LOCAL STORAGE
     // =========================================================
     const STORAGE_KEY = 'kollomart_kids_full_v2';
-    const defaultState = {
-      kidName: 'Little Explorer',
+    let state = {
+      kidName: 'Super Explorer',
       stars: 0,
-      sessionStars: 0,
+      isFullEdition: true, // Default true for the Full Edition file; toggleable for Free Demo testing
       difficulty: 'level1',
-      isFullEdition: true,
+      categoryFilter: 'all',
       completedGames: {}
     };
 
-    let state = loadState();
-    let activeCategory = 'all';
-    let currentGameId = null;
-    let soundEnabled = true;
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (saved && typeof saved === 'object') {
+        state = { ...state, ...saved };
+      }
+    } catch (e) {}
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
 
     // =========================================================
-    // KOKO SOUND EFFECTS & SPOKEN VOICE ENGINE (WEB AUDIO + TTS)
+    // 2. KOKO CHARACTER SVG & NATURAL VOICE ENGINE
     // =========================================================
+    let soundEnabled = true;
     let audioCtx = null;
-    function getAudioCtx() {
-      if (!audioCtx) {
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (Ctx) audioCtx = new Ctx();
-      }
-      if (audioCtx && audioCtx.state === 'suspended') {
-        audioCtx.resume().catch(() => {});
-      }
-      return audioCtx;
+
+    function getKokoSvg(mood = 'happy') {
+      const isSad = mood === 'sad';
+      const isStar = mood === 'star' || mood === 'finish';
+      const browLeft = isSad ? 'M32 36 L44 31' : 'M32 30 Q38 26 44 31';
+      const browRight = isSad ? 'M68 36 L56 31' : 'M68 30 Q62 26 56 31';
+      const mouth = isSad
+        ? '<path d="M43 66 Q50 59 57 66" stroke="#7c2d12" stroke-width="3" fill="none" stroke-linecap="round"/>'
+        : '<path d="M40 60 Q50 72 60 60 Z" fill="#dc2626" stroke="#7c2d12" stroke-width="2"/>';
+      const sparkle = isStar ? '<text x="12" y="24" font-size="16">⭐</text><text x="74" y="24" font-size="16">✨</text>' : '';
+
+      return `
+        <svg viewBox="0 0 100 100" width="66" height="66" xmlns="http://www.w3.org/2000/svg">
+          ${sparkle}
+          <polygon points="20,42 26,10 46,30" fill="#ea580c"/>
+          <polygon points="80,42 74,10 54,30" fill="#ea580c"/>
+          <polygon points="25,38 29,17 42,30" fill="#fed7aa"/>
+          <polygon points="75,38 71,17 58,30" fill="#fed7aa"/>
+          <ellipse cx="50" cy="54" rx="34" ry="29" fill="#f97316"/>
+          <path d="M18 54 Q34 52 50 62 Q66 52 82 54 Q76 80 50 82 Q24 80 18 54 Z" fill="#fff7ed"/>
+          <circle cx="38" cy="46" r="6" fill="#ffffff"/>
+          <circle cx="62" cy="46" r="6" fill="#ffffff"/>
+          <circle cx="38" cy="46" r="3.4" fill="#1e293b"/>
+          <circle cx="62" cy="46" r="3.4" fill="#1e293b"/>
+          <circle cx="39" cy="44.5" r="1.2" fill="#ffffff"/>
+          <circle cx="63" cy="44.5" r="1.2" fill="#ffffff"/>
+          <path d="${browLeft}" stroke="#7c2d12" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="${browRight}" stroke="#7c2d12" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <ellipse cx="50" cy="55" rx="4.5" ry="3.2" fill="#1e293b"/>
+          ${mouth}
+        </svg>
+      `;
     }
 
     function playKokoTone(type) {
       if (!soundEnabled) return;
       try {
-        const ctx = getAudioCtx();
-        if (!ctx) return;
-        const now = ctx.currentTime;
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
 
-        if (type === 'correct' || type === 'star' || type === 'finish') {
-          // Cheerful rising arpeggio melody
-          const notes = type === 'finish' ? [523.25, 659.25, 783.99, 1046.5] : [523.25, 659.25, 783.99];
-          notes.forEach((freq, idx) => {
-            const osc = ctx.createOscillator();
-            const gain = ctx.createGain();
-            osc.type = 'triangle';
-            osc.frequency.setValueAtTime(freq, now + idx * 0.11);
-            gain.gain.setValueAtTime(0.001, now + idx * 0.11);
-            gain.gain.exponentialRampToValueAtTime(0.22, now + idx * 0.11 + 0.03);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.11 + 0.28);
-            osc.connect(gain);
-            gain.connect(ctx.destination);
-            osc.start(now + idx * 0.11);
-            osc.stop(now + idx * 0.11 + 0.3);
-          });
-        } else if (type === 'wrong') {
-          // Gentle encouraging "boing / sad" two-note descent
-          const notes = [330, 246.94];
-          notes.forEach((freq, idx) => {
-            const osc = ctx.createOscillator();
-            const gain = ctx.createGain();
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(freq, now + idx * 0.16);
-            gain.gain.setValueAtTime(0.001, now + idx * 0.16);
-            gain.gain.exponentialRampToValueAtTime(0.2, now + idx * 0.16 + 0.03);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.16 + 0.26);
-            osc.connect(gain);
-            gain.connect(ctx.destination);
-            osc.start(now + idx * 0.16);
-            osc.stop(now + idx * 0.16 + 0.28);
-          });
-        } else if (type === 'start') {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(440, now);
-          osc.frequency.exponentialRampToValueAtTime(660, now + 0.16);
-          gain.gain.setValueAtTime(0.15, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+        const playNote = (freq, start, dur, wave = 'sine') => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = wave;
+          osc.frequency.setValueAtTime(freq, now + start);
+          gain.gain.setValueAtTime(0.14, now + start);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + start + dur);
           osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now);
-          osc.stop(now + 0.22);
+          gain.connect(audioCtx.destination);
+          osc.start(now + start);
+          osc.stop(now + start + dur);
+        };
+
+        if (type === 'correct') {
+          playNote(523.25, 0, 0.14, 'triangle');
+          playNote(659.25, 0.11, 0.14, 'triangle');
+          playNote(783.99, 0.22, 0.24, 'triangle');
+        } else if (type === 'star' || type === 'finish') {
+          playNote(587.33, 0, 0.12, 'triangle');
+          playNote(783.99, 0.1, 0.12, 'triangle');
+          playNote(1046.5, 0.2, 0.3, 'triangle');
+        } else if (type === 'wrong') {
+          playNote(310, 0, 0.18, 'sine');
+          playNote(255, 0.16, 0.24, 'sine');
         }
       } catch (e) {}
     }
@@ -979,1068 +901,718 @@
       if (!soundEnabled || !('speechSynthesis' in window)) return;
       try {
         window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(text);
+        const naturalText = text
+          .replace('Fantastic!', 'Fantastic! ... ')
+          .replace('Almost!', 'Aww, almost! ... ')
+          .replace('Amazing!', 'Amazing! ... ');
+
+        const utter = new SpeechSynthesisUtterance(naturalText);
         utter.lang = 'en-US';
-        utter.rate = mood === 'sad' ? 0.94 : 1.08;
-        utter.pitch = mood === 'sad' ? 0.92 : 1.32;
+        const voices = window.speechSynthesis.getVoices();
+        const preferred =
+          voices.find(v => /Natural|Neural|Google US English|Samantha|Aria|Jenny|Zira/i.test(v.name) && v.lang.startsWith('en')) ||
+          voices.find(v => v.lang.startsWith('en-US')) ||
+          voices.find(v => v.lang.startsWith('en'));
+        if (preferred) utter.voice = preferred;
+
+        utter.rate = mood === 'sad' ? 0.96 : 1.02;
+        utter.pitch = mood === 'sad' ? 0.98 : 1.12;
         utter.volume = 1.0;
         window.speechSynthesis.speak(utter);
       } catch (e) {}
     }
 
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
+
     function toggleKokoVoice() {
       soundEnabled = !soundEnabled;
-      const btn = document.getElementById('soundToggleBtn');
-      if (btn) btn.textContent = soundEnabled ? '🔊 Sound ON' : '🔇 Sound OFF';
-      if (soundEnabled) {
-        playKokoTone('start');
-        speakKokoVoice('Hi! Koko voice is on!', 'happy');
-      } else if ('speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-      }
+      document.getElementById('voiceToggleBtn').textContent = soundEnabled ? '🔊 Koko Voice: ON' : '🔇 Koko Voice: OFF';
+      if (soundEnabled) setKokoState('correct', 'Hi! My voice is ready!');
     }
 
-    function loadState() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-        return saved ? { ...defaultState, ...saved } : { ...defaultState };
-      } catch (e) {
-        return { ...defaultState };
-      }
-    }
-
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {}
-      updateHUD();
-    }
-
-    // =========================================================
-    // 2. KOKO MENTOR 7-STATE ENGINE (EXPRESSIONS & EXACT LINES)
-    // =========================================================
     const KOKO_STATES = {
-      enter: {
-        label: 'Welcome',
-        mood: 'happy',
-        badge: '👋',
-        border: '#fed7aa',
-        bg: '#ffffff',
-        message: 'Hi! Welcome to my fun world!'
-      },
-      start: {
-        label: 'Challenge Ready',
-        mood: 'thumbsup',
-        badge: '👍',
-        border: '#93c5fd',
-        bg: '#eff6ff',
-        message: 'Ready for a fun challenge?'
-      },
-      correct: {
-        label: 'Correct Answer',
-        mood: 'celebrate',
-        badge: '🎉',
-        border: '#6ee7b7',
-        bg: '#ecfdf5',
-        message: 'Fantastic! You got it!'
-      },
-      wrong: {
-        label: 'Try Again',
-        mood: 'sad',
-        badge: '🥺',
-        border: '#fca5a5',
-        bg: '#fef2f2',
-        message: "Almost! Let's try again!"
-      },
-      finish: {
-        label: 'Round Complete',
-        mood: 'celebrate',
-        badge: '🏆',
-        border: '#c4b5fd',
-        bg: '#f5f3ff',
-        message: 'Amazing! You did it!'
-      },
-      star: {
-        label: 'Shiny Star Earned',
-        mood: 'celebrate',
-        badge: '⭐',
-        border: '#fbbf24',
-        bg: '#fefce8',
-        message: 'You earned a shiny star!'
-      },
-      choose: {
-        label: 'Pick a Game',
-        mood: 'thumbsup',
-        badge: '🎮',
-        border: '#fdba74',
-        bg: '#fff7ed',
-        message: "Let's play something else!"
-      }
+      enter:   { mood: 'happy', badge: '👋', text: 'Hi! Welcome to my fun world!' },
+      start:   { mood: 'happy', badge: '👍', text: 'Ready for a fun challenge?' },
+      correct: { mood: 'happy', badge: '🎉', text: 'Fantastic! You got it!' },
+      wrong:   { mood: 'sad',   badge: '🥺', text: "Almost! Let's try again!" },
+      finish:  { mood: 'star',  badge: '🏆', text: 'Amazing! You did it!' },
+      star:    { mood: 'star',  badge: '⭐', text: 'You earned a shiny star!' },
+      choose:  { mood: 'happy', badge: '🎮', text: "Let's play something else!" }
     };
 
-    function getKokoSvg(mood) {
-      // Expressions: happy (welcome), thumbsup (ready), celebrate (joyful), sad (cute gentle frown + encouraging)
-      const brows = mood === 'sad'
-        ? '<path d="M30,39 L43,43" stroke="#7c2d12" stroke-width="3.2" stroke-linecap="round"/><path d="M70,39 L57,43" stroke="#7c2d12" stroke-width="3.2" stroke-linecap="round"/>'
-        : '<path d="M31,39 Q37,36 43,39" stroke="#7c2d12" stroke-width="2.8" fill="none" stroke-linecap="round"/><path d="M57,39 Q63,36 69,39" stroke="#7c2d12" stroke-width="2.8" fill="none" stroke-linecap="round"/>';
-
-      const eyeLeft = mood === 'celebrate'
-        ? '<path d="M31,49 Q37,42 43,49" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linecap="round"/>'
-        : '<circle cx="37" cy="49" r="5.2" fill="#1e293b"/><circle cx="38.5" cy="47.2" r="1.8" fill="#ffffff"/>';
-      const eyeRight = mood === 'celebrate'
-        ? '<path d="M57,49 Q63,42 69,49" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linecap="round"/>'
-        : '<circle cx="63" cy="49" r="5.2" fill="#1e293b"/><circle cx="64.5" cy="47.2" r="1.8" fill="#ffffff"/>';
-
-      const mouth = mood === 'celebrate'
-        ? '<path d="M40,65 Q50,78 60,65 Z" fill="#991b1b"/><path d="M43,69 Q50,75 57,69" fill="#f87171"/>'
-        : (mood === 'sad'
-          ? '<path d="M43,72 Q50,65 57,72" stroke="#1e293b" stroke-width="3.2" fill="none" stroke-linecap="round"/>'
-          : '<path d="M42,66 Q50,75 58,66" fill="#991b1b"/>');
-
-      const extraPaw = mood === 'thumbsup'
-        ? '<circle cx="20" cy="72" r="7" fill="#431407"/><rect x="17" y="59" width="5" height="10" rx="2.5" fill="#431407"/>'
-        : '';
-
-      return `
-        <svg width="64" height="64" viewBox="0 0 100 100">
-          <polygon points="18,38 28,10 46,30" fill="#ea580c"/>
-          <polygon points="82,38 72,10 54,30" fill="#ea580c"/>
-          <polygon points="23,34 29,17 40,30" fill="#fed7aa"/>
-          <polygon points="77,34 71,17 60,30" fill="#fed7aa"/>
-          <ellipse cx="50" cy="56" rx="34" ry="29" fill="#f97316"/>
-          <path d="M16,56 Q32,84 50,85 Q68,84 84,56 Q66,64 50,55 Q34,64 16,56 Z" fill="#fff7ed"/>
-          ${brows}
-          ${eyeLeft}
-          ${eyeRight}
-          <ellipse cx="50" cy="60" rx="5.5" ry="4" fill="#1e293b"/>
-          ${mouth}
-          ${extraPaw}
-        </svg>
-      `;
-    }
-
-    function setKokoState(stateKey, customSubText = '') {
+    function setKokoState(stateKey, customText = null, speak = true) {
       const cfg = KOKO_STATES[stateKey] || KOKO_STATES.enter;
-      const banner = document.getElementById('kokoBanner');
-      const msgEl = document.getElementById('kokoMessage');
-      const labelEl = document.getElementById('kokoStateLabel');
-      const badgeEl = document.getElementById('kokoMoodBadge');
-      const svgMount = document.getElementById('kokoSvgMount');
-      const subEl = document.getElementById('kokoSubText');
+      const msg = customText || cfg.text;
+      const svgHtml = getKokoSvg(cfg.mood);
 
-      if (banner) {
-        banner.style.borderColor = cfg.border;
-        banner.style.background = cfg.bg;
-      }
-      if (msgEl) msgEl.textContent = cfg.message;
-      if (labelEl) labelEl.textContent = cfg.label;
-      if (badgeEl) badgeEl.textContent = cfg.badge;
-      if (svgMount) svgMount.innerHTML = getKokoSvg(cfg.mood);
-      if (subEl) {
-        subEl.textContent = customSubText || `Player: ${state.kidName} • Total Stars: ⭐ ${state.stars}`;
-      }
+      ['main', 'stage'].forEach(prefix => {
+        const banner = document.getElementById(prefix === 'main' ? 'mainKokoBanner' : 'stageKokoDock');
+        const avatar = document.getElementById(prefix + 'KokoAvatar');
+        const svgBox = document.getElementById(prefix + 'KokoSvgBox');
+        const badge = document.getElementById(prefix + 'KokoBadge');
+        const textEl = document.getElementById(prefix + 'KokoText');
 
-      // Sync Live Koko Companion inside the active game stage
-      const stageDock = document.getElementById('stageKokoDock');
-      const stageFace = document.getElementById('stageKokoFace');
-      const stageSvg = document.getElementById('stageKokoSvgMount');
-      const stageBadge = document.getElementById('stageKokoBadge');
-      const stageTag = document.getElementById('stageKokoTag');
-      const stageLine = document.getElementById('stageKokoLine');
+        if (!banner) return;
+        banner.classList.remove('mood-happy', 'mood-sad', 'mood-star');
+        if (stateKey === 'correct' || stateKey === 'finish') banner.classList.add('mood-happy');
+        if (stateKey === 'wrong') banner.classList.add('mood-sad');
+        if (stateKey === 'star') banner.classList.add('mood-star');
 
-      if (stageSvg) stageSvg.innerHTML = getKokoSvg(cfg.mood);
-      if (stageBadge) stageBadge.textContent = cfg.badge;
-      if (stageTag) stageTag.textContent = `🦊 Koko • ${cfg.label}`;
-      if (stageLine) stageLine.textContent = cfg.message;
+        svgBox.innerHTML = svgHtml;
+        badge.textContent = cfg.badge;
+        textEl.textContent = msg;
 
-      if (stageDock) {
-        stageDock.classList.remove('mood-correct', 'mood-wrong');
+        avatar.classList.remove('koko-bounce', 'koko-shake');
+        void avatar.offsetWidth;
         if (stateKey === 'correct' || stateKey === 'star' || stateKey === 'finish') {
-          stageDock.classList.add('mood-correct');
+          avatar.classList.add('koko-bounce');
         } else if (stateKey === 'wrong') {
-          stageDock.classList.add('mood-wrong');
+          avatar.classList.add('koko-shake');
         }
-      }
+      });
 
-      if (stageFace) {
-        stageFace.classList.remove('koko-anim-celebrate', 'koko-anim-sad');
-        void stageFace.offsetWidth; // trigger reflow for animation replay
-        if (stateKey === 'correct' || stateKey === 'star' || stateKey === 'finish') {
-          stageFace.classList.add('koko-anim-celebrate');
-        } else if (stateKey === 'wrong') {
-          stageFace.classList.add('koko-anim-sad');
-        }
-      }
-
-      // Trigger Koko Sound Effects & Spoken Voice (skip auto-voice on initial page load before user click)
-      if (stateKey !== 'enter') {
+      if (speak && ['correct', 'wrong', 'finish', 'star', 'start'].includes(stateKey)) {
         playKokoTone(stateKey);
-        speakKokoVoice(cfg.message, cfg.mood);
+        speakKokoVoice(msg, cfg.mood);
       }
     }
 
-    function kokoSay(msg) {
-      const el = document.getElementById('kokoMessage');
-      if (el) el.textContent = msg;
-      const stageLine = document.getElementById('stageKokoLine');
-      if (stageLine) stageLine.textContent = msg;
-    }
-
-    function kokoSay(msg) {
-      const el = document.getElementById('kokoMessage');
-      if (el) el.textContent = msg;
-    }
-
     // =========================================================
-    // 3. MASTER CATALOG OF ALL 23 GAMES (4 ORGANIZED SECTIONS)
-    //    3 Free Games + 20 Paid Games ($2.99 Full Edition)
+    // 3. ALL 23 GAMES CATALOG (4 OFFICIAL CATEGORIES)
     // =========================================================
-    const GAMES_CATALOG = [
-      // 🧩 PUZZLE & BRAIN GAMES (7)
-      { id: 1, title: 'Match the Pair', cat: 'puzzle', icon: '🦁', free: true, ready: true, desc: 'Flip cards and match pairs of friendly forest & jungle animals!' },
-      { id: 2, title: 'Odd One Out', cat: 'puzzle', icon: '🧠', free: false, ready: true, desc: 'Spot which item does not belong in the group!' },
-      { id: 3, title: 'Match the Shadow', cat: 'puzzle', icon: '👤', free: false, ready: true, desc: 'Match each animal or object to its dark silhouette shadow!' },
-      { id: 4, title: 'Find the Difference', cat: 'puzzle', icon: '🔍', free: false, ready: true, desc: 'Compare two scenes carefully and tap what changed!' },
-      { id: 5, title: 'Follow the Sequence', cat: 'puzzle', icon: '🎵', free: false, ready: true, desc: 'Watch Koko’s glowing order and repeat the sequence!' },
-      { id: 6, title: 'Jigsaw Puzzle', cat: 'puzzle', icon: '🧩', free: false, ready: true, desc: 'Put colorful animal & space puzzle pieces into place.' },
-      { id: 7, title: 'Puzzle Explorer', cat: 'puzzle', icon: '🗝️', free: false, ready: true, desc: 'Solve clever mini brain teasers to unlock Koko’s treasure.' },
+    const CATEGORIES = [
+      { id: 'puzzle',    title: '🧩 Puzzle & Brain Games' },
+      { id: 'adventure', title: '🧭 Adventures & Discovery' },
+      { id: 'math',      title: '🔢 Learning & Math' },
+      { id: 'creative',  title: '🎨 Creativity & Fun' }
+    ];
 
-      // 🧭 ADVENTURES & DISCOVERY (4)
-      { id: 8, title: 'Maze Adventure', cat: 'adventure', icon: '🗺️', free: false, ready: true, desc: 'Guide Koko through winding forest paths to the golden star.' },
-      { id: 9, title: "Koko's Maze Quest", cat: 'adventure', icon: '🦊', free: false, ready: true, desc: 'Help Koko collect acorns and dodge tricky dead ends!' },
-      { id: 10, title: 'Hidden Objects Hunt', cat: 'adventure', icon: '🔦', free: false, ready: true, desc: 'Search busy playful scenes to find Koko’s hidden items.' },
-      { id: 11, title: 'Connect the Dots', cat: 'adventure', icon: '✨', free: false, ready: true, desc: 'Connect numbers in order to reveal a surprise drawing!' },
+    const GAMES = [
+      // Puzzle & Brain (7)
+      { id: 'match-pair',    cat: 'puzzle', free: true,  emoji: '🦁', title: 'Match the Pair',      desc: 'Flip cards and match cute animal pairs!' },
+      { id: 'odd-one-out',   cat: 'puzzle', free: false, emoji: '🧠', title: 'Odd One Out',         desc: 'Spot which picture does not belong in the group.' },
+      { id: 'match-shadow',  cat: 'puzzle', free: false, emoji: '👤', title: 'Match the Shadow',    desc: 'Connect each animal or object to its mystery shadow.' },
+      { id: 'find-diff',     cat: 'puzzle', free: false, emoji: '🔍', title: 'Find the Difference', desc: 'Compare two boards and tap the hidden difference!' },
+      { id: 'sequence',      cat: 'puzzle', free: false, emoji: '🚦', title: 'Follow the Sequence', desc: 'Watch Koko’s light pattern and repeat it in order.' },
+      { id: 'jigsaw',        cat: 'puzzle', free: false, emoji: '🧩', title: 'Jigsaw Puzzle',       desc: 'Swap puzzle tiles to complete the picture!' },
+      { id: 'puzzle-exp',    cat: 'puzzle', free: false, emoji: '🦉', title: 'Puzzle Explorer',     desc: 'Solve Koko’s clever picture riddles.' },
 
-      // 🔢 LEARNING & MATH (6)
-      { id: 12, title: 'Rocket Math Blast', cat: 'math', icon: '🚀', free: true, ready: true, desc: 'Solve addition challenges to launch Koko’s rocket into space!' },
-      { id: 13, title: 'Alphabet Word Builder', cat: 'math', icon: '🔤', free: true, ready: true, desc: 'Pick the missing letter to complete cute animal & object words.' },
-      { id: 14, title: 'Count & Learn', cat: 'math', icon: '🍓', free: false, ready: true, desc: 'Count the yummy fruits and stars on screen with Koko!' },
-      { id: 15, title: 'Number Hunt', cat: 'math', icon: '🔢', free: false, ready: true, desc: 'Find the target number hiding among colorful tiles.' },
-      { id: 16, title: 'Picture Word Match', cat: 'math', icon: '🖼️', free: false, ready: true, desc: 'Match each picture to its right spelling word!' },
-      { id: 17, title: 'Pattern Challenge', cat: 'math', icon: '🚂', free: false, ready: true, desc: 'Complete the missing shape or color in Koko’s train pattern.' },
+      // Adventures & Discovery (4)
+      { id: 'maze-adv',      cat: 'adventure', free: false, emoji: '🗺️', title: 'Maze Adventure',      desc: 'Guide Koko through the forest maze to the golden star!' },
+      { id: 'koko-quest',    cat: 'adventure', free: false, emoji: '🦊', title: "Koko's Maze Quest",  desc: 'Collect berries and reach Koko’s cozy treehouse.' },
+      { id: 'hidden-obj',    cat: 'adventure', free: false, emoji: '🔭', title: 'Hidden Objects Hunt', desc: 'Find the secret item hiding in Koko’s scene.' },
+      { id: 'connect-dots',  cat: 'adventure', free: false, emoji: '✨', title: 'Connect the Dots',    desc: 'Tap numbers 1 to 6 in order to reveal a surprise!' },
 
-      // 🎨 CREATIVITY & FUN (6)
-      { id: 18, title: 'Color Balloon Pop', cat: 'creative', icon: '🎈', free: false, ready: true, desc: 'Pop only the balloons matching Koko’s target color!' },
-      { id: 19, title: 'Healthy Food Sort', cat: 'creative', icon: '🥗', free: false, ready: true, desc: 'Pick the healthy fruits & veggies to fill Koko’s lunchbox!' },
-      { id: 20, title: 'Magic Coloring Pad', cat: 'creative', icon: '🖌️', free: false, ready: true, desc: 'Paint bright rainbow colors on adorable illustrations.' },
-      { id: 21, title: 'Shape Builder', cat: 'creative', icon: '🔺', free: false, ready: true, desc: 'Build rockets, houses, and animals using geometric shapes.' },
-      { id: 22, title: 'Sorting Adventure', cat: 'creative', icon: '🧺', free: false, ready: true, desc: 'Sort animals, toys, and colors into their right baskets.' },
-      { id: 23, title: 'Koko Star Celebration', cat: 'creative', icon: '🌟', free: false, ready: true, desc: 'Bonus creative musical star party with Koko!' }
+      // Learning & Math (6)
+      { id: 'rocket-math',   cat: 'math', free: true,  emoji: '🚀', title: 'Rocket Math Blast',     desc: 'Solve fun visual math sums to blast off into space!' },
+      { id: 'alpha-word',    cat: 'math', free: true,  emoji: '🔤', title: 'Alphabet Word Builder', desc: 'Pick the missing starting letter A–Z for each picture!' },
+      { id: 'count-learn',   cat: 'math', free: false, emoji: '🍎', title: 'Count & Learn',         desc: 'Count the yummy fruits and stars on screen.' },
+      { id: 'number-hunt',   cat: 'math', free: false, emoji: '🔢', title: 'Number Hunt',           desc: 'Find the target number hiding among colorful tiles.' },
+      { id: 'pic-word',      cat: 'math', free: false, emoji: '🖼️', title: 'Picture Word Match',    desc: 'Match the cute picture to the right English word.' },
+      { id: 'pattern-chal',  cat: 'math', free: false, emoji: '🔷', title: 'Pattern Challenge',     desc: 'What comes next in the colorful shape pattern?' },
+
+      // Creativity & Fun (6)
+      { id: 'balloon-pop',   cat: 'creative', free: false, emoji: '🎈', title: 'Color Balloon Pop',     desc: 'Pop only the balloons matching Koko’s target color!' },
+      { id: 'healthy-food',  cat: 'creative', free: false, emoji: '🥦', title: 'Healthy Food Sort',     desc: 'Help Koko pick healthy fruits & veggies!' },
+      { id: 'magic-color',   cat: 'creative', free: false, emoji: '🖌️', title: 'Magic Coloring Pad',    desc: 'Paint your own colorful artwork and earn stars!' },
+      { id: 'shape-builder', cat: 'creative', free: false, emoji: '🔺', title: 'Shape Builder',         desc: 'Identify circles, triangles, stars & squares.' },
+      { id: 'sorting-adv',   cat: 'creative', free: false, emoji: '🧺', title: 'Sorting Adventure',     desc: 'Sort items into Land, Ocean, or Sky!' },
+      { id: 'star-catch',    cat: 'creative', free: false, emoji: '🌟', title: 'Koko Star Catcher',     desc: 'Tap the glowing shooting stars before they vanish!' }
     ];
 
     // =========================================================
-    // 4. CERTIFICATES CONFIGURATION (LEVEL 1, LEVEL 2, ADVANCED)
+    // 4. CERTIFICATES (LEVEL 1, LEVEL 2, ADVANCED)
     // =========================================================
     const CERTIFICATES = [
-      {
-        id: 'level1',
-        title: 'Level 1 Explorer Certificate',
-        reqStars: 10,
-        icon: '🥉',
-        desc: 'Awarded for earning your first 10 Stars in Kollomart Kids!'
-      },
-      {
-        id: 'level2',
-        title: 'Level 2 Super Learner Certificate',
-        reqStars: 25,
-        icon: '🥈',
-        desc: 'Awarded for mastering 25 Stars across math, words & memory games!'
-      },
-      {
-        id: 'advanced',
-        title: 'Advanced Genius Master Certificate',
-        reqStars: 50,
-        icon: '🥇',
-        desc: 'Awarded to Kollomart Kids Champions who reach 50 Stars!'
-      }
+      { id: 'level1',   title: 'Level 1 Explorer Certificate',      reqStars: 5,  icon: '🥉', desc: 'Awarded for earning your first 5 Stars in Kollomart Kids!' },
+      { id: 'level2',   title: 'Level 2 Super Learner Certificate', reqStars: 15, icon: '🥈', desc: 'Awarded for mastering 15 Stars across math, words & puzzles!' },
+      { id: 'advanced', title: 'Advanced Genius Master Certificate',reqStars: 30, icon: '🥇', desc: 'Awarded to Kollomart Kids Champions who reach 30 Stars!' }
     ];
 
     // =========================================================
-    // 5. UI RENDERING & NAVIGATION
+    // 5. NAVIGATION, HUD & CATALOG RENDERING
     // =========================================================
-    function updateHUD() {
-      document.getElementById('hudKidName').textContent = state.kidName;
-      document.getElementById('hudStars').textContent = state.stars;
-      document.getElementById('sessionStars').textContent = state.sessionStars;
-
-      const edBtn = document.getElementById('editionToggleBtn');
-      if (state.isFullEdition) {
-        edBtn.className = 'hud-pill hud-btn edition-pill full';
-        edBtn.textContent = '👑 Full Edition ($2.99)';
-      } else {
-        edBtn.className = 'hud-pill hud-btn edition-pill free';
-        edBtn.textContent = '🆓 Free Edition (3 Games)';
-      }
+    function syncHud() {
+      document.getElementById('kidNameInput').value = state.kidName;
+      document.getElementById('stageKidNameLabel').textContent = state.kidName;
+      document.getElementById('starCountDisplay').textContent = state.stars;
+      document.getElementById('editionStatusBadge').textContent = state.isFullEdition
+        ? '• Full Edition (All 23 Games Unlocked)'
+        : '• Free Preview (3 Free Games • $2.99 Full)';
+      document.getElementById('certKokoSeal').innerHTML = getKokoSvg('star');
     }
 
-    function switchTab(tab) {
-      document.querySelectorAll('.view-section').forEach(v => v.classList.remove('active'));
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-
-      if (tab === 'lobby') {
-        document.getElementById('view-lobby').classList.add('active');
-        document.getElementById('tab-lobby').classList.add('active');
-        renderGamesGrid();
-      } else if (tab === 'stage') {
-        document.getElementById('view-stage').classList.add('active');
-      } else if (tab === 'wall') {
-        document.getElementById('view-wall').classList.add('active');
-        document.getElementById('tab-wall').classList.add('active');
-        renderAchievementWall();
-      } else if (tab === 'parents') {
-        document.getElementById('view-parents').classList.add('active');
-        document.getElementById('tab-parents').classList.add('active');
-      }
+    function updateKidName(val) {
+      state.kidName = val.trim() || 'Super Explorer';
+      document.getElementById('stageKidNameLabel').textContent = state.kidName;
+      saveState();
     }
 
-    function returnToLobby() {
-      switchTab('lobby');
-      setKokoState('choose');
+    function toggleEditionMode() {
+      state.isFullEdition = !state.isFullEdition;
+      saveState();
+      syncHud();
+      renderGamesCatalog();
     }
 
-    function setCategory(cat, btn) {
-      activeCategory = cat;
-      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      renderGamesGrid();
+    function unlockFullLocally() {
+      state.isFullEdition = true;
+      saveState();
+      syncHud();
+      renderGamesCatalog();
+      closeUpgradeModal();
+      setKokoState('finish', 'All 23 games are now unlocked!');
+    }
+
+    function closeUpgradeModal() {
+      document.getElementById('upgradeModal').style.display = 'none';
+    }
+
+    function setCategoryFilter(cat, btn) {
+      state.categoryFilter = cat;
+      document.querySelectorAll('#categoryFilterBar .pill-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderGamesCatalog();
     }
 
     function setDifficulty(diff, btn) {
       state.difficulty = diff;
       saveState();
-      document.querySelectorAll('.diff-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      kokoSay(`Difficulty switched to ${diff.toUpperCase()}! More stars await!`);
+      document.querySelectorAll('.controls-strip .pill-group:last-child .pill-btn').forEach(b => b.classList.remove('diff-active'));
+      if (btn) btn.classList.add('diff-active');
     }
 
-    function renderGamesGrid() {
-      const grid = document.getElementById('gamesGrid');
-      const filtered = activeCategory === 'all'
-        ? GAMES_CATALOG
-        : GAMES_CATALOG.filter(g => g.cat === activeCategory);
+    function showMainView(view) {
+      document.getElementById('gamesHubView').style.display = view === 'games' ? 'block' : 'none';
+      document.getElementById('achievementWallView').style.display = view === 'wall' ? 'block' : 'none';
+      document.getElementById('activeGameStage').style.display = 'none';
+      document.getElementById('navGamesBtn').classList.toggle('active-view', view === 'games');
+      document.getElementById('navWallBtn').classList.toggle('active-view', view === 'wall');
 
-      grid.innerHTML = filtered.map(game => {
-        const unlocked = state.isFullEdition || game.free;
-        const starsWon = state.completedGames[game.id] || 0;
-        let statusHtml = '';
-        if (!unlocked) {
-          statusHtml = `<span class="status-tag tag-pro">🔒 Full Edition</span>`;
-        } else if (game.ready) {
-          statusHtml = `<span class="status-tag tag-ready">✅ Playable ${starsWon ? `(⭐${starsWon})` : ''}</span>`;
-        } else {
-          statusHtml = `<span class="status-tag tag-soon">🧩 Module Slot</span>`;
-        }
+      if (view === 'wall') {
+        renderAchievementWall();
+      } else {
+        setKokoState('choose', null, false);
+      }
+    }
 
+    function renderGamesCatalog() {
+      const container = document.getElementById('gamesCatalogContainer');
+      const visibleCats = state.categoryFilter === 'all'
+        ? CATEGORIES
+        : CATEGORIES.filter(c => c.id === state.categoryFilter);
+
+      container.innerHTML = visibleCats.map(cat => {
+        const list = GAMES.filter(g => g.cat === cat.id);
         return `
-          <div class="game-card ${unlocked ? '' : 'locked'}">
-            <div>
-              <div class="card-top">
-                <span class="game-num">#${String(game.id).padStart(2, '0')}</span>
-                ${statusHtml}
-              </div>
-              <div class="game-icon">${game.icon}</div>
-              <h3>${game.title}</h3>
-              <p>${game.desc}</p>
+          <section class="category-section">
+            <div class="category-header">
+              <h2>${cat.title}</h2>
+              <span class="category-count">${list.length} Games</span>
             </div>
-            <button class="play-card-btn ${unlocked ? '' : 'locked-btn'}" onclick="launchGame(${game.id})">
-              ${!unlocked ? '👑 Unlock in Full Edition' : (game.ready ? '▶ Play Now' : '🔧 Preview Module')}
-            </button>
-          </div>
+            <div class="games-grid">
+              ${list.map(g => {
+                const locked = !state.isFullEdition && !g.free;
+                const badge = g.free
+                  ? '<span class="badge-free">FREE</span>'
+                  : (locked ? '<span class="badge-pro">🔒 $2.99 FULL</span>' : '<span class="badge-pro">⭐ FULL</span>');
+                return `
+                  <div class="game-card ${locked ? 'locked-card' : ''}">
+                    <div>
+                      <div class="card-top">
+                        <div class="game-emoji">${g.emoji}</div>
+                        ${badge}
+                      </div>
+                      <h3>${g.title}</h3>
+                      <p>${g.desc}</p>
+                    </div>
+                    <button class="play-card-btn ${locked ? 'locked-btn' : ''}" onclick="launchGame('${g.id}')">
+                      ${locked ? '🔒 Unlock ($2.99)' : '▶ Play Now'}
+                    </button>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </section>
         `;
       }).join('');
     }
 
     // =========================================================
-    // 6. UNIFIED GAME RUNNER & STAR REWARD ENGINE
+    // 6. GAME ENGINE & ALL 23 PLAYABLE MINI-GAMES
     // =========================================================
-    function awardStars(amount, isRoundComplete = false) {
-      state.stars += amount;
-      state.sessionStars += amount;
-      if (currentGameId) {
-        state.completedGames[currentGameId] = (state.completedGames[currentGameId] || 0) + amount;
-      }
-      saveState();
+    let currentGameId = null;
+    let roundStars = 0;
 
-      if (isRoundComplete) {
-        setKokoState('finish', `Amazing! You did it, ${state.kidName}! (+${amount} Shiny Stars)`);
-      } else {
-        setKokoState('correct', `Fantastic! You got it! +${amount} Shiny Stars!`);
-        setTimeout(() => {
-          setKokoState('star', `You earned a shiny star! (${state.stars} Total Stars)`);
-        }, 1200);
-      }
-    }
-
-    function launchGame(id) {
-      const game = GAMES_CATALOG.find(g => g.id === id);
+    function launchGame(gameId) {
+      const game = GAMES.find(g => g.id === gameId);
       if (!game) return;
-
       if (!state.isFullEdition && !game.free) {
-        setKokoState('wrong', `This game is in the Full Edition! Unlock all 23 games to play.`);
-        openEditionModal();
+        document.getElementById('upgradeModal').style.display = 'flex';
         return;
       }
 
-      currentGameId = id;
-      switchTab('stage');
-      setKokoState('start', `Playing: ${game.title} (${state.difficulty.toUpperCase()})`);
-      document.getElementById('stageTitle').textContent = `${game.icon} ${game.title}`;
-      const reward = state.difficulty === 'level1' ? 2 : (state.difficulty === 'level2' ? 3 : 5);
-      document.getElementById('stageSub').textContent = `Difficulty: ${state.difficulty.toUpperCase()} • Reward: +${reward} Stars`;
+      currentGameId = gameId;
+      roundStars = 0;
+      document.getElementById('stageRoundStars').textContent = '0';
+      document.getElementById('stageGameTitle').textContent = `${game.emoji} ${game.title}`;
+      document.getElementById('gamesHubView').style.display = 'none';
+      document.getElementById('achievementWallView').style.display = 'none';
+      document.getElementById('activeGameStage').style.display = 'block';
 
-      const stage = document.getElementById('stageBody');
-      if (id === 1) renderMemoryGame(stage, reward);
-      else if (id === 2) renderOddOneOutGame(stage, reward);
-      else if (id === 3) renderShadowMatchGame(stage, reward);
-      else if (id === 4) renderFindDifferenceGame(stage, reward);
-      else if (id === 5) renderSequenceGame(stage, reward);
-      else if (id === 6) renderJigsawPuzzleGame(stage, reward);
-      else if (id === 7) renderPuzzleExplorerGame(stage, reward);
-      else if (id === 8) renderMazeGame(stage, reward, false);
-      else if (id === 9) renderMazeGame(stage, reward, true);
-      else if (id === 10) renderHiddenObjectsGame(stage, reward);
-      else if (id === 11) renderConnectDotsGame(stage, reward);
-      else if (id === 12) renderMathGame(stage, reward);
-      else if (id === 13) renderAlphabetGame(stage, reward);
-      else if (id === 14) renderCountLearnGame(stage, reward);
-      else if (id === 15) renderNumberHuntGame(stage, reward);
-      else if (id === 16) renderPictureWordGame(stage, reward);
-      else if (id === 17) renderPatternChallengeGame(stage, reward);
-      else if (id === 18) renderBalloonPopGame(stage, reward);
-      else if (id === 19) renderHealthyFoodGame(stage, reward);
-      else if (id === 20) renderMagicColoringGame(stage, reward);
-      else if (id === 21) renderShapeBuilderGame(stage, reward);
-      else if (id === 22) renderSortingAdventureGame(stage, reward);
-      else if (id === 23) renderStarCelebrationGame(stage, reward);
+      setKokoState('start', 'Ready for a fun challenge?', true);
+      renderGameRound(gameId);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // --- MODULE: ROCKET MATH BLAST (3 DIFFICULTY LEVELS) ---
-    function renderMathGame(container, reward) {
-      const max = state.difficulty === 'level1' ? 6 : (state.difficulty === 'level2' ? 15 : 30);
-      const a = Math.floor(Math.random() * max) + 1;
-      const b = Math.floor(Math.random() * max) + 1;
-      const ans = a + b;
-      const choices = new Set([ans]);
-      while (choices.size < 3) {
-        const fake = Math.max(1, ans + (Math.floor(Math.random() * 7) - 3));
-        choices.add(fake);
-      }
-      const shuffled = [...choices].sort(() => Math.random() - 0.5);
+    function exitGameToHub() {
+      currentGameId = null;
+      showMainView('games');
+      setKokoState('choose', "Let's play something else!", false);
+    }
 
-      container.innerHTML = `
-        <div style="font-size:3.2rem; margin-bottom:8px;">🚀</div>
-        <h3 style="font-size:1.8rem; margin-bottom:6px;">${a} + ${b} = ?</h3>
-        <p style="color:var(--muted); font-weight:700;">Tap the right fuel number to blast off!</p>
-        <div class="choices-row">
-          ${shuffled.map(num => `<button class="choice-tile" onclick="checkMath(${num}, ${ans}, ${reward})">${num}</button>`).join('')}
+    function awardStar(nextFn) {
+      state.stars += 1;
+      roundStars += 1;
+      if (currentGameId) state.completedGames[currentGameId] = (state.completedGames[currentGameId] || 0) + 1;
+      saveState();
+      syncHud();
+      document.getElementById('stageRoundStars').textContent = roundStars;
+      setKokoState('correct', 'Fantastic! You got it!', true);
+
+      setTimeout(() => {
+        if (roundStars > 0 && roundStars % 3 === 0) {
+          setKokoState('finish', 'Amazing! You did it! You earned a shiny star!', true);
+        } else {
+          setKokoState('star', 'You earned a shiny star!', false);
+        }
+        if (typeof nextFn === 'function') nextFn();
+      }, 1150);
+    }
+
+    function handleWrongAttempt(btn) {
+      if (btn) {
+        btn.classList.add('wrong-flash');
+        setTimeout(() => btn.classList.remove('wrong-flash'), 500);
+      }
+      setKokoState('wrong', "Almost! Let's try again!", true);
+    }
+
+    function randPick(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function shuffle(arr) {
+      return [...arr].sort(() => Math.random() - 0.5);
+    }
+
+    function renderQuizRound(box, promptText, visualHtml, options, correctVal, onNext) {
+      box.innerHTML = `
+        <div class="prompt-big">${promptText}</div>
+        ${visualHtml ? `<div class="visual-items">${visualHtml}</div>` : ''}
+        <div class="options-row">
+          ${shuffle(options).map(opt => `
+            <button class="opt-btn" data-val="${opt}">${opt}</button>
+          `).join('')}
         </div>
       `;
-    }
-
-    function checkMath(picked, ans, reward) {
-      if (picked === ans) {
-        awardStars(reward, false);
-        renderMathGame(document.getElementById('stageBody'), reward);
-      } else {
-        setKokoState('wrong');
-      }
-    }
-
-    // --- MODULE 2: ALPHABET WORD BUILDER ---
-    function renderAlphabetGame(container, reward) {
-      const words = [
-        { emoji: '🐱', word: '_AT', missing: 'C', opts: ['C', 'B', 'M'] },
-        { emoji: '🐶', word: '_OG', missing: 'D', opts: ['F', 'D', 'P'] },
-        { emoji: '☀️', word: '_UN', missing: 'S', opts: ['R', 'T', 'S'] },
-        { emoji: '🦊', word: '_OX', missing: 'F', opts: ['F', 'B', 'L'] },
-        { emoji: '🐝', word: '_EE', missing: 'B', opts: ['K', 'B', 'W'] }
-      ];
-      const item = words[Math.floor(Math.random() * words.length)];
-      const shuffled = [...item.opts].sort(() => Math.random() - 0.5);
-
-      container.innerHTML = `
-        <div style="font-size:4rem; margin-bottom:6px;">${item.emoji}</div>
-        <h3 style="font-size:2.2rem; letter-spacing:6px; margin-bottom:6px;">${item.word}</h3>
-        <p style="color:var(--muted); font-weight:700;">Which letter completes this word?</p>
-        <div class="choices-row">
-          ${shuffled.map(ch => `<button class="choice-tile" onclick="checkWord('${ch}', '${item.missing}', ${reward})">${ch}</button>`).join('')}
-        </div>
-      `;
-    }
-
-    function checkWord(picked, missing, reward) {
-      if (picked === missing) {
-        awardStars(reward, false);
-        renderAlphabetGame(document.getElementById('stageBody'), reward);
-      } else {
-        setKokoState('wrong');
-      }
-    }
-
-    // --- MODULE 3: ANIMAL MEMORY MATCH ---
-    function renderMemoryGame(container, reward) {
-      const icons = ['🦊', '🦁', '🐼', '🐸'];
-      const deck = [...icons, ...icons].sort(() => Math.random() - 0.5);
-      let flipped = [];
-      let matched = 0;
-
-      container.innerHTML = `
-        <p style="font-weight:800; color:var(--muted); margin-bottom:8px;">Match all 4 animal pairs!</p>
-        <div class="memory-grid" id="memGrid"></div>
-      `;
-      const grid = document.getElementById('memGrid');
-
-      deck.forEach((icon) => {
-        const card = document.createElement('div');
-        card.className = 'mem-card';
-        card.textContent = '?';
-        card.onclick = () => {
-          if (card.classList.contains('open') || flipped.length === 2) return;
-          card.classList.add('open');
-          card.textContent = icon;
-          flipped.push({ card, icon });
-
-          if (flipped.length === 2) {
-            if (flipped[0].icon === flipped[1].icon) {
-              matched++;
-              flipped = [];
-              if (matched === icons.length) {
-                awardStars(reward, true);
-                setTimeout(() => renderMemoryGame(container, reward), 1300);
-              } else {
-                setKokoState('correct');
-              }
-            } else {
-              setKokoState('wrong');
-              setTimeout(() => {
-                flipped.forEach(f => { f.card.classList.remove('open'); f.card.textContent = '?'; });
-                flipped = [];
-              }, 650);
-            }
+      box.querySelectorAll('.opt-btn').forEach(btn => {
+        btn.onclick = () => {
+          if (String(btn.dataset.val) === String(correctVal)) {
+            btn.classList.add('correct-flash');
+            awardStar(onNext);
+          } else {
+            handleWrongAttempt(btn);
           }
         };
-        grid.appendChild(card);
       });
     }
 
-    // --- MODULE 4: ODD ONE OUT LOGIC ---
-    function renderOddOneOutGame(container, reward) {
-      const sets = [
-        { items: ['🍎', '🍌', '🍇', '🚗'], odd: '🚗', clue: 'Three are yummy fruits — tap the odd one!' },
-        { items: ['🐶', '🐱', '🐰', '🍕'], odd: '🍕', clue: 'Three are cute pets — tap the odd one!' },
-        { items: ['⚽', '🏀', '🎾', '📚'], odd: '📚', clue: 'Three are sports balls — tap the odd one!' },
-        { items: ['☀️', '🌙', '⭐', '👟'], odd: '👟', clue: 'Three shine in the sky — tap the odd one!' }
-      ];
-      const pick = sets[Math.floor(Math.random() * sets.length)];
-      const shuffled = [...pick.items].sort(() => Math.random() - 0.5);
+    function renderGameRound(id) {
+      const box = document.getElementById('stageCanvasBox');
+      const isHard = state.difficulty === 'advanced';
+      const isMed = state.difficulty === 'level2';
 
-      container.innerHTML = `
-        <h3 style="font-size:1.35rem; margin-bottom:6px;">${pick.clue}</h3>
-        <div class="choices-row">
-          ${shuffled.map(em => `<button class="choice-tile" style="font-size:2.4rem;" onclick="checkOdd('${em}', '${pick.odd}', ${reward})">${em}</button>`).join('')}
-        </div>
-      `;
-    }
-
-    function checkOdd(picked, odd, reward) {
-      if (picked === odd) {
-        awardStars(reward, false);
-        renderOddOneOutGame(document.getElementById('stageBody'), reward);
-      } else {
-        setKokoState('wrong');
-      }
-    }
-
-    // --- MODULE: MATCH THE SHADOW ---
-    function renderShadowMatchGame(container, reward) {
-      const items = [
-        { emoji: '🐘', label: 'Elephant', opts: ['🐘', '🦒', '🐢'] },
-        { emoji: '🚀', label: 'Rocket', opts: ['🚀', '🚗', '⛵'] },
-        { emoji: '🦖', label: 'Dinosaur', opts: ['🦖', '🐧', '🐙'] },
-        { emoji: '🦋', label: 'Butterfly', opts: ['🦋', '🐝', '🐞'] }
-      ];
-      const pick = items[Math.floor(Math.random() * items.length)];
-      const shuffled = [...pick.opts].sort(() => Math.random() - 0.5);
-
-      container.innerHTML = `
-        <p style="color:var(--muted); font-weight:800; margin-bottom:8px;">Who belongs to this shadow?</p>
-        <div style="font-size:4.5rem; filter:brightness(0); opacity:0.82; margin:8px 0 14px;">${pick.emoji}</div>
-        <div class="choices-row">
-          ${shuffled.map(em => `<button class="choice-tile" style="font-size:2.4rem;" onclick="checkSimpleMatch('${em}', '${pick.emoji}', ${reward}, renderShadowMatchGame)">${em}</button>`).join('')}
-        </div>
-      `;
-    }
-
-    // --- MODULE: FIND THE DIFFERENCE ---
-    function renderFindDifferenceGame(container, reward) {
-      const scenes = [
-        { base: ['🌲', '🦊', '🍄', '☀️'], changed: ['🌲', '🦊', '🌺', '☀️'], diff: '🌺', hint: 'Spot the ONE item that changed in Scene B!' },
-        { base: ['🐠', '🐙', '🐚', '🌊'], changed: ['🐠', '🐳', '🐚', '🌊'], diff: '🐳', hint: 'Tap the new sea friend in Scene B!' },
-        { base: ['🍎', '🍌', '🍓', '🍇'], changed: ['🍎', '🍌', '🍉', '🍇'], diff: '🍉', hint: 'Which fruit is different in Scene B?' }
-      ];
-      const s = scenes[Math.floor(Math.random() * scenes.length)];
-      container.innerHTML = `
-        <p style="font-weight:800; color:var(--muted); margin-bottom:10px;">${s.hint}</p>
-        <div style="background:#f1f5f9; padding:12px 18px; border-radius:16px; margin-bottom:14px;">
-          <div style="font-size:0.78rem; font-weight:900; color:#64748b; margin-bottom:4px;">SCENE A (ORIGINAL)</div>
-          <div style="font-size:2.3rem; letter-spacing:10px;">${s.base.join(' ')}</div>
-        </div>
-        <div style="font-size:0.82rem; font-weight:900; color:#ea580c; margin-bottom:4px;">SCENE B (TAP THE DIFFERENCE)</div>
-        <div class="choices-row">
-          ${s.changed.map(em => `<button class="choice-tile" style="font-size:2.3rem;" onclick="checkSimpleMatch('${em}', '${s.diff}', ${reward}, renderFindDifferenceGame)">${em}</button>`).join('')}
-        </div>
-      `;
-    }
-
-    // --- MODULE: FOLLOW THE SEQUENCE ---
-    function renderSequenceGame(container, reward) {
-      const patterns = [
-        { seq: ['🔴', '🔵', '🔴', '🔵', '❓'], ans: '🔴', opts: ['🔴', '🟢', '🟡'] },
-        { seq: ['⭐', '🌙', '⭐', '🌙', '❓'], ans: '⭐', opts: ['⭐', '☀️', '☁️'] },
-        { seq: ['🐶', '🐱', '🐰', '🐶', '🐱', '❓'], ans: '🐰', opts: ['🐰', '🐻', '🐸'] }
-      ];
-      const p = patterns[Math.floor(Math.random() * patterns.length)];
-      const shuffled = [...p.opts].sort(() => Math.random() - 0.5);
-      container.innerHTML = `
-        <h3 style="font-size:1.3rem; margin-bottom:10px;">Follow Koko’s pattern — what comes next?</h3>
-        <div style="font-size:2.4rem; background:#fff7ed; border:2px solid #fed7aa; padding:14px 20px; border-radius:18px; letter-spacing:6px;">
-          ${p.seq.join(' ')}
-        </div>
-        <div class="choices-row">
-          ${shuffled.map(em => `<button class="choice-tile" style="font-size:2.2rem;" onclick="checkSimpleMatch('${em}', '${p.ans}', ${reward}, renderSequenceGame)">${em}</button>`).join('')}
-        </div>
-      `;
-    }
-
-    // --- MODULE: COUNT & LEARN ---
-    function renderCountLearnGame(container, reward) {
-      const icons = ['🍓', '⭐', '🎈', '🦋', '🍎'];
-      const icon = icons[Math.floor(Math.random() * icons.length)];
-      const maxCount = state.difficulty === 'level1' ? 6 : (state.difficulty === 'level2' ? 10 : 14);
-      const count = Math.floor(Math.random() * maxCount) + 2;
-      const opts = new Set([count]);
-      while (opts.size < 3) {
-        opts.add(Math.max(1, count + (Math.floor(Math.random() * 5) - 2)));
-      }
-      const shuffled = [...opts].sort(() => Math.random() - 0.5);
-
-      container.innerHTML = `
-        <h3 style="font-size:1.35rem; margin-bottom:10px;">How many ${icon} do you see?</h3>
-        <div style="font-size:2.5rem; max-width:360px; line-height:1.4; background:#f8fafc; padding:16px; border-radius:18px; border:2px solid #e2e8f0;">
-          ${Array(count).fill(icon).join(' ')}
-        </div>
-        <div class="choices-row">
-          ${shuffled.map(n => `<button class="choice-tile" onclick="checkSimpleMatch(${n}, ${count}, ${reward}, renderCountLearnGame)">${n}</button>`).join('')}
-        </div>
-      `;
-    }
-
-    // --- MODULE: COLOR BALLOON POP ---
-    function renderBalloonPopGame(container, reward) {
-      const colors = [
-        { name: 'RED', emoji: '🔴' },
-        { name: 'BLUE', emoji: '🔵' },
-        { name: 'GREEN', emoji: '🟢' },
-        { name: 'YELLOW', emoji: '🟡' }
-      ];
-      const target = colors[Math.floor(Math.random() * colors.length)];
-      const shuffled = [...colors].sort(() => Math.random() - 0.5);
-      container.innerHTML = `
-        <h3 style="font-size:1.4rem; margin-bottom:6px;">Pop the <span style="color:#ea580c;">${target.name}</span> balloon!</h3>
-        <div class="choices-row">
-          ${shuffled.map(c => `<button class="choice-tile" style="font-size:2.6rem;" onclick="checkSimpleMatch('${c.emoji}', '${target.emoji}', ${reward}, renderBalloonPopGame)">${c.emoji}</button>`).join('')}
-        </div>
-      `;
-    }
-
-    // --- MODULE: HEALTHY FOOD SORT ---
-    function renderHealthyFoodGame(container, reward) {
-      const rounds = [
-        { opts: ['🥦', '🍩', '🍟'], healthy: '🥦' },
-        { opts: ['🍎', '🍭', '🧁'], healthy: '🍎' },
-        { opts: ['🥕', '🥤', '🍬'], healthy: '🥕' },
-        { opts: ['🍌', '🍪', '🍰'], healthy: '🍌' }
-      ];
-      const r = rounds[Math.floor(Math.random() * rounds.length)];
-      const shuffled = [...r.opts].sort(() => Math.random() - 0.5);
-      container.innerHTML = `
-        <h3 style="font-size:1.35rem; margin-bottom:6px;">Tap the healthy food for Koko’s lunchbox! 🥗</h3>
-        <div class="choices-row">
-          ${shuffled.map(em => `<button class="choice-tile" style="font-size:2.5rem;" onclick="checkSimpleMatch('${em}', '${r.healthy}', ${reward}, renderHealthyFoodGame)">${em}</button>`).join('')}
-        </div>
-      `;
-    }
-
-    function checkSimpleMatch(picked, answer, reward, nextFn) {
-      if (picked === answer) {
-        awardStars(reward, false);
-        nextFn(document.getElementById('stageBody'), reward);
-      } else {
-        setKokoState('wrong');
-      }
-    }
-
-    // =========================================================
-    // PHASE 3 MODULES (COMPLETING ALL 23 GAMES)
-    // =========================================================
-
-    // --- #06 JIGSAW PUZZLE ---
-    function renderJigsawPuzzleGame(container, reward) {
-      const puzzles = [
-        { title: 'Jungle Friends', pieces: ['🦁', '🦒', '🐘', '🐒'] },
-        { title: 'Space Mission', pieces: ['🚀', '🪐', '👨‍🚀', '⭐'] },
-        { title: 'Ocean Wonders', pieces: ['🐳', '🐙', '🐠', '🦀'] }
-      ];
-      const puz = puzzles[Math.floor(Math.random() * puzzles.length)];
-      let step = 0;
-      const tray = [...puz.pieces].sort(() => Math.random() - 0.5);
-
-      function draw() {
-        container.innerHTML = `
-          <h3 style="font-size:1.3rem; margin-bottom:4px;">Assemble "${puz.title}" in order (1 → 4)!</h3>
-          <div class="jigsaw-slots">
-            ${puz.pieces.map((em, idx) => `
-              <div class="jigsaw-slot">
-                ${idx < step ? em : `<span style="font-size:1rem; color:#d97706;">#${idx + 1} (${em})</span>`}
-              </div>
-            `).join('')}
+      // 1. MATCH THE PAIR (Memory)
+      if (id === 'match-pair') {
+        const pool = ['🐶', '🐱', '🦊', '🐼', '🐸', '🦁'];
+        const deck = shuffle([...pool, ...pool]);
+        let flipped = [];
+        let matchedCount = 0;
+        box.innerHTML = `
+          <div class="prompt-big">Find all 6 matching animal pairs!</div>
+          <div class="mem-grid">
+            ${deck.map((emo, idx) => `<div class="mem-tile" data-idx="${idx}" data-emo="${emo}">❓</div>`).join('')}
           </div>
-          <div class="choices-row" id="jigTray"></div>
         `;
-        const trayEl = document.getElementById('jigTray');
-        tray.forEach(em => {
-          const btn = document.createElement('button');
-          btn.className = 'choice-tile';
-          btn.style.fontSize = '2.2rem';
-          btn.textContent = em;
-          btn.onclick = () => {
-            if (em === puz.pieces[step]) {
-              step++;
-              if (step === puz.pieces.length) {
-                awardStars(reward, true);
-                setTimeout(() => renderJigsawPuzzleGame(container, reward), 1200);
+        box.querySelectorAll('.mem-tile').forEach(tile => {
+          tile.onclick = () => {
+            if (flipped.length === 2 || tile.classList.contains('revealed') || tile.classList.contains('matched')) return;
+            tile.classList.add('revealed');
+            tile.textContent = tile.dataset.emo;
+            flipped.push(tile);
+            if (flipped.length === 2) {
+              const [a, b] = flipped;
+              if (a.dataset.emo === b.dataset.emo) {
+                a.classList.add('matched');
+                b.classList.add('matched');
+                flipped = [];
+                matchedCount += 2;
+                if (matchedCount === deck.length) {
+                  awardStar(() => renderGameRound('match-pair'));
+                } else {
+                  setKokoState('correct', 'Fantastic! You got a match!', true);
+                }
               } else {
-                setKokoState('correct');
-                draw();
+                handleWrongAttempt();
+                setTimeout(() => {
+                  a.classList.remove('revealed'); a.textContent = '❓';
+                  b.classList.remove('revealed'); b.textContent = '❓';
+                  flipped = [];
+                }, 750);
               }
-            } else {
-              setKokoState('wrong');
             }
           };
-          trayEl.appendChild(btn);
         });
+        return;
       }
-      draw();
-    }
 
-    // --- #07 PUZZLE EXPLORER (TREASURE RIDDLES) ---
-    function renderPuzzleExplorerGame(container, reward) {
-      const riddles = [
-        { q: 'I have wings, feathers, and lay eggs in a nest. Who am I?', ans: '🐦', opts: ['🐦', '🐟', '🐢'] },
-        { q: 'I am cold, sweet, and melt in the sunny summer! What am I?', ans: '🍦', opts: ['🍦', '🥦', '🔑'] },
-        { q: 'I shine bright in the daytime sky and keep Earth warm!', ans: '☀️', opts: ['☀️', '🌙', '❄️'] }
-      ];
-      const r = riddles[Math.floor(Math.random() * riddles.length)];
-      const shuffled = [...r.opts].sort(() => Math.random() - 0.5);
-      container.innerHTML = `
-        <div style="font-size:3rem; margin-bottom:6px;">🗝️</div>
-        <h3 style="max-width:460px; font-size:1.25rem; margin-bottom:8px;">"${r.q}"</h3>
-        <div class="choices-row">
-          ${shuffled.map(em => `<button class="choice-tile" style="font-size:2.4rem;" onclick="checkSimpleMatch('${em}', '${r.ans}', ${reward}, renderPuzzleExplorerGame)">${em}</button>`).join('')}
-        </div>
-      `;
-    }
+      // 2. ODD ONE OUT
+      if (id === 'odd-one-out') {
+        const sets = [
+          { items: ['🍎', '🍌', '🍇', '🚗'], odd: '🚗', q: 'Which one is NOT a fruit?' },
+          { items: ['🐶', '🐱', '🐰', '🍕'], odd: '🍕', q: 'Which one is NOT an animal?' },
+          { items: ['☀️', '🌙', '⭐', '👟'], odd: '👟', q: 'Which one is NOT in the sky?' },
+          { items: ['🐟', '🐙', '🐳', '🌲'], odd: '🌲', q: 'Which one does NOT live in the ocean?' }
+        ];
+        const s = randPick(sets);
+        renderQuizRound(box, s.q, '', s.items, s.odd, () => renderGameRound(id));
+        return;
+      }
 
-    // --- #08 MAZE ADVENTURE & #09 KOKO'S MAZE QUEST ---
-    function renderMazeGame(container, reward, withAcorns) {
-      // 5x5 grid: 0=path, 1=wall, 2=acorn
-      const maps = [
-        [
-          [0, 0, 1, 0, 0],
-          [1, 0, 1, 2, 1],
-          [0, 0, 0, 0, 0],
-          [0, 1, 1, 1, 0],
-          [2, 0, 0, 0, 0]
-        ],
-        [
-          [0, 1, 0, 2, 0],
-          [0, 1, 0, 1, 0],
-          [0, 0, 0, 1, 0],
-          [1, 1, 2, 0, 0],
-          [0, 0, 0, 1, 0]
-        ]
-      ];
-      const grid = maps[Math.floor(Math.random() * maps.length)].map(row => [...row]);
-      let pos = { r: 0, c: 0 };
-      const goal = { r: 4, c: 4 };
-      let acorns = 0;
+      // 3. MATCH THE SHADOW
+      if (id === 'match-shadow') {
+        const items = [
+          { pic: '🐘', word: 'Elephant', opts: ['Elephant', 'Giraffe', 'Penguin'] },
+          { pic: '🦖', word: 'Dinosaur', opts: ['Dinosaur', 'Rabbit', 'Turtle'] },
+          { pic: '🦋', word: 'Butterfly', opts: ['Butterfly', 'Dolphin', 'Bear'] },
+          { pic: '🚀', word: 'Rocket', opts: ['Rocket', 'Bicycle', 'Boat'] }
+        ];
+        const item = randPick(items);
+        renderQuizRound(
+          box,
+          'Whose dark shadow is this?',
+          `<span style="filter: brightness(0); display:inline-block;">${item.pic}</span>`,
+          item.opts,
+          item.word,
+          () => renderGameRound(id)
+        );
+        return;
+      }
 
-      function renderGrid() {
-        let cellsHtml = '';
-        for (let r = 0; r < 5; r++) {
-          for (let c = 0; c < 5; c++) {
-            const isKoko = pos.r === r && pos.c === c;
-            const isGoal = goal.r === r && goal.c === c;
-            const val = grid[r][c];
-            let content = '';
-            if (isKoko) content = '🦊';
-            else if (isGoal) content = '⭐';
-            else if (val === 1) content = '🌲';
-            else if (withAcorns && val === 2) content = '🌰';
-            cellsHtml += `<div class="maze-cell ${val === 1 ? 'wall' : ''}">${content}</div>`;
-          }
-        }
-        container.innerHTML = `
-          <p style="font-weight:800; color:var(--muted);">
-            ${withAcorns ? `Collect acorns 🌰 (${acorns}) & reach the Golden Star ⭐!` : 'Guide Koko 🦊 to the Golden Star ⭐!'}
-          </p>
-          <div class="maze-grid">${cellsHtml}</div>
-          <div class="maze-dpad">
-            <div></div>
-            <button class="dpad-btn" onclick="window._moveMaze(-1, 0)">⬆️</button>
-            <div></div>
-            <button class="dpad-btn" onclick="window._moveMaze(0, -1)">⬅️</button>
-            <button class="dpad-btn" onclick="window._moveMaze(1, 0)">⬇️</button>
-            <button class="dpad-btn" onclick="window._moveMaze(0, 1)">➡️</button>
+      // 4. FIND THE DIFFERENCE
+      if (id === 'find-diff') {
+        const boards = [
+          { base: ['🌸','🌸','🌸','🌻','🌸','🌸'], diff: '🌻', q: 'Tap the flower that is different!' },
+          { base: ['🦊','🦊','🐻','🦊','🦊','🦊'], diff: '🐻', q: 'Find the bear hiding among the foxes!' },
+          { base: ['⭐','⭐','⭐','⭐','🌙','⭐'], diff: '🌙', q: 'Tap the moon hiding among the stars!' }
+        ];
+        const b = randPick(boards);
+        box.innerHTML = `
+          <div class="prompt-big">${b.q}</div>
+          <div class="options-row" style="max-width:320px;">
+            ${shuffle(b.base).map(emo => `<button class="opt-btn" style="font-size:2rem;" data-v="${emo}">${emo}</button>`).join('')}
           </div>
         `;
+        box.querySelectorAll('.opt-btn').forEach(btn => {
+          btn.onclick = () => btn.dataset.v === b.diff ? awardStar(() => renderGameRound(id)) : handleWrongAttempt(btn);
+        });
+        return;
       }
 
-      window._moveMaze = (dr, dc) => {
-        const nr = pos.r + dr;
-        const nc = pos.c + dc;
-        if (nr < 0 || nr > 4 || nc < 0 || nc > 4 || grid[nr][nc] === 1) {
-          setKokoState('wrong');
-          return;
-        }
-        pos = { r: nr, c: nc };
-        if (withAcorns && grid[nr][nc] === 2) {
-          grid[nr][nc] = 0;
-          acorns++;
-          setKokoState('correct', `Yummy acorn! (+1 Acorn)`);
-        }
-        if (nr === goal.r && nc === goal.c) {
-          awardStars(reward + acorns, true);
-          setTimeout(() => renderMazeGame(container, reward, withAcorns), 1200);
-          return;
-        }
-        renderGrid();
-      };
-      renderGrid();
-    }
+      // 5. FOLLOW THE SEQUENCE
+      if (id === 'sequence') {
+        const colors = ['🔴', '🟢', '🔵', '🟡'];
+        const len = isHard ? 4 : (isMed ? 3 : 2);
+        const seq = Array.from({ length: len }, () => randPick(colors));
+        let userStep = 0;
+        box.innerHTML = `
+          <div class="prompt-big">Memorize Koko's sequence, then tap it!</div>
+          <div class="visual-items" id="seqBanner">${seq.join(' ')}</div>
+          <div class="options-row" id="seqButtons" style="opacity:0.4; pointer-events:none;">
+            ${colors.map(c => `<button class="opt-btn" data-c="${c}">${c}</button>`).join('')}
+          </div>
+        `;
+        setTimeout(() => {
+          const banner = document.getElementById('seqBanner');
+          const btns = document.getElementById('seqButtons');
+          if (!banner) return;
+          banner.textContent = '❓ '.repeat(len).trim();
+          btns.style.opacity = '1';
+          btns.style.pointerEvents = 'auto';
+          btns.querySelectorAll('.opt-btn').forEach(btn => {
+            btn.onclick = () => {
+              if (btn.dataset.c === seq[userStep]) {
+                userStep++;
+                banner.textContent = seq.slice(0, userStep).join(' ') + ' ' + '❓ '.repeat(len - userStep);
+                if (userStep === len) awardStar(() => renderGameRound(id));
+              } else {
+                handleWrongAttempt(btn);
+                userStep = 0;
+              }
+            };
+          });
+        }, 1600);
+        return;
+      }
 
-    // --- #10 HIDDEN OBJECTS HUNT ---
-    function renderHiddenObjectsGame(container, reward) {
-      const scenes = [
-        { target: '🔑', name: 'Golden Key', board: ['🌲', '🍄', '🐿️', '🔑', '🌸', '🪨', '🦋', '🍂'] },
-        { target: '💎', name: 'Blue Diamond', board: ['🐠', '🦀', '🐚', '🌊', '🐙', '💎', '⚓', '🐡'] },
-        { target: '👑', name: 'Royal Crown', board: ['🏰', '🐉', '🛡️', '⚔️', '🦄', '👑', '🌟', '🎪'] }
-      ];
-      const s = scenes[Math.floor(Math.random() * scenes.length)];
-      const shuffled = [...s.board].sort(() => Math.random() - 0.5);
-      container.innerHTML = `
-        <h3 style="font-size:1.35rem; margin-bottom:8px;">Find Koko’s hidden <span style="color:#ea580c;">${s.name}</span>!</h3>
-        <div class="choices-row" style="max-width:440px;">
-          ${shuffled.map(em => `<button class="choice-tile" style="font-size:2.2rem;" onclick="checkSimpleMatch('${em}', '${s.target}', ${reward}, renderHiddenObjectsGame)">${em}</button>`).join('')}
-        </div>
-      `;
-    }
+      // 6. JIGSAW PUZZLE & 7. PUZZLE EXPLORER
+      if (id === 'jigsaw' || id === 'puzzle-exp') {
+        const riddles = [
+          { q: 'I have a trunk and big floppy ears. Who am I?', a: '🐘', opts: ['🐘', '🦁', '🐸'] },
+          { q: 'I shine bright in the daytime sky. What am I?', a: '☀️', opts: ['☀️', '🌙', '❄️'] },
+          { q: 'Bees make sweet golden honey inside me!', a: '🍯', opts: ['🍯', '🍕', '🍉'] }
+        ];
+        const r = randPick(riddles);
+        renderQuizRound(box, r.q, '🧩', r.opts, r.a, () => renderGameRound(id));
+        return;
+      }
 
-    // --- #11 CONNECT THE DOTS (1 -> 5) ---
-    function renderConnectDotsGame(container, reward) {
-      const surprises = [
-        { icon: '🚀', name: 'Space Rocket' },
-        { icon: '🦄', name: 'Magical Unicorn' },
-        { icon: '🦖', name: 'Friendly Dino' }
-      ];
-      const sur = surprises[Math.floor(Math.random() * surprises.length)];
-      let nextNum = 1;
-      const nums = [1, 2, 3, 4, 5].sort(() => Math.random() - 0.5);
+      // 8. MAZE ADVENTURE & 9. KOKO'S MAZE QUEST
+      if (id === 'maze-adv' || id === 'koko-quest') {
+        let pos = 0;
+        const walls = [1, 6, 8, 11, 13, 17, 18];
+        const goal = 24;
+        const drawMaze = () => {
+          let cells = '';
+          for (let i = 0; i < 25; i++) {
+            const isWall = walls.includes(i);
+            let content = '';
+            if (i === pos) content = '🦊';
+            else if (i === goal) content = id === 'koko-quest' ? '🏡' : '⭐';
+            else if (isWall) content = '🌲';
+            cells += `<div class="maze-cell ${isWall ? 'wall' : ''}">${content}</div>`;
+          }
+          box.innerHTML = `
+            <div class="prompt-big">Guide Koko to the ${id === 'koko-quest' ? 'Treehouse 🏡' : 'Golden Star ⭐'}!</div>
+            <div class="maze-grid">${cells}</div>
+            <div class="options-row">
+              <button class="opt-btn" onclick="moveKokoMaze(-5)">⬆️</button>
+              <button class="opt-btn" onclick="moveKokoMaze(-1)">⬅️</button>
+              <button class="opt-btn" onclick="moveKokoMaze(5)">⬇️</button>
+              <button class="opt-btn" onclick="moveKokoMaze(1)">➡️</button>
+            </div>
+          `;
+        };
+        window.moveKokoMaze = (delta) => {
+          const next = pos + delta;
+          if (next < 0 || next >= 25) return;
+          if (delta === 1 && pos % 5 === 4) return;
+          if (delta === -1 && pos % 5 === 0) return;
+          if (walls.includes(next)) {
+            handleWrongAttempt();
+            return;
+          }
+          pos = next;
+          drawMaze();
+          if (pos === goal) awardStar(() => renderGameRound(id));
+        };
+        drawMaze();
+        return;
+      }
 
-      function renderDots() {
-        container.innerHTML = `
-          <h3 style="font-size:1.3rem; margin-bottom:6px;">Tap the numbers in order: 1 → 2 → 3 → 4 → 5!</h3>
-          <p style="font-weight:800; color:#ea580c; margin-bottom:8px;">Next Number: #${nextNum}</p>
-          <div class="choices-row">
-            ${nums.map(n => `
-              <button class="choice-tile" style="${n < nextNum ? 'background:#dcfce7; border-color:#10b981; opacity:0.6;' : ''}" onclick="window._tapDot(${n})">
-                ${n < nextNum ? '✅' : n}
-              </button>
+      // 10. HIDDEN OBJECTS HUNT
+      if (id === 'hidden-obj') {
+        const scenes = [
+          { target: '👑', label: 'Golden Crown', grid: ['🌳','🍄','🌸','👑','🐿️','🪨','🌻','🍀'] },
+          { target: '🔑', label: 'Magic Key', grid: ['📚','🧸','🔑','🎨','⚽','🖍️','🧩','🎈'] }
+        ];
+        const sc = randPick(scenes);
+        renderQuizRound(box, `Find the hidden ${sc.label} (${sc.target})!`, '', sc.grid, sc.target, () => renderGameRound(id));
+        return;
+      }
+
+      // 11. CONNECT THE DOTS (1 to 6)
+      if (id === 'connect-dots') {
+        let nextNum = 1;
+        const nums = shuffle([1, 2, 3, 4, 5, 6]);
+        box.innerHTML = `
+          <div class="prompt-big">Tap the numbers in order: 1 → 2 → 3 → 4 → 5 → 6!</div>
+          <div class="visual-items" id="dotProgress">Next: 1</div>
+          <div class="options-row">
+            ${nums.map(n => `<button class="opt-btn" data-n="${n}">${n}</button>`).join('')}
+          </div>
+        `;
+        box.querySelectorAll('.opt-btn').forEach(btn => {
+          btn.onclick = () => {
+            if (Number(btn.dataset.n) === nextNum) {
+              btn.classList.add('correct-flash');
+              btn.disabled = true;
+              nextNum++;
+              document.getElementById('dotProgress').textContent = nextNum <= 6 ? `Next: ${nextNum}` : '🌈 Rainbow Complete!';
+              if (nextNum > 6) awardStar(() => renderGameRound(id));
+            } else {
+              handleWrongAttempt(btn);
+            }
+          };
+        });
+        return;
+      }
+
+      // 12. ROCKET MATH BLAST
+      if (id === 'rocket-math') {
+        const max = isHard ? 10 : (isMed ? 7 : 5);
+        const a = Math.floor(Math.random() * max) + 1;
+        const b = Math.floor(Math.random() * max) + 1;
+        const ans = a + b;
+        const opts = Array.from(new Set([ans, ans + 1, Math.max(1, ans - 1), ans + 2])).slice(0, 3);
+        renderQuizRound(
+          box,
+          `Fuel the rocket! What is ${a} + ${b}?`,
+          `${'🍎'.repeat(a)} + ${'🍊'.repeat(b)}`,
+          opts,
+          ans,
+          () => renderGameRound(id)
+        );
+        return;
+      }
+
+      // 13. ALPHABET WORD BUILDER & 16. PICTURE WORD MATCH
+      if (id === 'alpha-word' || id === 'pic-word') {
+        const words = [
+          { pic: '🦁', word: 'LION', first: 'L', rest: '_ I O N', fakeLetters: ['M', 'B'], fakeWords: ['BEAR', 'FROG'] },
+          { pic: '🍎', word: 'APPLE', first: 'A', rest: '_ P P L E', fakeLetters: ['O', 'E'], fakeWords: ['GRAPE', 'LEMON'] },
+          { pic: '🚀', word: 'ROCKET', first: 'R', rest: '_ O C K E T', fakeLetters: ['S', 'T'], fakeWords: ['TRAIN', 'PLANE'] },
+          { pic: '🐢', word: 'TURTLE', first: 'T', rest: '_ U R T L E', fakeLetters: ['P', 'D'], fakeWords: ['WHALE', 'SNAKE'] }
+        ];
+        const w = randPick(words);
+        if (id === 'alpha-word') {
+          renderQuizRound(box, `Pick the missing letter for ${w.rest}`, w.pic, [w.first, ...w.fakeLetters], w.first, () => renderGameRound(id));
+        } else {
+          renderQuizRound(box, 'Match the picture to its English word!', w.pic, [w.word, ...w.fakeWords], w.word, () => renderGameRound(id));
+        }
+        return;
+      }
+
+      // 14. COUNT & LEARN
+      if (id === 'count-learn') {
+        const count = Math.floor(Math.random() * (isHard ? 9 : 6)) + 2;
+        const icon = randPick(['🍓', '⭐', '🦋', '🍪']);
+        const opts = Array.from(new Set([count, count + 1, Math.max(1, count - 1)]));
+        renderQuizRound(box, 'How many do you count?', icon.repeat(count), opts, count, () => renderGameRound(id));
+        return;
+      }
+
+      // 15. NUMBER HUNT
+      if (id === 'number-hunt') {
+        const target = Math.floor(Math.random() * 15) + 1;
+        const pool = Array.from(new Set([target, target + 2, target + 5, Math.max(1, target - 1), target + 8])).slice(0, 5);
+        renderQuizRound(box, `Tap the number ${target}!`, '🔎', pool, target, () => renderGameRound(id));
+        return;
+      }
+
+      // 17. PATTERN CHALLENGE
+      if (id === 'pattern-chal') {
+        const patterns = [
+          { seq: '🔴 🔵 🔴 🔵 ❓', ans: '🔴', opts: ['🔴', '🟢', '🟡'] },
+          { seq: '⭐ 🌙 ⭐ 🌙 ❓', ans: '⭐', opts: ['⭐', '☀️', '☁️'] },
+          { seq: '🍎 🍌 🍎 🍌 ❓', ans: '🍎', opts: ['🍎', '🍇', '🍉'] }
+        ];
+        const p = randPick(patterns);
+        renderQuizRound(box, 'What comes next in the pattern?', p.seq, p.opts, p.ans, () => renderGameRound(id));
+        return;
+      }
+
+      // 18. COLOR BALLOON POP
+      if (id === 'balloon-pop') {
+        const balloons = [
+          { color: 'Red', emo: '🎈' },
+          { color: 'Blue', emo: '🔵' },
+          { color: 'Yellow', emo: '🟡' },
+          { color: 'Green', emo: '🟢' }
+        ];
+        const target = randPick(balloons);
+        renderQuizRound(box, `Pop the ${target.color} balloon!`, '', balloons.map(b => b.emo), target.emo, () => renderGameRound(id));
+        return;
+      }
+
+      // 19. HEALTHY FOOD SORT
+      if (id === 'healthy-food') {
+        const rounds = [
+          { q: 'Tap the healthy fruit or vegetable for Koko!', good: '🥦', opts: ['🥦', '🍩', '🍭'] },
+          { q: 'Which snack gives Koko super energy?', good: '🍌', opts: ['🍌', '🍟', '🧁'] }
+        ];
+        const r = randPick(rounds);
+        renderQuizRound(box, r.q, '🦊🍽️', r.opts, r.good, () => renderGameRound(id));
+        return;
+      }
+
+      // 20. MAGIC COLORING PAD
+      if (id === 'magic-color') {
+        let activeColor = '#f97316';
+        const shapes = ['⭐', '❤️', '🦋', '🌸', '🚀', '🌈'];
+        box.innerHTML = `
+          <div class="prompt-big">Pick a magic color and tap shapes to paint!</div>
+          <div class="color-palette">
+            ${['#ef4444','#f97316','#eab308','#10b981','#3b82f6','#a855f7'].map((c, idx) => `
+              <div class="swatch ${idx===1?'active-swatch':''}" style="background:${c};" data-color="${c}"></div>
             `).join('')}
           </div>
+          <div class="options-row">
+            ${shapes.map(s => `<button class="opt-btn paint-tile" style="font-size:2.2rem;">${s}</button>`).join('')}
+          </div>
+          <button class="play-card-btn" style="max-width:220px; margin-top:18px;" onclick="awardStar(() => renderGameRound('magic-color'))">
+            ✨ Finish Artwork (+1 ⭐)
+          </button>
         `;
+        box.querySelectorAll('.swatch').forEach(sw => {
+          sw.onclick = () => {
+            box.querySelectorAll('.swatch').forEach(s => s.classList.remove('active-swatch'));
+            sw.classList.add('active-swatch');
+            activeColor = sw.dataset.color;
+          };
+        });
+        box.querySelectorAll('.paint-tile').forEach(pt => {
+          pt.onclick = () => {
+            pt.style.background = activeColor;
+            pt.style.borderColor = activeColor;
+          };
+        });
+        return;
       }
 
-      window._tapDot = (n) => {
-        if (n === nextNum) {
-          nextNum++;
-          if (nextNum > 5) {
-            container.innerHTML = `
-              <div style="font-size:5rem; animation:floatKoko 1s infinite;">${sur.icon}</div>
-              <h3 style="font-size:1.6rem; margin-top:8px;">You revealed a ${sur.name}!</h3>
-            `;
-            awardStars(reward, true);
-            setTimeout(() => renderConnectDotsGame(container, reward), 1500);
-          } else {
-            setKokoState('correct');
-            renderDots();
-          }
-        } else {
-          setKokoState('wrong');
-        }
-      };
-      renderDots();
-    }
+      // 21. SHAPE BUILDER
+      if (id === 'shape-builder') {
+        const shapes = [
+          { name: 'Triangle', emo: '🔺' },
+          { name: 'Circle', emo: '🟠' },
+          { name: 'Star', emo: '⭐' },
+          { name: 'Square', emo: '🟦' }
+        ];
+        const s = randPick(shapes);
+        renderQuizRound(box, `Tap the ${s.name}!`, '', shapes.map(x => x.emo), s.emo, () => renderGameRound(id));
+        return;
+      }
 
-    // --- #15 NUMBER HUNT ---
-    function renderNumberHuntGame(container, reward) {
-      const target = Math.floor(Math.random() * 20) + 1;
-      const pool = new Set([target]);
-      while (pool.size < 6) pool.add(Math.floor(Math.random() * 25) + 1);
-      const tiles = [...pool].sort(() => Math.random() - 0.5);
-      container.innerHTML = `
-        <h3 style="font-size:1.45rem; margin-bottom:6px;">Hunt for Number <span style="color:#2563eb; font-size:2rem;">${target}</span>!</h3>
-        <div class="choices-row" style="max-width:380px;">
-          ${tiles.map(n => `<button class="choice-tile" onclick="checkSimpleMatch(${n}, ${target}, ${reward}, renderNumberHuntGame)">${n}</button>`).join('')}
-        </div>
-      `;
-    }
+      // 22. SORTING ADVENTURE
+      if (id === 'sorting-adv') {
+        const items = [
+          { emo: '🐳', home: 'Ocean 🌊', opts: ['Ocean 🌊', 'Sky ☁️', 'Forest 🌲'] },
+          { emo: '🦅', home: 'Sky ☁️', opts: ['Ocean 🌊', 'Sky ☁️', 'Forest 🌲'] },
+          { emo: '🦌', home: 'Forest 🌲', opts: ['Ocean 🌊', 'Sky ☁️', 'Forest 🌲'] }
+        ];
+        const it = randPick(items);
+        renderQuizRound(box, 'Where does this animal live?', it.emo, it.opts, it.home, () => renderGameRound(id));
+        return;
+      }
 
-    // --- #16 PICTURE WORD MATCH ---
-    function renderPictureWordGame(container, reward) {
-      const pairs = [
-        { icon: '🐢', word: 'TURTLE', opts: ['TURTLE', 'TIGER', 'RABBIT'] },
-        { icon: '🍓', word: 'STRAWBERRY', opts: ['BANANA', 'STRAWBERRY', 'APPLE'] },
-        { icon: '🚀', word: 'ROCKET', opts: ['BICYCLE', 'TRAIN', 'ROCKET'] },
-        { icon: '🦉', word: 'OWL', opts: ['OWL', 'FISH', 'HORSE'] }
-      ];
-      const p = pairs[Math.floor(Math.random() * pairs.length)];
-      const shuffled = [...p.opts].sort(() => Math.random() - 0.5);
-      container.innerHTML = `
-        <div style="font-size:4.5rem; margin-bottom:8px;">${p.icon}</div>
-        <p style="font-weight:800; color:var(--muted);">Tap the matching word for this picture!</p>
-        <div class="choices-row">
-          ${shuffled.map(w => `<button class="choice-tile" style="font-size:1.15rem;" onclick="checkSimpleMatch('${w}', '${p.word}', ${reward}, renderPictureWordGame)">${w}</button>`).join('')}
-        </div>
-      `;
-    }
-
-    // --- #17 PATTERN CHALLENGE ---
-    function renderPatternChallengeGame(container, reward) {
-      const trains = [
-        { row: ['🔺', '🟦', '🔺', '🟦', '❓'], ans: '🔺', opts: ['🔺', '🟡', '⭐'] },
-        { row: ['🍎', '🍎', '🍌', '🍎', '🍎', '❓'], ans: '🍌', opts: ['🍌', '🍇', '🍉'] },
-        { row: ['1️⃣', '2️⃣', '3️⃣', '4️⃣', '❓'], ans: '5️⃣', opts: ['5️⃣', '9️⃣', '0️⃣'] }
-      ];
-      const t = trains[Math.floor(Math.random() * trains.length)];
-      const shuffled = [...t.opts].sort(() => Math.random() - 0.5);
-      container.innerHTML = `
-        <h3 style="font-size:1.3rem; margin-bottom:10px;">🚂 Complete Koko’s Pattern Train!</h3>
-        <div style="font-size:2.3rem; background:#eff6ff; border:2px solid #93c5fd; padding:14px 20px; border-radius:18px; letter-spacing:6px;">
-          ${t.row.join(' ')}
-        </div>
-        <div class="choices-row">
-          ${shuffled.map(em => `<button class="choice-tile" style="font-size:2.2rem;" onclick="checkSimpleMatch('${em}', '${t.ans}', ${reward}, renderPatternChallengeGame)">${em}</button>`).join('')}
-        </div>
-      `;
-    }
-
-    // --- #20 MAGIC COLORING PAD ---
-    function renderMagicColoringGame(container, reward) {
-      const swatches = ['#ef4444', '#f97316', '#eab308', '#22c55e', '#3b82f6', '#a855f7', '#ec4899', '#1e293b'];
-      let activeColor = swatches[0];
-      let painting = false;
-
-      container.innerHTML = `
-        <p style="font-weight:800; color:var(--muted); margin-bottom:8px;">Pick a rainbow color and draw with your finger or mouse!</p>
-        <div class="palette-row" id="swatchRow">
-          ${swatches.map((c, idx) => `<button class="swatch-btn ${idx === 0 ? 'active' : ''}" style="background:${c};" onclick="window._pickColor('${c}', this)"></button>`).join('')}
-        </div>
-        <canvas id="magicPad" class="paint-canvas" width="340" height="220"></canvas>
-        <div style="display:flex; gap:10px; margin-top:12px;">
-          <button class="back-lobby-btn" onclick="renderMagicColoringGame(document.getElementById('stageBody'), ${reward})">🧹 Clear Pad</button>
-          <button class="nav-btn active" onclick="awardStars(${reward}, true)">⭐ Finish Art &amp; Earn +${reward} Stars</button>
-        </div>
-      `;
-
-      const canvas = document.getElementById('magicPad');
-      const ctx = canvas.getContext('2d');
-      ctx.lineWidth = 8;
-      ctx.lineCap = 'round';
-      ctx.strokeStyle = activeColor;
-
-      window._pickColor = (c, btn) => {
-        activeColor = c;
-        ctx.strokeStyle = c;
-        document.querySelectorAll('.swatch-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-      };
-
-      const getPos = (e) => {
-        const rect = canvas.getBoundingClientRect();
-        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-        return { x: clientX - rect.left, y: clientY - rect.top };
-      };
-
-      const start = (e) => { painting = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); };
-      const move = (e) => { if (!painting) return; e.preventDefault(); const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); };
-      const end = () => { painting = false; };
-
-      canvas.addEventListener('mousedown', start);
-      canvas.addEventListener('mousemove', move);
-      window.addEventListener('mouseup', end);
-      canvas.addEventListener('touchstart', start, { passive: false });
-      canvas.addEventListener('touchmove', move, { passive: false });
-      canvas.addEventListener('touchend', end);
-    }
-
-    // --- #21 SHAPE BUILDER ---
-    function renderShapeBuilderGame(container, reward) {
-      const shapes = [
-        { name: 'TRIANGLE (3 sides)', icon: '🔺', opts: ['🔺', '🟦', '🟠'] },
-        { name: 'CIRCLE (Round)', icon: '🟠', opts: ['🔺', '🟦', '🟠'] },
-        { name: 'SQUARE (4 equal sides)', icon: '🟦', opts: ['🔺', '🟦', '⭐'] },
-        { name: 'STAR (5 points)', icon: '⭐', opts: ['⭐', '🟠', '🟦'] }
-      ];
-      const s = shapes[Math.floor(Math.random() * shapes.length)];
-      const shuffled = [...s.opts].sort(() => Math.random() - 0.5);
-      container.innerHTML = `
-        <h3 style="font-size:1.35rem; margin-bottom:6px;">Tap the <span style="color:#8b5cf6;">${s.name}</span> to build Koko’s house!</h3>
-        <div class="choices-row">
-          ${shuffled.map(em => `<button class="choice-tile" style="font-size:2.7rem;" onclick="checkSimpleMatch('${em}', '${s.icon}', ${reward}, renderShapeBuilderGame)">${em}</button>`).join('')}
-        </div>
-      `;
-    }
-
-    // --- #22 SORTING ADVENTURE ---
-    function renderSortingAdventureGame(container, reward) {
-      const categories = [
-        { basket: '🌊 Ocean Animals', ans: '🐳', opts: ['🐳', '🦁', '🦅'] },
-        { basket: '🌲 Forest Animals', ans: '🦊', opts: ['🦊', '🐙', '🦈'] },
-        { basket: '✈️ Things That Fly', ans: '✈️', opts: ['✈️', '🚗', '🚢'] }
-      ];
-      const c = categories[Math.floor(Math.random() * categories.length)];
-      const shuffled = [...c.opts].sort(() => Math.random() - 0.5);
-      container.innerHTML = `
-        <h3 style="font-size:1.35rem; margin-bottom:6px;">Which one belongs in the <span style="color:#0d9488;">${c.basket}</span> basket? 🧺</h3>
-        <div class="choices-row">
-          ${shuffled.map(em => `<button class="choice-tile" style="font-size:2.6rem;" onclick="checkSimpleMatch('${em}', '${c.ans}', ${reward}, renderSortingAdventureGame)">${em}</button>`).join('')}
-        </div>
-      `;
-    }
-
-    // --- #23 KOKO STAR CELEBRATION ---
-    function renderStarCelebrationGame(container, reward) {
-      const stars = ['⭐', '🌟', '✨', '💫', '🎉'];
-      container.innerHTML = `
-        <div style="font-size:3.5rem; margin-bottom:6px;">🦊🎶</div>
-        <h3 style="font-size:1.4rem; margin-bottom:6px;">Tap the glowing celebration stars with Koko!</h3>
-        <div class="choices-row">
-          ${stars.map(st => `<button class="choice-tile" style="font-size:2.4rem;" onclick="awardStars(1, false); this.style.transform='scale(1.25)';">${st}</button>`).join('')}
-        </div>
-        <button class="nav-btn active" onclick="awardStars(${reward}, true); returnToLobby();">🏆 Finish Star Party</button>
-      `;
+      // 23. KOKO STAR CATCHER
+      if (id === 'star-catch') {
+        const tiles = shuffle(['⭐', '☁️', '☁️', '☁️', '☁️', '☁️']);
+        renderQuizRound(box, 'Quick! Tap the shining Star ⭐!', '', tiles, '⭐', () => renderGameRound(id));
+      }
     }
 
     // =========================================================
@@ -2048,7 +1620,16 @@
     // =========================================================
     function renderAchievementWall() {
       const grid = document.getElementById('certificatesGrid');
-      grid.innerHTML = CERTIFICATES.map(cert => {
+      grid.innerHTML = `
+        <div style="grid-column: 1 / -1; background:#fffbeb; border:2px solid #fde68a; border-radius:18px; padding:14px 18px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+          <div style="font-weight:800; color:#92400e;">
+            🎓 Enter your child's name above, collect stars, and click any unlocked certificate to print or save as PDF!
+          </div>
+          <button class="nav-btn" style="background:#fff;" onclick="openCertificate('level1', true)">
+            👁️ Preview Sample Certificate
+          </button>
+        </div>
+      ` + CERTIFICATES.map(cert => {
         const unlocked = state.stars >= cert.reqStars;
         const pct = Math.min(100, Math.round((state.stars / cert.reqStars) * 100));
         return `
@@ -2062,7 +1643,7 @@
             <div style="font-weight:900; font-size:0.85rem; margin-bottom:12px;">
               ${state.stars} / ${cert.reqStars} Stars (${pct}%)
             </div>
-            <button class="play-card-btn ${unlocked ? '' : 'locked-btn'}" onclick="openCertificate('${cert.id}')">
+            <button class="play-card-btn ${unlocked ? '' : 'locked-btn'}" onclick="openCertificate('${cert.id}', false)">
               ${unlocked ? '🖨️ View & Print PDF Certificate' : `🔒 Need ${cert.reqStars - state.stars} more Stars`}
             </button>
           </div>
@@ -2070,18 +1651,18 @@
       }).join('');
     }
 
-    function openCertificate(certId) {
+    function openCertificate(certId, isPreview = false) {
       const cert = CERTIFICATES.find(c => c.id === certId);
       if (!cert) return;
-      if (state.stars < cert.reqStars) {
-        kokoSay(`Keep going ${state.kidName}! Earn ${cert.reqStars - state.stars} more stars to unlock ${cert.title}!`);
+      if (!isPreview && state.stars < cert.reqStars) {
+        setKokoState('wrong', `Keep going ${state.kidName}! Earn ${cert.reqStars - state.stars} more stars to unlock ${cert.title}!`, true);
         return;
       }
 
       document.getElementById('certDisplayTitle').textContent = cert.title;
       document.getElementById('certDisplayKidName').textContent = state.kidName;
       document.getElementById('certDisplayBody').textContent = cert.desc;
-      document.getElementById('certDisplayStars').textContent = `⭐ ${state.stars} Stars`;
+      document.getElementById('certDisplayStars').textContent = `⭐ ${Math.max(state.stars, cert.reqStars)} Stars`;
       document.getElementById('certDisplayDate').textContent = new Date().toLocaleDateString('en-US', {
         year: 'numeric', month: 'long', day: 'numeric'
       });
@@ -2089,56 +1670,15 @@
       const wrapper = document.getElementById('certificatePreviewWrapper');
       wrapper.style.display = 'block';
       wrapper.scrollIntoView({ behavior: 'smooth' });
-      setKokoState('finish', `Certificate ready to print or save as PDF for ${state.kidName}!`);
+      setKokoState('finish', `Certificate ready to print or save as PDF for ${state.kidName}!`, true);
     }
 
     // =========================================================
-    // 8. MODALS & EDITION CONTROLS
+    // 8. INITIAL BOOT
     // =========================================================
-    function openNameModal() {
-      document.getElementById('kidNameInput').value = state.kidName;
-      document.getElementById('nameModal').classList.add('open');
-    }
-    function saveKidName() {
-      const val = document.getElementById('kidNameInput').value.trim();
-      if (val) {
-        state.kidName = val;
-        saveState();
-        setKokoState('enter');
-      }
-      closeModals();
-    }
-    function openEditionModal() {
-      document.getElementById('editionModal').classList.add('open');
-    }
-    function closeModals() {
-      document.querySelectorAll('.modal-backdrop').forEach(m => m.classList.remove('open'));
-    }
-    function setEditionMode(isFull) {
-      state.isFullEdition = isFull;
-      saveState();
-      renderGamesGrid();
-      kokoSay(isFull
-        ? `👑 Full Edition ($2.99) active! All 23 games & certificates are unlocked for ${state.kidName}!`
-        : `🆓 Free Preview Mode active! 3 games are free to play.`
-      );
-    }
-    function addBonusStars(n) {
-      state.stars += n;
-      saveState();
-      kokoSay(`⭐ Added +${n} test stars! Check My Achievement Wall to preview certificates.`);
-    }
-    function resetProgress() {
-      state = { ...defaultState };
-      saveState();
-      renderGamesGrid();
-      kokoSay('Progress has been reset to 0 stars!');
-    }
-
-    // Boot Application
-    updateHUD();
-    renderGamesGrid();
-    setKokoState('enter');
+    syncHud();
+    renderGamesCatalog();
+    setKokoState('enter', 'Hi! Welcome to my fun world!', false);
   </script>
 </body>
 </html>
