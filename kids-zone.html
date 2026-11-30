@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>🦊 Kollomart Kids Zone – 3 Free Games + Full Edition ($2.99)</title>
+  <title>🦊 Kollomart Kids Zone – 3 Free Games + Full Edition ($2.00 – Year-End Offer)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
@@ -170,11 +170,6 @@
       gap: 6px;
     }
     .nav-btn:hover { border-color: var(--orange); color: var(--orange-dark); }
-    .nav-btn.active-view {
-      background: var(--orange);
-      border-color: var(--orange);
-      color: #fff;
-    }
 
     /* Koko Banner & Live Companion */
     .koko-banner {
@@ -312,7 +307,7 @@
       transition: transform 0.2s, border-color 0.2s;
     }
     .game-card:hover { transform: translateY(-4px); border-color: var(--orange); }
-    .game-card.locked-card { background: #f8fafc; opacity: 0.9; }
+    .game-card.locked-card { background: #f8fafc; opacity: 0.92; }
 
     .card-top {
       display: flex;
@@ -483,6 +478,163 @@
     .mem-tile.revealed { background: #fff; border: 3px solid #3b82f6; color: #0f172a; }
     .mem-tile.matched { background: #dcfce7; border: 3px solid #10b981; }
 
+    /* Custom Balloon & Coloring Game Styles */
+    .coloring-layout {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(90px, 130px));
+      gap: 12px;
+      align-items: center;
+      justify-content: center;
+    }
+    .color-piece {
+      border: 3px solid #cbd5e1;
+      border-radius: 18px;
+      padding: 16px;
+      text-align: center;
+      font-size: 2.6rem;
+      cursor: pointer;
+      min-height: 95px;
+      background: #fff;
+      transition: transform 0.15s, background 0.2s;
+    }
+    .color-piece:hover { transform: scale(1.05); }
+    .palette-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 3px solid white;
+      box-shadow: 0 0 0 2px #cbd5e1;
+      cursor: pointer;
+      margin: 4px;
+      transition: transform 0.15s;
+    }
+    .palette-btn.selected { transform: scale(1.18); box-shadow: 0 0 0 3px #0f172a; }
+
+    .balloon-btn {
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      padding: 8px;
+      transition: transform 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 78px;
+      height: 100px;
+    }
+    .balloon-btn:hover { transform: translateY(-6px) scale(1.05); }
+    .balloon-shape {
+      width: 52px;
+      height: 64px;
+      border-radius: 50% 50% 48% 48%;
+      display: block;
+      position: relative;
+      box-shadow: inset -7px -6px 0 rgba(0,0,0,.12), inset 7px 5px 0 rgba(255,255,255,.25);
+    }
+    .balloon-shape:after {
+      content: '';
+      position: absolute;
+      left: 21px;
+      bottom: -8px;
+      border-left: 5px solid transparent;
+      border-right: 5px solid transparent;
+      border-top: 9px solid currentColor;
+    }
+    .balloon-string {
+      position: absolute;
+      width: 2px;
+      height: 23px;
+      background: #94a3b8;
+      top: 63px;
+      left: 25px;
+    }
+
+    /* Achievement Wall & Printable Certificate */
+    .achievement-wall {
+      background: linear-gradient(135deg, #eff6ff, #fdf2f8);
+      border: 3px solid #bfdbfe;
+      border-radius: 22px;
+      padding: 22px;
+      margin: 24px 0;
+      box-shadow: var(--shadow);
+    }
+    .achievement-wall h2 { margin-bottom: 6px; color: #1e3a8a; }
+    .achievement-sub { color: var(--muted); font-weight: 800; margin-bottom: 14px; }
+    .progress-track {
+      height: 18px;
+      background: #dbeafe;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid #93c5fd;
+      margin: 10px 0 8px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, #f59e0b, #f97316);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+    .achievement-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .achievement-card {
+      background: white;
+      border: 2px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 16px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+    .achievement-card.unlocked {
+      border-color: #f59e0b;
+      background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%);
+    }
+    .achievement-icon { font-size: 2.3rem; margin-bottom: 6px; }
+    .achievement-card h3 { margin: 4px 0; color: #0f172a; }
+    .achievement-card p { color: var(--muted); font-size: 0.86rem; font-weight: 700; }
+    .print-cert-btn {
+      margin-top: 12px;
+      background: #2563eb;
+      color: white;
+      border: 0;
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-weight: 900;
+      cursor: pointer;
+      width: 100%;
+    }
+    .print-cert-btn.locked {
+      background: #94a3b8;
+      cursor: not-allowed;
+    }
+
+    #certificatePrintArea {
+      margin-top: 20px;
+      background: #fffdf7;
+      border: 8px double #d97706;
+      border-radius: 22px;
+      padding: 28px 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    @media print {
+      body * { visibility: hidden !important; }
+      #certificatePrintArea, #certificatePrintArea * { visibility: visible !important; }
+      #certificatePrintArea {
+        display: block !important;
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        box-shadow: none;
+      }
+      .no-print { display: none !important; }
+    }
+
     /* Paywall Modal */
     .modal-backdrop {
       position: fixed;
@@ -512,11 +664,11 @@
   <div class="topbar">
     <div class="edition-pill">
       <span>🦊 Kollomart Kids Zone</span>
-      <span>• 3 Free Games • Full 23 Games ($2.99)</span>
+      <span>• 3 Free Games • Full 23 Games ($2.00 – Year-End Offer)</span>
     </div>
     <div style="display:flex; gap:8px; align-items:center;">
       <button class="edition-toggle-btn" id="voiceToggleBtn" onclick="toggleKokoVoice()">🔊 Koko Voice: ON</button>
-      <a href="https://kollomart.gumroad.com" target="_blank" rel="noopener noreferrer" class="edition-toggle-btn" style="background:#f59e0b; text-decoration:none; display:inline-block;">🛒 Unlock All 23 Games ($2.99) ↗</a>
+      <a href="https://kollomart.gumroad.com" data-gumroad-link target="_blank" rel="noopener noreferrer" class="edition-toggle-btn" style="background:#f59e0b; text-decoration:none; display:inline-block;">🛒 Unlock All 23 Games ($2.00) ↗</a>
     </div>
   </div>
 
@@ -527,7 +679,7 @@
         <div class="brand-logo">🦊</div>
         <div>
           <h1>Kollomart Kids Zone</h1>
-          <p>3 Free Games to Play Now • 20 Full Games on Gumroad</p>
+          <p>3 Free Games to Play Now • 20 Full Games on Gumroad ($2.00)</p>
         </div>
       </div>
 
@@ -540,6 +692,8 @@
           <span>⭐</span>
           <span id="starCountDisplay">0</span> Stars
         </div>
+        <a href="#achievementWall" class="nav-btn">🏆 Certificates</a>
+        <a href="https://kollomart.gumroad.com" data-gumroad-link target="_blank" rel="noopener noreferrer" class="nav-btn" style="background:#fff7ed; border-color:#f97316; color:#c2410c;">🛒 Gumroad ($2.00) ↗</a>
         <a href="index.html" class="nav-btn">🛍️ Store ($4 Deals)</a>
       </div>
     </header>
@@ -552,8 +706,20 @@
       </div>
       <div class="koko-speech">
         <h3>🦊 Koko says:</h3>
-        <p id="mainKokoText">Hi! Try our 3 free games or unlock all 23 games!</p>
+        <p id="mainKokoText">Hi! Try our 3 free games or unlock all 23 games for $2.00!</p>
       </div>
+    </div>
+
+    <!-- Dedicated Gumroad Full Edition Promo Banner -->
+    <div style="background:linear-gradient(135deg,#1e1b4b 0%,#312e81 60%,#4338ca 100%); color:#fff; border-radius:22px; padding:18px 22px; margin-bottom:20px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; border:3px solid #f59e0b; box-shadow:0 10px 25px -5px rgba(30,27,75,0.28);">
+      <div>
+        <span style="background:#f59e0b; color:#0f172a; font-size:0.75rem; font-weight:900; padding:4px 10px; border-radius:999px; text-transform:uppercase; letter-spacing:0.5px;">🔥 Year-End Special • Through Dec 31, 2026</span>
+        <h2 style="font-size:1.3rem; margin:6px 0 4px; color:#fff;">Want All 23 Interactive Kids Games + Printable Certificates?</h2>
+        <p style="font-size:0.9rem; color:#e0e7ff; font-weight:700;">Instant download on Gumroad — One-time payment of just <strong style="color:#fde047;">$2.00</strong> (No subscriptions!).</p>
+      </div>
+      <a href="https://kollomart.gumroad.com" data-gumroad-link target="_blank" rel="noopener noreferrer" class="play-card-btn" style="width:auto; padding:13px 22px; font-size:1rem; background:linear-gradient(135deg,#f59e0b,#f97316); color:#0f172a; text-decoration:none; display:inline-flex; align-items:center; gap:8px; flex-shrink:0;">
+        🛒 Buy Full Edition on Gumroad ($2.00) ↗
+      </a>
     </div>
 
     <!-- VIEW 1: GAMES HUB -->
@@ -570,6 +736,20 @@
       </div>
 
       <div id="gamesCatalogContainer"></div>
+
+      <!-- Achievement Wall -->
+      <section class="achievement-wall" id="achievementWall">
+        <h2>🏆 My Achievement Wall</h2>
+        <p class="achievement-sub">Keep playing, collecting stars and unlocking certificates!</p>
+        <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between">
+          <div style="font-weight:900;font-size:1.1rem">⭐ Total Stars: <span id="wallStars">0</span></div>
+          <div style="font-weight:900;color:#1e3a8a" id="wallLevel">Little Explorer in progress</div>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="levelProgress"></div></div>
+        <p style="font-weight:800;color:#475569" id="progressText">0 / 5 stars to your first certificate</p>
+        <div class="achievement-grid" id="achievementCards"></div>
+        <div id="certificatePrintArea" style="display:none"></div>
+      </section>
     </div>
 
     <!-- VIEW 2: ACTIVE GAME STAGE -->
@@ -595,17 +775,17 @@
     </div>
   </div>
 
-  <!-- Gumroad $2.99 Upgrade Modal -->
+  <!-- Gumroad $2.00 (Year-End Offer) Upgrade Modal -->
   <div class="modal-backdrop" id="upgradeModal">
     <div class="modal-box">
       <div style="font-size:52px; margin-bottom:8px;">🦊🔒</div>
       <h2 style="font-size:1.5rem; margin-bottom:8px;">Unlock All 23 Games!</h2>
       <p style="color:#475569; font-weight:700; margin-bottom:16px; line-height:1.5;">
-        You are playing the <strong>Free Preview (3 Free Games)</strong>. Get the Full Edition with all 23 games, Koko voice encouragement &amp; 3 printable certificates for just <strong>$2.99</strong>!
+        You are playing the <strong>Free Preview (3 Free Games)</strong>. Get the Full Edition with all 23 games, Koko voice encouragement &amp; 3 printable certificates for just <strong>$2.00</strong>! <strong>Year-end special through December 31, 2026.</strong>
       </p>
       <div style="display:flex; flex-direction:column; gap:10px;">
-        <a href="https://kollomart.gumroad.com" target="_blank" rel="noopener noreferrer" class="play-card-btn" style="text-decoration:none; display:block;">
-          🛒 Get Full Edition on Gumroad ($2.99) ↗
+        <a href="https://kollomart.gumroad.com" data-gumroad-link target="_blank" rel="noopener noreferrer" class="play-card-btn" style="text-decoration:none; display:block;">
+          🛒 Get Full Edition on Gumroad ($2.00) ↗
         </a>
         <button class="nav-btn" style="justify-content:center;" onclick="closeUpgradeModal()">Back to 3 Free Games</button>
       </div>
@@ -613,11 +793,17 @@
   </div>
 
   <script>
+    // ضع رابط منتج Gumroad المباشر هنا وسيتحدث تلقائياً في كل أزرار الصفحة:
+    const GUMROAD_PRODUCT_URL = 'https://kollomart.gumroad.com';
+    document.querySelectorAll('[data-gumroad-link]').forEach(el => {
+      el.href = GUMROAD_PRODUCT_URL;
+    });
+
     const STORAGE_KEY = 'kollomart_kids_free_3games_v1';
     let state = {
       kidName: 'Super Explorer',
       stars: 0,
-      isFullEdition: false, // Strictly 3 free games open; 20 locked for Gumroad $2.99
+      isFullEdition: false, // Strictly 3 free games open; 20 locked for Gumroad $2.00 (Year-End Offer)
       categoryFilter: 'all'
     };
 
@@ -721,7 +907,7 @@
     }
 
     const KOKO_STATES = {
-      enter:   { mood: 'happy', badge: '👋', text: 'Hi! Play our 3 free games or unlock all 23 games!' },
+      enter:   { mood: 'happy', badge: '👋', text: 'Hi! Play our 3 free games or unlock all 23 games for $2.00!' },
       start:   { mood: 'happy', badge: '👍', text: 'Ready for a fun challenge?' },
       correct: { mood: 'happy', badge: '🎉', text: 'Fantastic! You got it!' },
       wrong:   { mood: 'sad',   badge: '🥺', text: "Almost! Let's try again!" },
@@ -801,16 +987,24 @@
       { id: 'star-catch',    cat: 'creative', free: false, emoji: '🌟', title: 'Koko Star Catcher',     desc: 'Tap the glowing shooting stars before they vanish!' }
     ];
 
+    const CERTIFICATES = [
+      { id: 'cert-1', title: 'Little Explorer Certificate', reqStars: 5,  icon: '🥉', desc: 'Earn 5 Stars in the free games!' },
+      { id: 'cert-2', title: 'Super Learner Certificate',   reqStars: 15, icon: '🥈', desc: 'Earn 15 Stars across your favorite games!' },
+      { id: 'cert-3', title: 'Genius Champion Certificate', reqStars: 30, icon: '🥇', desc: 'Earn 30 Stars to become a Koko Champion!' }
+    ];
+
     function syncHud() {
       document.getElementById('kidNameInput').value = state.kidName;
       document.getElementById('stageKidNameLabel').textContent = state.kidName;
       document.getElementById('starCountDisplay').textContent = state.stars;
+      renderAchievementWall();
     }
 
     function updateKidName(val) {
       state.kidName = val.trim() || 'Super Explorer';
       document.getElementById('stageKidNameLabel').textContent = state.kidName;
       saveState();
+      renderAchievementWall();
     }
 
     function closeUpgradeModal() {
@@ -863,7 +1057,7 @@
       const locked = !g.free;
       const badge = g.free
         ? '<span class="badge-free">FREE</span>'
-        : '<span class="badge-pro">🔒 $2.99 FULL</span>';
+        : '<span class="badge-pro">🔒 $2.00 FULL</span>';
       return `
         <div class="game-card ${locked ? 'locked-card' : ''}">
           <div>
@@ -875,12 +1069,88 @@
             <p>${g.desc}</p>
           </div>
           <button class="play-card-btn ${locked ? 'locked-btn' : ''}" onclick="launchGame('${g.id}')">
-            ${locked ? '🔒 Unlock ($2.99)' : '▶ Play Now'}
+            ${locked ? '🔒 Unlock ($2.00)' : '▶ Play Now'}
           </button>
         </div>
       `;
     }
 
+    // =========================================================
+    // ACHIEVEMENT WALL & PRINTABLE CERTIFICATES
+    // =========================================================
+    function renderAchievementWall() {
+      const wallStarsEl = document.getElementById('wallStars');
+      if (!wallStarsEl) return;
+
+      wallStarsEl.textContent = state.stars;
+      const nextCert = CERTIFICATES.find(c => state.stars < c.reqStars) || CERTIFICATES[CERTIFICATES.length - 1];
+      const pct = Math.min(100, Math.round((state.stars / nextCert.reqStars) * 100));
+
+      document.getElementById('wallLevel').textContent = state.stars >= 30
+        ? '🥇 Genius Champion Unlocked!'
+        : (state.stars >= 15 ? '🥈 Super Learner Unlocked!' : (state.stars >= 5 ? '🥉 Little Explorer Unlocked!' : 'Little Explorer in progress'));
+
+      document.getElementById('levelProgress').style.width = pct + '%';
+      document.getElementById('progressText').textContent = state.stars >= nextCert.reqStars
+        ? `🎉 All certificates unlocked (${state.stars} stars collected)!`
+        : `${state.stars} / ${nextCert.reqStars} stars to unlock "${nextCert.title}"`;
+
+      document.getElementById('achievementCards').innerHTML = CERTIFICATES.map(cert => {
+        const unlocked = state.stars >= cert.reqStars;
+        return `
+          <div class="achievement-card ${unlocked ? 'unlocked' : ''}">
+            <div class="achievement-icon">${cert.icon}</div>
+            <h3>${cert.title}</h3>
+            <p>${cert.desc}</p>
+            <button
+              class="print-cert-btn ${unlocked ? '' : 'locked'}"
+              onclick="openAndPrintCertificate('${cert.id}')"
+            >
+              ${unlocked ? '🖨️ Print Certificate' : `🔒 Need ${cert.reqStars - state.stars} more ⭐`}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openAndPrintCertificate(certId) {
+      const cert = CERTIFICATES.find(c => c.id === certId);
+      if (!cert) return;
+      if (state.stars < cert.reqStars) {
+        setKokoState('wrong', `Keep playing! Collect ${cert.reqStars - state.stars} more stars to unlock ${cert.title}!`, true);
+        return;
+      }
+
+      const printArea = document.getElementById('certificatePrintArea');
+      const today = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+      printArea.style.display = 'block';
+      printArea.innerHTML = `
+        <div style="font-size:0.88rem; font-weight:900; letter-spacing:2px; color:#b45309; text-transform:uppercase;">
+          🦊 Kollomart Kids Zone Official Award
+        </div>
+        <h2 style="font-size:1.85rem; color:#0f172a; margin:8px 0;">${cert.title}</h2>
+        <p style="font-weight:700; color:#475569;">Proudly presented to</p>
+        <div style="font-family:'Fredoka',sans-serif; font-size:2.1rem; color:#ea580c; border-bottom:3px dashed #fbbf24; display:inline-block; padding:4px 26px; margin:10px 0;">
+          ${state.kidName}
+        </div>
+        <p style="font-weight:700; color:#334155; max-width:520px; margin:6px auto;">
+          For awesome curiosity, focus, and earning <strong>${state.stars} Stars</strong> with Koko the Fox!
+        </p>
+        <div style="font-size:0.86rem; font-weight:800; color:#64748b; margin-top:12px;">
+          Awarded on ${today} • Signed: Koko the Fox 🦊
+        </div>
+        <div class="no-print" style="margin-top:16px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+          <button class="play-card-btn" style="max-width:220px;" onclick="window.print()">🖨️ Print / Save PDF</button>
+          <button class="nav-btn" onclick="document.getElementById('certificatePrintArea').style.display='none'">Close Preview</button>
+        </div>
+      `;
+      printArea.scrollIntoView({ behavior: 'smooth' });
+      setKokoState('finish', `Hooray! Your ${cert.title} is ready to print!`, true);
+    }
+
+    // =========================================================
+    // GAME STAGE & PLAYABLE GAMES
+    // =========================================================
     let currentGameId = null;
     let roundStars = 0;
 
@@ -1026,7 +1296,7 @@
 
     syncHud();
     renderGamesCatalog();
-    setKokoState('enter', 'Hi! Play our 3 free games or unlock all 23 games!', false);
+    setKokoState('enter', 'Hi! Play our 3 free games or unlock all 23 games for $2.00!', false);
   </script>
 </body>
 </html>
