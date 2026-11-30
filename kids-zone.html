@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>🦊 Kollomart Kids – Full Edition (23 Educational Games + Koko + Certificates)</title>
+  <title>🦊 Kollomart Kids Zone – 3 Free Games + Full Edition ($2.99)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
@@ -17,9 +17,6 @@
       --orange-dark: #ea580c;
       --blue: #2563eb;
       --green: #10b981;
-      --purple: #8b5cf6;
-      --pink: #ec4899;
-      --gold: #f59e0b;
       --radius: 22px;
       --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
     }
@@ -93,11 +90,18 @@
       margin-bottom: 18px;
     }
 
-    .brand-title {
-      display: flex;
-      align-items: center;
-      gap: 12px;
+    @media (max-width: 640px) {
+      .hero-header { padding: 14px 16px; gap: 12px; }
+      .brand-title h1 { font-size: 1.35rem; }
+      .hud-controls { width: 100%; justify-content: space-between; }
+      .kid-name-box { flex: 1 1 auto; }
+      .kid-name-box input { width: 100%; min-width: 90px; }
+      .koko-banner, .stage-koko-dock { flex-direction: column; text-align: center; gap: 10px; }
+      .mem-grid { grid-template-columns: repeat(4, minmax(56px, 68px)); gap: 8px; }
+      .mem-tile { width: 100%; height: 62px; font-size: 1.65rem; }
     }
+
+    .brand-title { display: flex; align-items: center; gap: 12px; }
 
     .brand-logo {
       width: 52px;
@@ -114,12 +118,7 @@
     .brand-title h1 { font-size: 1.55rem; color: #0f172a; line-height: 1.1; }
     .brand-title p { font-size: 0.88rem; color: var(--muted); font-weight: 700; }
 
-    .hud-controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-    }
+    .hud-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 
     .kid-name-box {
       display: flex;
@@ -165,6 +164,10 @@
       font-size: 0.88rem;
       cursor: pointer;
       transition: all 0.15s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
     .nav-btn:hover { border-color: var(--orange); color: var(--orange-dark); }
     .nav-btn.active-view {
@@ -246,7 +249,7 @@
     .koko-speech h3 { font-size: 1.05rem; color: #9a3412; margin-bottom: 3px; }
     .koko-speech p { font-size: 1.08rem; font-weight: 800; color: #1e293b; }
 
-    /* Difficulty & Category Filter Bars */
+    /* Filter Bar */
     .controls-strip {
       display: flex;
       flex-wrap: wrap;
@@ -256,11 +259,7 @@
       margin-bottom: 18px;
     }
 
-    .pill-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .pill-group { display: flex; flex-wrap: wrap; gap: 8px; }
 
     .pill-btn {
       border: 2px solid #e2e8f0;
@@ -274,16 +273,7 @@
       transition: all 0.15s;
     }
     .pill-btn:hover { transform: translateY(-1px); border-color: #94a3b8; }
-    .pill-btn.active {
-      background: #1e293b;
-      color: #fff;
-      border-color: #1e293b;
-    }
-    .pill-btn.diff-active {
-      background: var(--blue);
-      color: #fff;
-      border-color: var(--blue);
-    }
+    .pill-btn.active { background: #1e293b; color: #fff; border-color: #1e293b; }
 
     /* Section Headings & Game Cards */
     .category-section { margin-bottom: 28px; }
@@ -320,10 +310,9 @@
       flex-direction: column;
       justify-content: space-between;
       transition: transform 0.2s, border-color 0.2s;
-      position: relative;
     }
     .game-card:hover { transform: translateY(-4px); border-color: var(--orange); }
-    .game-card.locked-card { background: #f8fafc; opacity: 0.92; }
+    .game-card.locked-card { background: #f8fafc; opacity: 0.9; }
 
     .card-top {
       display: flex;
@@ -429,7 +418,6 @@
       justify-content: center;
     }
 
-    /* Interactive Game Elements */
     .prompt-big {
       font-family: 'Fredoka', sans-serif;
       font-size: 1.55rem;
@@ -472,7 +460,6 @@
     .opt-btn.correct-flash { background: #10b981 !important; color: #fff !important; border-color: #059669 !important; }
     .opt-btn.wrong-flash { background: #ef4444 !important; color: #fff !important; border-color: #dc2626 !important; }
 
-    /* Memory Grid */
     .mem-grid {
       display: grid;
       grid-template-columns: repeat(4, 72px);
@@ -496,119 +483,6 @@
     .mem-tile.revealed { background: #fff; border: 3px solid #3b82f6; color: #0f172a; }
     .mem-tile.matched { background: #dcfce7; border: 3px solid #10b981; }
 
-    /* Maze Grid */
-    .maze-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 52px);
-      gap: 6px;
-      justify-content: center;
-      margin: 12px 0;
-    }
-    .maze-cell {
-      width: 52px;
-      height: 52px;
-      border-radius: 12px;
-      background: #fff;
-      border: 2px solid #cbd5e1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.5rem;
-    }
-    .maze-cell.wall { background: #334155; border-color: #1e293b; }
-
-    /* Coloring Pad */
-    .color-palette {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
-    }
-    .swatch {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: 3px solid #fff;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
-      cursor: pointer;
-    }
-    .swatch.active-swatch { transform: scale(1.2); outline: 3px solid #0f172a; }
-
-    /* Achievement Wall & Certificates */
-    .wall-section { display: none; }
-
-    .certs-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 18px;
-      margin-bottom: 24px;
-    }
-
-    .cert-card {
-      background: #fff;
-      border-radius: 22px;
-      padding: 20px;
-      border: 3px solid #e2e8f0;
-      text-align: center;
-      box-shadow: var(--shadow);
-    }
-    .cert-card.unlocked { border-color: #f59e0b; background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%); }
-    .cert-badge-icon { font-size: 46px; margin-bottom: 8px; }
-
-    .cert-progress {
-      width: 100%;
-      height: 12px;
-      background: #e2e8f0;
-      border-radius: 999px;
-      overflow: hidden;
-      margin: 12px 0 8px;
-    }
-    .cert-progress-fill {
-      height: 100%;
-      background: linear-gradient(90deg, #f59e0b, #f97316);
-      transition: width 0.3s ease;
-    }
-
-    /* Printable Certificate Frame */
-    #certificatePreviewWrapper {
-      display: none;
-      margin-top: 20px;
-      text-align: center;
-    }
-
-    .printable-cert {
-      background: #fffdf7;
-      border: 10px double #d97706;
-      border-radius: 24px;
-      padding: 34px 24px;
-      max-width: 780px;
-      margin: 0 auto 16px;
-      box-shadow: 0 18px 40px rgba(0,0,0,0.12);
-      position: relative;
-    }
-
-    .cert-kid-name {
-      font-family: 'Fredoka', sans-serif;
-      font-size: 2.3rem;
-      color: #ea580c;
-      border-bottom: 3px dashed #fbbf24;
-      display: inline-block;
-      padding: 4px 28px;
-      margin: 12px 0;
-    }
-
-    .cert-footer-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-around;
-      gap: 16px;
-      margin-top: 24px;
-      padding-top: 16px;
-      border-top: 2px solid #fde68a;
-    }
-
     /* Paywall Modal */
     .modal-backdrop {
       position: fixed;
@@ -630,31 +504,19 @@
       border: 3px solid #fbbf24;
       box-shadow: 0 25px 50px rgba(0,0,0,0.25);
     }
-
-    @media print {
-      body * { visibility: hidden; }
-      #printableCertificateArea, #printableCertificateArea * { visibility: visible; }
-      #printableCertificateArea {
-        position: fixed;
-        left: 0;
-        top: 0;
-        width: 100%;
-        box-shadow: none;
-      }
-    }
   </style>
 </head>
 <body>
 
-  <!-- Top Gumroad / Edition Bar -->
+  <!-- Top Gumroad Bar -->
   <div class="topbar">
     <div class="edition-pill">
-      <span>🦊 Kollomart Kids</span>
-      <span id="editionStatusBadge">• Full Edition (All 23 Games Unlocked)</span>
+      <span>🦊 Kollomart Kids Zone</span>
+      <span>• 3 Free Games • Full 23 Games ($2.99)</span>
     </div>
     <div style="display:flex; gap:8px; align-items:center;">
       <button class="edition-toggle-btn" id="voiceToggleBtn" onclick="toggleKokoVoice()">🔊 Koko Voice: ON</button>
-      <button class="edition-toggle-btn" style="background:#38bdf8;" onclick="toggleEditionMode()">🔄 Switch Free / Full ($2.99)</button>
+      <a href="https://kollomart.gumroad.com" target="_blank" rel="noopener noreferrer" class="edition-toggle-btn" style="background:#f59e0b; text-decoration:none; display:inline-block;">🛒 Unlock All 23 Games ($2.99) ↗</a>
     </div>
   </div>
 
@@ -664,13 +526,13 @@
       <div class="brand-title">
         <div class="brand-logo">🦊</div>
         <div>
-          <h1>Kollomart Kids</h1>
-          <p>23 Interactive Learning Games • Guided by Koko</p>
+          <h1>Kollomart Kids Zone</h1>
+          <p>3 Free Games to Play Now • 20 Full Games on Gumroad</p>
         </div>
       </div>
 
       <div class="hud-controls">
-        <div class="kid-name-box" title="Enter child's name for certificates">
+        <div class="kid-name-box" title="Enter child's name">
           <span>🧒</span>
           <input type="text" id="kidNameInput" value="Super Explorer" placeholder="Child's Name" oninput="updateKidName(this.value)" />
         </div>
@@ -678,8 +540,7 @@
           <span>⭐</span>
           <span id="starCountDisplay">0</span> Stars
         </div>
-        <button class="nav-btn active-view" id="navGamesBtn" onclick="showMainView('games')">🎮 All 23 Games</button>
-        <button class="nav-btn" id="navWallBtn" onclick="showMainView('wall')">🏆 Achievement Wall &amp; Certificates</button>
+        <a href="index.html" class="nav-btn">🛍️ Store ($4 Deals)</a>
       </div>
     </header>
 
@@ -691,7 +552,7 @@
       </div>
       <div class="koko-speech">
         <h3>🦊 Koko says:</h3>
-        <p id="mainKokoText">Hi! Welcome to my fun world!</p>
+        <p id="mainKokoText">Hi! Try our 3 free games or unlock all 23 games!</p>
       </div>
     </div>
 
@@ -700,16 +561,11 @@
       <div class="controls-strip">
         <div class="pill-group" id="categoryFilterBar">
           <button class="pill-btn active" onclick="setCategoryFilter('all', this)">✨ All (23)</button>
+          <button class="pill-btn" onclick="setCategoryFilter('free', this)">🎁 Free Now (3)</button>
           <button class="pill-btn" onclick="setCategoryFilter('puzzle', this)">🧩 Puzzle &amp; Brain (7)</button>
           <button class="pill-btn" onclick="setCategoryFilter('adventure', this)">🧭 Adventures (4)</button>
           <button class="pill-btn" onclick="setCategoryFilter('math', this)">🔢 Learning &amp; Math (6)</button>
           <button class="pill-btn" onclick="setCategoryFilter('creative', this)">🎨 Creativity &amp; Fun (6)</button>
-        </div>
-
-        <div class="pill-group">
-          <button class="pill-btn diff-active" onclick="setDifficulty('level1', this)">🌱 Level 1</button>
-          <button class="pill-btn" onclick="setDifficulty('level2', this)">🚀 Level 2</button>
-          <button class="pill-btn" onclick="setDifficulty('advanced', this)">👑 Advanced</button>
         </div>
       </div>
 
@@ -724,7 +580,6 @@
         <div style="font-weight:900; color:#d97706;">Round Stars: <span id="stageRoundStars">0</span> ⭐</div>
       </div>
 
-      <!-- Koko Live Companion Inside Game -->
       <div class="stage-koko-dock" id="stageKokoDock">
         <div class="koko-avatar" id="stageKokoAvatar">
           <div id="stageKokoSvgBox"></div>
@@ -738,107 +593,47 @@
 
       <div class="stage-canvas-box" id="stageCanvasBox"></div>
     </div>
-
-    <!-- VIEW 3: ACHIEVEMENT WALL & CERTIFICATES -->
-    <div id="achievementWallView" class="wall-section">
-      <div class="certs-grid" id="certificatesGrid"></div>
-
-      <div id="certificatePreviewWrapper">
-        <div style="background:#fffbeb; border:2px solid #f59e0b; border-radius:18px; padding:14px 18px; max-width:780px; margin:0 auto 16px; display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:12px;">
-          <label for="certInlineNameInput" style="font-weight:900; color:#92400e; font-size:0.98rem;">
-            ✍️ Write Child's Name on Certificate before Printing:
-          </label>
-          <input
-            type="text"
-            id="certInlineNameInput"
-            placeholder="Enter child's full name..."
-            oninput="syncCertificateName(this.value)"
-            style="padding:9px 14px; border-radius:12px; border:2px solid #f59e0b; font-family:'Fredoka', sans-serif; font-size:1.05rem; font-weight:700; color:#0f172a; min-width:230px; outline:none;"
-          />
-        </div>
-
-        <div class="printable-cert" id="printableCertificateArea">
-          <div style="font-size:0.9rem; font-weight:900; letter-spacing:2px; color:#b45309; text-transform:uppercase;">
-            🦊 Kollomart Kids Official Award
-          </div>
-          <h2 id="certDisplayTitle" style="font-size:2rem; color:#0f172a; margin:8px 0;">Level 1 Explorer Certificate</h2>
-          <p style="font-size:1.05rem; color:#475569; font-weight:700;">This certificate is proudly awarded to</p>
-          <div class="cert-kid-name" id="certDisplayKidName">Super Explorer</div>
-          <p id="certDisplayBody" style="max-width:560px; margin:8px auto; font-size:1rem; color:#334155; font-weight:700;">
-            For amazing curiosity, focus, and learning achievements!
-          </p>
-          <div style="font-weight:900; font-size:1.15rem; color:#d97706; margin-top:8px;" id="certDisplayStars">⭐ 5 Stars</div>
-
-          <div class="cert-footer-row">
-            <div>
-              <div style="font-weight:800; color:#64748b; font-size:0.85rem;">Date Awarded</div>
-              <div id="certDisplayDate" style="font-weight:900; color:#0f172a;">November 30, 2026</div>
-            </div>
-            <div style="display:flex; align-items:center; gap:10px;">
-              <div id="certKokoSeal"></div>
-              <div style="text-align:left;">
-                <div style="font-family:'Fredoka', cursive; font-size:1.3rem; color:#ea580c;">Koko the Fox</div>
-                <div style="font-size:0.8rem; font-weight:800; color:#64748b;">Official Learning Mentor</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <button class="play-card-btn" id="printCertBtn" style="max-width:300px; margin:0 auto;" onclick="printUnlockedCertificate()">
-          🖨️ Print / Save Certificate as PDF
-        </button>
-      </div>
-    </div>
   </div>
 
-  <!-- Gumroad $2.99 Upgrade Modal (Shown only when testing Free Preview Mode) -->
+  <!-- Gumroad $2.99 Upgrade Modal -->
   <div class="modal-backdrop" id="upgradeModal">
     <div class="modal-box">
       <div style="font-size:52px; margin-bottom:8px;">🦊🔒</div>
       <h2 style="font-size:1.5rem; margin-bottom:8px;">Unlock All 23 Games!</h2>
       <p style="color:#475569; font-weight:700; margin-bottom:16px; line-height:1.5;">
-        You are currently testing the <strong>Free Preview (3 Free Games)</strong>. Get the Full Edition with all 23 games, Koko voice encouragement &amp; 3 printable certificates for just <strong>$2.99</strong>!
+        You are playing the <strong>Free Preview (3 Free Games)</strong>. Get the Full Edition with all 23 games, Koko voice encouragement &amp; 3 printable certificates for just <strong>$2.99</strong>!
       </p>
       <div style="display:flex; flex-direction:column; gap:10px;">
         <a href="https://kollomart.gumroad.com" target="_blank" rel="noopener noreferrer" class="play-card-btn" style="text-decoration:none; display:block;">
           🛒 Get Full Edition on Gumroad ($2.99) ↗
         </a>
-        <button class="nav-btn" onclick="unlockFullLocally()">🔓 Test Full Edition Now</button>
-        <button class="nav-btn" onclick="closeUpgradeModal()">Maybe Later</button>
+        <button class="nav-btn" style="justify-content:center;" onclick="closeUpgradeModal()">Back to 3 Free Games</button>
       </div>
     </div>
   </div>
 
   <script>
-    // =========================================================
-    // 1. STATE & LOCAL STORAGE
-    // =========================================================
-    const STORAGE_KEY = 'kollomart_kids_full_v2';
+    const STORAGE_KEY = 'kollomart_kids_free_3games_v1';
     let state = {
       kidName: 'Super Explorer',
       stars: 0,
-      isFullEdition: true, // Default true for the Full Edition file; toggleable for Free Demo testing
-      difficulty: 'level1',
-      categoryFilter: 'all',
-      completedGames: {}
+      isFullEdition: false, // Strictly 3 free games open; 20 locked for Gumroad $2.99
+      categoryFilter: 'all'
     };
 
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
       if (saved && typeof saved === 'object') {
-        state = { ...state, ...saved };
+        state = { ...state, ...saved, isFullEdition: false };
       }
     } catch (e) {}
 
     function saveState() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...state, isFullEdition: false }));
       } catch (e) {}
     }
 
-    // =========================================================
-    // 2. KOKO CHARACTER SVG & NATURAL VOICE ENGINE
-    // =========================================================
     let soundEnabled = true;
     let audioCtx = null;
 
@@ -881,7 +676,6 @@
         if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         if (audioCtx.state === 'suspended') audioCtx.resume();
         const now = audioCtx.currentTime;
-
         const playNote = (freq, start, dur, wave = 'sine') => {
           const osc = audioCtx.createOscillator();
           const gain = audioCtx.createGain();
@@ -894,7 +688,6 @@
           osc.start(now + start);
           osc.stop(now + start + dur);
         };
-
         if (type === 'correct') {
           playNote(523.25, 0, 0.14, 'triangle');
           playNote(659.25, 0.11, 0.14, 'triangle');
@@ -914,39 +707,21 @@
       if (!soundEnabled || !('speechSynthesis' in window)) return;
       try {
         window.speechSynthesis.cancel();
-        const naturalText = text
-          .replace('Fantastic!', 'Fantastic! ... ')
-          .replace('Almost!', 'Aww, almost! ... ')
-          .replace('Amazing!', 'Amazing! ... ');
-
-        const utter = new SpeechSynthesisUtterance(naturalText);
+        const utter = new SpeechSynthesisUtterance(text);
         utter.lang = 'en-US';
-        const voices = window.speechSynthesis.getVoices();
-        const preferred =
-          voices.find(v => /Natural|Neural|Google US English|Samantha|Aria|Jenny|Zira/i.test(v.name) && v.lang.startsWith('en')) ||
-          voices.find(v => v.lang.startsWith('en-US')) ||
-          voices.find(v => v.lang.startsWith('en'));
-        if (preferred) utter.voice = preferred;
-
         utter.rate = mood === 'sad' ? 0.96 : 1.02;
         utter.pitch = mood === 'sad' ? 0.98 : 1.12;
-        utter.volume = 1.0;
         window.speechSynthesis.speak(utter);
       } catch (e) {}
-    }
-
-    if ('speechSynthesis' in window) {
-      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
     }
 
     function toggleKokoVoice() {
       soundEnabled = !soundEnabled;
       document.getElementById('voiceToggleBtn').textContent = soundEnabled ? '🔊 Koko Voice: ON' : '🔇 Koko Voice: OFF';
-      if (soundEnabled) setKokoState('correct', 'Hi! My voice is ready!');
     }
 
     const KOKO_STATES = {
-      enter:   { mood: 'happy', badge: '👋', text: 'Hi! Welcome to my fun world!' },
+      enter:   { mood: 'happy', badge: '👋', text: 'Hi! Play our 3 free games or unlock all 23 games!' },
       start:   { mood: 'happy', badge: '👍', text: 'Ready for a fun challenge?' },
       correct: { mood: 'happy', badge: '🎉', text: 'Fantastic! You got it!' },
       wrong:   { mood: 'sad',   badge: '🥺', text: "Almost! Let's try again!" },
@@ -966,8 +741,8 @@
         const svgBox = document.getElementById(prefix + 'KokoSvgBox');
         const badge = document.getElementById(prefix + 'KokoBadge');
         const textEl = document.getElementById(prefix + 'KokoText');
-
         if (!banner) return;
+
         banner.classList.remove('mood-happy', 'mood-sad', 'mood-star');
         if (stateKey === 'correct' || stateKey === 'finish') banner.classList.add('mood-happy');
         if (stateKey === 'wrong') banner.classList.add('mood-sad');
@@ -979,11 +754,8 @@
 
         avatar.classList.remove('koko-bounce', 'koko-shake');
         void avatar.offsetWidth;
-        if (stateKey === 'correct' || stateKey === 'star' || stateKey === 'finish') {
-          avatar.classList.add('koko-bounce');
-        } else if (stateKey === 'wrong') {
-          avatar.classList.add('koko-shake');
-        }
+        if (stateKey === 'correct' || stateKey === 'star' || stateKey === 'finish') avatar.classList.add('koko-bounce');
+        else if (stateKey === 'wrong') avatar.classList.add('koko-shake');
       });
 
       if (speak && ['correct', 'wrong', 'finish', 'star', 'start'].includes(stateKey)) {
@@ -992,9 +764,6 @@
       }
     }
 
-    // =========================================================
-    // 3. ALL 23 GAMES CATALOG (4 OFFICIAL CATEGORIES)
-    // =========================================================
     const CATEGORIES = [
       { id: 'puzzle',    title: '🧩 Puzzle & Brain Games' },
       { id: 'adventure', title: '🧭 Adventures & Discovery' },
@@ -1002,8 +771,8 @@
       { id: 'creative',  title: '🎨 Creativity & Fun' }
     ];
 
+    // Exactly 3 free games (free: true) and 20 locked games (free: false)
     const GAMES = [
-      // Puzzle & Brain (7)
       { id: 'match-pair',    cat: 'puzzle', free: true,  emoji: '🦁', title: 'Match the Pair',      desc: 'Flip cards and match cute animal pairs!' },
       { id: 'odd-one-out',   cat: 'puzzle', free: false, emoji: '🧠', title: 'Odd One Out',         desc: 'Spot which picture does not belong in the group.' },
       { id: 'match-shadow',  cat: 'puzzle', free: false, emoji: '👤', title: 'Match the Shadow',    desc: 'Connect each animal or object to its mystery shadow.' },
@@ -1012,13 +781,11 @@
       { id: 'jigsaw',        cat: 'puzzle', free: false, emoji: '🧩', title: 'Jigsaw Puzzle',       desc: 'Swap puzzle tiles to complete the picture!' },
       { id: 'puzzle-exp',    cat: 'puzzle', free: false, emoji: '🦉', title: 'Puzzle Explorer',     desc: 'Solve Koko’s clever picture riddles.' },
 
-      // Adventures & Discovery (4)
       { id: 'maze-adv',      cat: 'adventure', free: false, emoji: '🗺️', title: 'Maze Adventure',      desc: 'Guide Koko through the forest maze to the golden star!' },
       { id: 'koko-quest',    cat: 'adventure', free: false, emoji: '🦊', title: "Koko's Maze Quest",  desc: 'Collect berries and reach Koko’s cozy treehouse.' },
       { id: 'hidden-obj',    cat: 'adventure', free: false, emoji: '🔭', title: 'Hidden Objects Hunt', desc: 'Find the secret item hiding in Koko’s scene.' },
       { id: 'connect-dots',  cat: 'adventure', free: false, emoji: '✨', title: 'Connect the Dots',    desc: 'Tap numbers 1 to 6 in order to reveal a surprise!' },
 
-      // Learning & Math (6)
       { id: 'rocket-math',   cat: 'math', free: true,  emoji: '🚀', title: 'Rocket Math Blast',     desc: 'Solve fun visual math sums to blast off into space!' },
       { id: 'alpha-word',    cat: 'math', free: true,  emoji: '🔤', title: 'Alphabet Word Builder', desc: 'Pick the missing starting letter A–Z for each picture!' },
       { id: 'count-learn',   cat: 'math', free: false, emoji: '🍎', title: 'Count & Learn',         desc: 'Count the yummy fruits and stars on screen.' },
@@ -1026,7 +793,6 @@
       { id: 'pic-word',      cat: 'math', free: false, emoji: '🖼️', title: 'Picture Word Match',    desc: 'Match the cute picture to the right English word.' },
       { id: 'pattern-chal',  cat: 'math', free: false, emoji: '🔷', title: 'Pattern Challenge',     desc: 'What comes next in the colorful shape pattern?' },
 
-      // Creativity & Fun (6)
       { id: 'balloon-pop',   cat: 'creative', free: false, emoji: '🎈', title: 'Color Balloon Pop',     desc: 'Pop only the balloons matching Koko’s target color!' },
       { id: 'healthy-food',  cat: 'creative', free: false, emoji: '🥦', title: 'Healthy Food Sort',     desc: 'Help Koko pick healthy fruits & veggies!' },
       { id: 'magic-color',   cat: 'creative', free: false, emoji: '🖌️', title: 'Magic Coloring Pad',    desc: 'Paint your own colorful artwork and earn stars!' },
@@ -1035,61 +801,16 @@
       { id: 'star-catch',    cat: 'creative', free: false, emoji: '🌟', title: 'Koko Star Catcher',     desc: 'Tap the glowing shooting stars before they vanish!' }
     ];
 
-    // =========================================================
-    // 4. CERTIFICATES (LEVEL 1, LEVEL 2, ADVANCED)
-    // =========================================================
-    const CERTIFICATES = [
-      { id: 'level1',   title: 'Level 1 Explorer Certificate',      reqStars: 5,  icon: '🥉', desc: 'Awarded for earning your first 5 Stars in Kollomart Kids!' },
-      { id: 'level2',   title: 'Level 2 Super Learner Certificate', reqStars: 15, icon: '🥈', desc: 'Awarded for mastering 15 Stars across math, words & puzzles!' },
-      { id: 'advanced', title: 'Advanced Genius Master Certificate',reqStars: 30, icon: '🥇', desc: 'Awarded to Kollomart Kids Champions who reach 30 Stars!' }
-    ];
-
-    // =========================================================
-    // 5. NAVIGATION, HUD & CATALOG RENDERING
-    // =========================================================
     function syncHud() {
       document.getElementById('kidNameInput').value = state.kidName;
       document.getElementById('stageKidNameLabel').textContent = state.kidName;
       document.getElementById('starCountDisplay').textContent = state.stars;
-      document.getElementById('editionStatusBadge').textContent = state.isFullEdition
-        ? '• Full Edition (All 23 Games Unlocked)'
-        : '• Free Preview (3 Free Games • $2.99 Full)';
-      document.getElementById('certKokoSeal').innerHTML = getKokoSvg('star');
     }
 
     function updateKidName(val) {
       state.kidName = val.trim() || 'Super Explorer';
       document.getElementById('stageKidNameLabel').textContent = state.kidName;
-      const inlineInput = document.getElementById('certInlineNameInput');
-      if (inlineInput && inlineInput.value !== val) inlineInput.value = val;
-      const displayEl = document.getElementById('certDisplayKidName');
-      if (displayEl) displayEl.textContent = state.kidName;
       saveState();
-    }
-
-    function syncCertificateName(val) {
-      const clean = val.trim();
-      state.kidName = clean || 'Super Explorer';
-      document.getElementById('kidNameInput').value = val;
-      document.getElementById('stageKidNameLabel').textContent = state.kidName;
-      document.getElementById('certDisplayKidName').textContent = clean || '____________________';
-      saveState();
-    }
-
-    function toggleEditionMode() {
-      state.isFullEdition = !state.isFullEdition;
-      saveState();
-      syncHud();
-      renderGamesCatalog();
-    }
-
-    function unlockFullLocally() {
-      state.isFullEdition = true;
-      saveState();
-      syncHud();
-      renderGamesCatalog();
-      closeUpgradeModal();
-      setKokoState('finish', 'All 23 games are now unlocked!');
     }
 
     function closeUpgradeModal() {
@@ -1103,29 +824,23 @@
       renderGamesCatalog();
     }
 
-    function setDifficulty(diff, btn) {
-      state.difficulty = diff;
-      saveState();
-      document.querySelectorAll('.controls-strip .pill-group:last-child .pill-btn').forEach(b => b.classList.remove('diff-active'));
-      if (btn) btn.classList.add('diff-active');
-    }
-
-    function showMainView(view) {
-      document.getElementById('gamesHubView').style.display = view === 'games' ? 'block' : 'none';
-      document.getElementById('achievementWallView').style.display = view === 'wall' ? 'block' : 'none';
-      document.getElementById('activeGameStage').style.display = 'none';
-      document.getElementById('navGamesBtn').classList.toggle('active-view', view === 'games');
-      document.getElementById('navWallBtn').classList.toggle('active-view', view === 'wall');
-
-      if (view === 'wall') {
-        renderAchievementWall();
-      } else {
-        setKokoState('choose', null, false);
-      }
-    }
-
     function renderGamesCatalog() {
       const container = document.getElementById('gamesCatalogContainer');
+
+      if (state.categoryFilter === 'free') {
+        const freeList = GAMES.filter(g => g.free);
+        container.innerHTML = `
+          <section class="category-section">
+            <div class="category-header">
+              <h2>🎁 Free Games Open Now</h2>
+              <span class="category-count">3 Free Games</span>
+            </div>
+            <div class="games-grid">${freeList.map(g => renderGameCardHtml(g)).join('')}</div>
+          </section>
+        `;
+        return;
+      }
+
       const visibleCats = state.categoryFilter === 'all'
         ? CATEGORIES
         : CATEGORIES.filter(c => c.id === state.categoryFilter);
@@ -1138,44 +853,41 @@
               <h2>${cat.title}</h2>
               <span class="category-count">${list.length} Games</span>
             </div>
-            <div class="games-grid">
-              ${list.map(g => {
-                const locked = !state.isFullEdition && !g.free;
-                const badge = g.free
-                  ? '<span class="badge-free">FREE</span>'
-                  : (locked ? '<span class="badge-pro">🔒 $2.99 FULL</span>' : '<span class="badge-pro">⭐ FULL</span>');
-                return `
-                  <div class="game-card ${locked ? 'locked-card' : ''}">
-                    <div>
-                      <div class="card-top">
-                        <div class="game-emoji">${g.emoji}</div>
-                        ${badge}
-                      </div>
-                      <h3>${g.title}</h3>
-                      <p>${g.desc}</p>
-                    </div>
-                    <button class="play-card-btn ${locked ? 'locked-btn' : ''}" onclick="launchGame('${g.id}')">
-                      ${locked ? '🔒 Unlock ($2.99)' : '▶ Play Now'}
-                    </button>
-                  </div>
-                `;
-              }).join('')}
-            </div>
+            <div class="games-grid">${list.map(g => renderGameCardHtml(g)).join('')}</div>
           </section>
         `;
       }).join('');
     }
 
-    // =========================================================
-    // 6. GAME ENGINE & ALL 23 PLAYABLE MINI-GAMES
-    // =========================================================
+    function renderGameCardHtml(g) {
+      const locked = !g.free;
+      const badge = g.free
+        ? '<span class="badge-free">FREE</span>'
+        : '<span class="badge-pro">🔒 $2.99 FULL</span>';
+      return `
+        <div class="game-card ${locked ? 'locked-card' : ''}">
+          <div>
+            <div class="card-top">
+              <div class="game-emoji">${g.emoji}</div>
+              ${badge}
+            </div>
+            <h3>${g.title}</h3>
+            <p>${g.desc}</p>
+          </div>
+          <button class="play-card-btn ${locked ? 'locked-btn' : ''}" onclick="launchGame('${g.id}')">
+            ${locked ? '🔒 Unlock ($2.99)' : '▶ Play Now'}
+          </button>
+        </div>
+      `;
+    }
+
     let currentGameId = null;
     let roundStars = 0;
 
     function launchGame(gameId) {
       const game = GAMES.find(g => g.id === gameId);
       if (!game) return;
-      if (!state.isFullEdition && !game.free) {
+      if (!game.free) {
         document.getElementById('upgradeModal').style.display = 'flex';
         return;
       }
@@ -1185,7 +897,6 @@
       document.getElementById('stageRoundStars').textContent = '0';
       document.getElementById('stageGameTitle').textContent = `${game.emoji} ${game.title}`;
       document.getElementById('gamesHubView').style.display = 'none';
-      document.getElementById('achievementWallView').style.display = 'none';
       document.getElementById('activeGameStage').style.display = 'block';
 
       setKokoState('start', 'Ready for a fun challenge?', true);
@@ -1195,14 +906,14 @@
 
     function exitGameToHub() {
       currentGameId = null;
-      showMainView('games');
+      document.getElementById('activeGameStage').style.display = 'none';
+      document.getElementById('gamesHubView').style.display = 'block';
       setKokoState('choose', "Let's play something else!", false);
     }
 
     function awardStar(nextFn) {
       state.stars += 1;
       roundStars += 1;
-      if (currentGameId) state.completedGames[currentGameId] = (state.completedGames[currentGameId] || 0) + 1;
       saveState();
       syncHud();
       document.getElementById('stageRoundStars').textContent = roundStars;
@@ -1226,22 +937,15 @@
       setKokoState('wrong', "Almost! Let's try again!", true);
     }
 
-    function randPick(arr) {
-      return arr[Math.floor(Math.random() * arr.length)];
-    }
-
-    function shuffle(arr) {
-      return [...arr].sort(() => Math.random() - 0.5);
-    }
+    function randPick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+    function shuffle(arr) { return [...arr].sort(() => Math.random() - 0.5); }
 
     function renderQuizRound(box, promptText, visualHtml, options, correctVal, onNext) {
       box.innerHTML = `
         <div class="prompt-big">${promptText}</div>
         ${visualHtml ? `<div class="visual-items">${visualHtml}</div>` : ''}
         <div class="options-row">
-          ${shuffle(options).map(opt => `
-            <button class="opt-btn" data-val="${opt}">${opt}</button>
-          `).join('')}
+          ${shuffle(options).map(opt => `<button class="opt-btn" data-val="${opt}">${opt}</button>`).join('')}
         </div>
       `;
       box.querySelectorAll('.opt-btn').forEach(btn => {
@@ -1258,10 +962,7 @@
 
     function renderGameRound(id) {
       const box = document.getElementById('stageCanvasBox');
-      const isHard = state.difficulty === 'advanced';
-      const isMed = state.difficulty === 'level2';
 
-      // 1. MATCH THE PAIR (Memory)
       if (id === 'match-pair') {
         const pool = ['🐶', '🐱', '🦊', '🐼', '🐸', '🦁'];
         const deck = shuffle([...pool, ...pool]);
@@ -1286,11 +987,8 @@
                 b.classList.add('matched');
                 flipped = [];
                 matchedCount += 2;
-                if (matchedCount === deck.length) {
-                  awardStar(() => renderGameRound('match-pair'));
-                } else {
-                  setKokoState('correct', 'Fantastic! You got a match!', true);
-                }
+                if (matchedCount === deck.length) awardStar(() => renderGameRound('match-pair'));
+                else setKokoState('correct', 'Fantastic! You got a match!', true);
               } else {
                 handleWrongAttempt();
                 setTimeout(() => {
@@ -1305,425 +1003,30 @@
         return;
       }
 
-      // 2. ODD ONE OUT
-      if (id === 'odd-one-out') {
-        const sets = [
-          { items: ['🍎', '🍌', '🍇', '🚗'], odd: '🚗', q: 'Which one is NOT a fruit?' },
-          { items: ['🐶', '🐱', '🐰', '🍕'], odd: '🍕', q: 'Which one is NOT an animal?' },
-          { items: ['☀️', '🌙', '⭐', '👟'], odd: '👟', q: 'Which one is NOT in the sky?' },
-          { items: ['🐟', '🐙', '🐳', '🌲'], odd: '🌲', q: 'Which one does NOT live in the ocean?' }
-        ];
-        const s = randPick(sets);
-        renderQuizRound(box, s.q, '', s.items, s.odd, () => renderGameRound(id));
-        return;
-      }
-
-      // 3. MATCH THE SHADOW
-      if (id === 'match-shadow') {
-        const items = [
-          { pic: '🐘', word: 'Elephant', opts: ['Elephant', 'Giraffe', 'Penguin'] },
-          { pic: '🦖', word: 'Dinosaur', opts: ['Dinosaur', 'Rabbit', 'Turtle'] },
-          { pic: '🦋', word: 'Butterfly', opts: ['Butterfly', 'Dolphin', 'Bear'] },
-          { pic: '🚀', word: 'Rocket', opts: ['Rocket', 'Bicycle', 'Boat'] }
-        ];
-        const item = randPick(items);
-        renderQuizRound(
-          box,
-          'Whose dark shadow is this?',
-          `<span style="filter: brightness(0); display:inline-block;">${item.pic}</span>`,
-          item.opts,
-          item.word,
-          () => renderGameRound(id)
-        );
-        return;
-      }
-
-      // 4. FIND THE DIFFERENCE
-      if (id === 'find-diff') {
-        const boards = [
-          { base: ['🌸','🌸','🌸','🌻','🌸','🌸'], diff: '🌻', q: 'Tap the flower that is different!' },
-          { base: ['🦊','🦊','🐻','🦊','🦊','🦊'], diff: '🐻', q: 'Find the bear hiding among the foxes!' },
-          { base: ['⭐','⭐','⭐','⭐','🌙','⭐'], diff: '🌙', q: 'Tap the moon hiding among the stars!' }
-        ];
-        const b = randPick(boards);
-        box.innerHTML = `
-          <div class="prompt-big">${b.q}</div>
-          <div class="options-row" style="max-width:320px;">
-            ${shuffle(b.base).map(emo => `<button class="opt-btn" style="font-size:2rem;" data-v="${emo}">${emo}</button>`).join('')}
-          </div>
-        `;
-        box.querySelectorAll('.opt-btn').forEach(btn => {
-          btn.onclick = () => btn.dataset.v === b.diff ? awardStar(() => renderGameRound(id)) : handleWrongAttempt(btn);
-        });
-        return;
-      }
-
-      // 5. FOLLOW THE SEQUENCE
-      if (id === 'sequence') {
-        const colors = ['🔴', '🟢', '🔵', '🟡'];
-        const len = isHard ? 4 : (isMed ? 3 : 2);
-        const seq = Array.from({ length: len }, () => randPick(colors));
-        let userStep = 0;
-        box.innerHTML = `
-          <div class="prompt-big">Memorize Koko's sequence, then tap it!</div>
-          <div class="visual-items" id="seqBanner">${seq.join(' ')}</div>
-          <div class="options-row" id="seqButtons" style="opacity:0.4; pointer-events:none;">
-            ${colors.map(c => `<button class="opt-btn" data-c="${c}">${c}</button>`).join('')}
-          </div>
-        `;
-        setTimeout(() => {
-          const banner = document.getElementById('seqBanner');
-          const btns = document.getElementById('seqButtons');
-          if (!banner) return;
-          banner.textContent = '❓ '.repeat(len).trim();
-          btns.style.opacity = '1';
-          btns.style.pointerEvents = 'auto';
-          btns.querySelectorAll('.opt-btn').forEach(btn => {
-            btn.onclick = () => {
-              if (btn.dataset.c === seq[userStep]) {
-                userStep++;
-                banner.textContent = seq.slice(0, userStep).join(' ') + ' ' + '❓ '.repeat(len - userStep);
-                if (userStep === len) awardStar(() => renderGameRound(id));
-              } else {
-                handleWrongAttempt(btn);
-                userStep = 0;
-              }
-            };
-          });
-        }, 1600);
-        return;
-      }
-
-      // 6. JIGSAW PUZZLE & 7. PUZZLE EXPLORER
-      if (id === 'jigsaw' || id === 'puzzle-exp') {
-        const riddles = [
-          { q: 'I have a trunk and big floppy ears. Who am I?', a: '🐘', opts: ['🐘', '🦁', '🐸'] },
-          { q: 'I shine bright in the daytime sky. What am I?', a: '☀️', opts: ['☀️', '🌙', '❄️'] },
-          { q: 'Bees make sweet golden honey inside me!', a: '🍯', opts: ['🍯', '🍕', '🍉'] }
-        ];
-        const r = randPick(riddles);
-        renderQuizRound(box, r.q, '🧩', r.opts, r.a, () => renderGameRound(id));
-        return;
-      }
-
-      // 8. MAZE ADVENTURE & 9. KOKO'S MAZE QUEST
-      if (id === 'maze-adv' || id === 'koko-quest') {
-        let pos = 0;
-        const walls = [1, 6, 8, 11, 13, 17, 18];
-        const goal = 24;
-        const drawMaze = () => {
-          let cells = '';
-          for (let i = 0; i < 25; i++) {
-            const isWall = walls.includes(i);
-            let content = '';
-            if (i === pos) content = '🦊';
-            else if (i === goal) content = id === 'koko-quest' ? '🏡' : '⭐';
-            else if (isWall) content = '🌲';
-            cells += `<div class="maze-cell ${isWall ? 'wall' : ''}">${content}</div>`;
-          }
-          box.innerHTML = `
-            <div class="prompt-big">Guide Koko to the ${id === 'koko-quest' ? 'Treehouse 🏡' : 'Golden Star ⭐'}!</div>
-            <div class="maze-grid">${cells}</div>
-            <div class="options-row">
-              <button class="opt-btn" onclick="moveKokoMaze(-5)">⬆️</button>
-              <button class="opt-btn" onclick="moveKokoMaze(-1)">⬅️</button>
-              <button class="opt-btn" onclick="moveKokoMaze(5)">⬇️</button>
-              <button class="opt-btn" onclick="moveKokoMaze(1)">➡️</button>
-            </div>
-          `;
-        };
-        window.moveKokoMaze = (delta) => {
-          const next = pos + delta;
-          if (next < 0 || next >= 25) return;
-          if (delta === 1 && pos % 5 === 4) return;
-          if (delta === -1 && pos % 5 === 0) return;
-          if (walls.includes(next)) {
-            handleWrongAttempt();
-            return;
-          }
-          pos = next;
-          drawMaze();
-          if (pos === goal) awardStar(() => renderGameRound(id));
-        };
-        drawMaze();
-        return;
-      }
-
-      // 10. HIDDEN OBJECTS HUNT
-      if (id === 'hidden-obj') {
-        const scenes = [
-          { target: '👑', label: 'Golden Crown', grid: ['🌳','🍄','🌸','👑','🐿️','🪨','🌻','🍀'] },
-          { target: '🔑', label: 'Magic Key', grid: ['📚','🧸','🔑','🎨','⚽','🖍️','🧩','🎈'] }
-        ];
-        const sc = randPick(scenes);
-        renderQuizRound(box, `Find the hidden ${sc.label} (${sc.target})!`, '', sc.grid, sc.target, () => renderGameRound(id));
-        return;
-      }
-
-      // 11. CONNECT THE DOTS (1 to 6)
-      if (id === 'connect-dots') {
-        let nextNum = 1;
-        const nums = shuffle([1, 2, 3, 4, 5, 6]);
-        box.innerHTML = `
-          <div class="prompt-big">Tap the numbers in order: 1 → 2 → 3 → 4 → 5 → 6!</div>
-          <div class="visual-items" id="dotProgress">Next: 1</div>
-          <div class="options-row">
-            ${nums.map(n => `<button class="opt-btn" data-n="${n}">${n}</button>`).join('')}
-          </div>
-        `;
-        box.querySelectorAll('.opt-btn').forEach(btn => {
-          btn.onclick = () => {
-            if (Number(btn.dataset.n) === nextNum) {
-              btn.classList.add('correct-flash');
-              btn.disabled = true;
-              nextNum++;
-              document.getElementById('dotProgress').textContent = nextNum <= 6 ? `Next: ${nextNum}` : '🌈 Rainbow Complete!';
-              if (nextNum > 6) awardStar(() => renderGameRound(id));
-            } else {
-              handleWrongAttempt(btn);
-            }
-          };
-        });
-        return;
-      }
-
-      // 12. ROCKET MATH BLAST
       if (id === 'rocket-math') {
-        const max = isHard ? 10 : (isMed ? 7 : 5);
-        const a = Math.floor(Math.random() * max) + 1;
-        const b = Math.floor(Math.random() * max) + 1;
+        const a = Math.floor(Math.random() * 5) + 1;
+        const b = Math.floor(Math.random() * 5) + 1;
         const ans = a + b;
         const opts = Array.from(new Set([ans, ans + 1, Math.max(1, ans - 1), ans + 2])).slice(0, 3);
-        renderQuizRound(
-          box,
-          `Fuel the rocket! What is ${a} + ${b}?`,
-          `${'🍎'.repeat(a)} + ${'🍊'.repeat(b)}`,
-          opts,
-          ans,
-          () => renderGameRound(id)
-        );
+        renderQuizRound(box, `Fuel the rocket! What is ${a} + ${b}?`, `${'🍎'.repeat(a)} + ${'🍊'.repeat(b)}`, opts, ans, () => renderGameRound(id));
         return;
       }
 
-      // 13. ALPHABET WORD BUILDER & 16. PICTURE WORD MATCH
-      if (id === 'alpha-word' || id === 'pic-word') {
+      if (id === 'alpha-word') {
         const words = [
-          { pic: '🦁', word: 'LION', first: 'L', rest: '_ I O N', fakeLetters: ['M', 'B'], fakeWords: ['BEAR', 'FROG'] },
-          { pic: '🍎', word: 'APPLE', first: 'A', rest: '_ P P L E', fakeLetters: ['O', 'E'], fakeWords: ['GRAPE', 'LEMON'] },
-          { pic: '🚀', word: 'ROCKET', first: 'R', rest: '_ O C K E T', fakeLetters: ['S', 'T'], fakeWords: ['TRAIN', 'PLANE'] },
-          { pic: '🐢', word: 'TURTLE', first: 'T', rest: '_ U R T L E', fakeLetters: ['P', 'D'], fakeWords: ['WHALE', 'SNAKE'] }
+          { pic: '🦁', first: 'L', rest: '_ I O N', fakeLetters: ['M', 'B'] },
+          { pic: '🍎', first: 'A', rest: '_ P P L E', fakeLetters: ['O', 'E'] },
+          { pic: '🚀', first: 'R', rest: '_ O C K E T', fakeLetters: ['S', 'T'] },
+          { pic: '🐢', first: 'T', rest: '_ U R T L E', fakeLetters: ['P', 'D'] }
         ];
         const w = randPick(words);
-        if (id === 'alpha-word') {
-          renderQuizRound(box, `Pick the missing letter for ${w.rest}`, w.pic, [w.first, ...w.fakeLetters], w.first, () => renderGameRound(id));
-        } else {
-          renderQuizRound(box, 'Match the picture to its English word!', w.pic, [w.word, ...w.fakeWords], w.word, () => renderGameRound(id));
-        }
-        return;
-      }
-
-      // 14. COUNT & LEARN
-      if (id === 'count-learn') {
-        const count = Math.floor(Math.random() * (isHard ? 9 : 6)) + 2;
-        const icon = randPick(['🍓', '⭐', '🦋', '🍪']);
-        const opts = Array.from(new Set([count, count + 1, Math.max(1, count - 1)]));
-        renderQuizRound(box, 'How many do you count?', icon.repeat(count), opts, count, () => renderGameRound(id));
-        return;
-      }
-
-      // 15. NUMBER HUNT
-      if (id === 'number-hunt') {
-        const target = Math.floor(Math.random() * 15) + 1;
-        const pool = Array.from(new Set([target, target + 2, target + 5, Math.max(1, target - 1), target + 8])).slice(0, 5);
-        renderQuizRound(box, `Tap the number ${target}!`, '🔎', pool, target, () => renderGameRound(id));
-        return;
-      }
-
-      // 17. PATTERN CHALLENGE
-      if (id === 'pattern-chal') {
-        const patterns = [
-          { seq: '🔴 🔵 🔴 🔵 ❓', ans: '🔴', opts: ['🔴', '🟢', '🟡'] },
-          { seq: '⭐ 🌙 ⭐ 🌙 ❓', ans: '⭐', opts: ['⭐', '☀️', '☁️'] },
-          { seq: '🍎 🍌 🍎 🍌 ❓', ans: '🍎', opts: ['🍎', '🍇', '🍉'] }
-        ];
-        const p = randPick(patterns);
-        renderQuizRound(box, 'What comes next in the pattern?', p.seq, p.opts, p.ans, () => renderGameRound(id));
-        return;
-      }
-
-      // 18. COLOR BALLOON POP
-      if (id === 'balloon-pop') {
-        const balloons = [
-          { color: 'Red', emo: '🎈' },
-          { color: 'Blue', emo: '🔵' },
-          { color: 'Yellow', emo: '🟡' },
-          { color: 'Green', emo: '🟢' }
-        ];
-        const target = randPick(balloons);
-        renderQuizRound(box, `Pop the ${target.color} balloon!`, '', balloons.map(b => b.emo), target.emo, () => renderGameRound(id));
-        return;
-      }
-
-      // 19. HEALTHY FOOD SORT
-      if (id === 'healthy-food') {
-        const rounds = [
-          { q: 'Tap the healthy fruit or vegetable for Koko!', good: '🥦', opts: ['🥦', '🍩', '🍭'] },
-          { q: 'Which snack gives Koko super energy?', good: '🍌', opts: ['🍌', '🍟', '🧁'] }
-        ];
-        const r = randPick(rounds);
-        renderQuizRound(box, r.q, '🦊🍽️', r.opts, r.good, () => renderGameRound(id));
-        return;
-      }
-
-      // 20. MAGIC COLORING PAD
-      if (id === 'magic-color') {
-        let activeColor = '#f97316';
-        const shapes = ['⭐', '❤️', '🦋', '🌸', '🚀', '🌈'];
-        box.innerHTML = `
-          <div class="prompt-big">Pick a magic color and tap shapes to paint!</div>
-          <div class="color-palette">
-            ${['#ef4444','#f97316','#eab308','#10b981','#3b82f6','#a855f7'].map((c, idx) => `
-              <div class="swatch ${idx===1?'active-swatch':''}" style="background:${c};" data-color="${c}"></div>
-            `).join('')}
-          </div>
-          <div class="options-row">
-            ${shapes.map(s => `<button class="opt-btn paint-tile" style="font-size:2.2rem;">${s}</button>`).join('')}
-          </div>
-          <button class="play-card-btn" style="max-width:220px; margin-top:18px;" onclick="awardStar(() => renderGameRound('magic-color'))">
-            ✨ Finish Artwork (+1 ⭐)
-          </button>
-        `;
-        box.querySelectorAll('.swatch').forEach(sw => {
-          sw.onclick = () => {
-            box.querySelectorAll('.swatch').forEach(s => s.classList.remove('active-swatch'));
-            sw.classList.add('active-swatch');
-            activeColor = sw.dataset.color;
-          };
-        });
-        box.querySelectorAll('.paint-tile').forEach(pt => {
-          pt.onclick = () => {
-            pt.style.background = activeColor;
-            pt.style.borderColor = activeColor;
-          };
-        });
-        return;
-      }
-
-      // 21. SHAPE BUILDER
-      if (id === 'shape-builder') {
-        const shapes = [
-          { name: 'Triangle', emo: '🔺' },
-          { name: 'Circle', emo: '🟠' },
-          { name: 'Star', emo: '⭐' },
-          { name: 'Square', emo: '🟦' }
-        ];
-        const s = randPick(shapes);
-        renderQuizRound(box, `Tap the ${s.name}!`, '', shapes.map(x => x.emo), s.emo, () => renderGameRound(id));
-        return;
-      }
-
-      // 22. SORTING ADVENTURE
-      if (id === 'sorting-adv') {
-        const items = [
-          { emo: '🐳', home: 'Ocean 🌊', opts: ['Ocean 🌊', 'Sky ☁️', 'Forest 🌲'] },
-          { emo: '🦅', home: 'Sky ☁️', opts: ['Ocean 🌊', 'Sky ☁️', 'Forest 🌲'] },
-          { emo: '🦌', home: 'Forest 🌲', opts: ['Ocean 🌊', 'Sky ☁️', 'Forest 🌲'] }
-        ];
-        const it = randPick(items);
-        renderQuizRound(box, 'Where does this animal live?', it.emo, it.opts, it.home, () => renderGameRound(id));
-        return;
-      }
-
-      // 23. KOKO STAR CATCHER
-      if (id === 'star-catch') {
-        const tiles = shuffle(['⭐', '☁️', '☁️', '☁️', '☁️', '☁️']);
-        renderQuizRound(box, 'Quick! Tap the shining Star ⭐!', '', tiles, '⭐', () => renderGameRound(id));
+        renderQuizRound(box, `Pick the missing letter for ${w.rest}`, w.pic, [w.first, ...w.fakeLetters], w.first, () => renderGameRound(id));
       }
     }
 
-    // =========================================================
-    // 7. ACHIEVEMENT WALL & PRINTABLE PDF CERTIFICATES
-    // =========================================================
-    let activeCertId = null;
-
-    function renderAchievementWall() {
-      const grid = document.getElementById('certificatesGrid');
-      grid.innerHTML = `
-        <div style="grid-column: 1 / -1; background:#fffbeb; border:2px solid #fde68a; border-radius:18px; padding:14px 18px; text-align:center; font-weight:800; color:#92400e;">
-          🔒 Collect the required stars in the games to unlock each certificate, write the child's name on it, and print or save as PDF!
-        </div>
-      ` + CERTIFICATES.map(cert => {
-        const unlocked = state.stars >= cert.reqStars;
-        const pct = Math.min(100, Math.round((state.stars / cert.reqStars) * 100));
-        return `
-          <div class="cert-card ${unlocked ? 'unlocked' : ''}">
-            <div class="cert-badge-icon">${cert.icon}</div>
-            <h3>${cert.title}</h3>
-            <p style="font-size:0.88rem; color:var(--muted); margin-top:6px;">${cert.desc}</p>
-            <div class="cert-progress">
-              <div class="cert-progress-fill" style="width:${pct}%;"></div>
-            </div>
-            <div style="font-weight:900; font-size:0.85rem; margin-bottom:12px;">
-              ${state.stars} / ${cert.reqStars} Stars (${pct}%)
-            </div>
-            <button class="play-card-btn ${unlocked ? '' : 'locked-btn'}" onclick="openCertificate('${cert.id}')">
-              ${unlocked ? '🎓 Open Certificate & Write Name' : `🔒 Locked — Need ${cert.reqStars - state.stars} more Stars`}
-            </button>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function openCertificate(certId) {
-      const cert = CERTIFICATES.find(c => c.id === certId);
-      if (!cert) return;
-      if (state.stars < cert.reqStars) {
-        document.getElementById('certificatePreviewWrapper').style.display = 'none';
-        setKokoState('wrong', `Keep going! Earn ${cert.reqStars - state.stars} more stars to unlock ${cert.title}!`, true);
-        return;
-      }
-
-      activeCertId = certId;
-      document.getElementById('certDisplayTitle').textContent = cert.title;
-      const inlineInput = document.getElementById('certInlineNameInput');
-      const initialName = state.kidName === 'Super Explorer' ? '' : state.kidName;
-      inlineInput.value = initialName;
-      document.getElementById('certDisplayKidName').textContent = initialName || '____________________';
-      document.getElementById('certDisplayBody').textContent = cert.desc;
-      document.getElementById('certDisplayStars').textContent = `⭐ ${state.stars} Stars Earned`;
-      document.getElementById('certDisplayDate').textContent = new Date().toLocaleDateString('en-US', {
-        year: 'numeric', month: 'long', day: 'numeric'
-      });
-
-      const wrapper = document.getElementById('certificatePreviewWrapper');
-      wrapper.style.display = 'block';
-      wrapper.scrollIntoView({ behavior: 'smooth' });
-      inlineInput.focus();
-      setKokoState('finish', `Awesome! Write the child's name on the certificate and print it!`, true);
-    }
-
-    function printUnlockedCertificate() {
-      const cert = CERTIFICATES.find(c => c.id === activeCertId);
-      if (!cert || state.stars < cert.reqStars) {
-        setKokoState('wrong', 'You need to collect the required stars first!', true);
-        return;
-      }
-      const typedName = document.getElementById('certInlineNameInput').value.trim();
-      if (!typedName) {
-        document.getElementById('certInlineNameInput').focus();
-        setKokoState('wrong', "Please write the child's name on the certificate before printing!", true);
-        return;
-      }
-      document.getElementById('certDisplayKidName').textContent = typedName;
-      window.print();
-    }
-
-    // =========================================================
-    // 8. INITIAL BOOT
-    // =========================================================
     syncHud();
     renderGamesCatalog();
-    setKokoState('enter', 'Hi! Welcome to my fun world!', false);
+    setKokoState('enter', 'Hi! Play our 3 free games or unlock all 23 games!', false);
   </script>
 </body>
 </html>
