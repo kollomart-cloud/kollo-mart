@@ -744,6 +744,19 @@
       <div class="certs-grid" id="certificatesGrid"></div>
 
       <div id="certificatePreviewWrapper">
+        <div style="background:#fffbeb; border:2px solid #f59e0b; border-radius:18px; padding:14px 18px; max-width:780px; margin:0 auto 16px; display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:12px;">
+          <label for="certInlineNameInput" style="font-weight:900; color:#92400e; font-size:0.98rem;">
+            ✍️ Write Child's Name on Certificate before Printing:
+          </label>
+          <input
+            type="text"
+            id="certInlineNameInput"
+            placeholder="Enter child's full name..."
+            oninput="syncCertificateName(this.value)"
+            style="padding:9px 14px; border-radius:12px; border:2px solid #f59e0b; font-family:'Fredoka', sans-serif; font-size:1.05rem; font-weight:700; color:#0f172a; min-width:230px; outline:none;"
+          />
+        </div>
+
         <div class="printable-cert" id="printableCertificateArea">
           <div style="font-size:0.9rem; font-weight:900; letter-spacing:2px; color:#b45309; text-transform:uppercase;">
             🦊 Kollomart Kids Official Award
@@ -771,7 +784,7 @@
           </div>
         </div>
 
-        <button class="play-card-btn" style="max-width:280px; margin:0 auto;" onclick="window.print()">
+        <button class="play-card-btn" id="printCertBtn" style="max-width:300px; margin:0 auto;" onclick="printUnlockedCertificate()">
           🖨️ Print / Save Certificate as PDF
         </button>
       </div>
@@ -1047,6 +1060,19 @@
     function updateKidName(val) {
       state.kidName = val.trim() || 'Super Explorer';
       document.getElementById('stageKidNameLabel').textContent = state.kidName;
+      const inlineInput = document.getElementById('certInlineNameInput');
+      if (inlineInput && inlineInput.value !== val) inlineInput.value = val;
+      const displayEl = document.getElementById('certDisplayKidName');
+      if (displayEl) displayEl.textContent = state.kidName;
+      saveState();
+    }
+
+    function syncCertificateName(val) {
+      const clean = val.trim();
+      state.kidName = clean || 'Super Explorer';
+      document.getElementById('kidNameInput').value = val;
+      document.getElementById('stageKidNameLabel').textContent = state.kidName;
+      document.getElementById('certDisplayKidName').textContent = clean || '____________________';
       saveState();
     }
 
@@ -1618,16 +1644,13 @@
     // =========================================================
     // 7. ACHIEVEMENT WALL & PRINTABLE PDF CERTIFICATES
     // =========================================================
+    let activeCertId = null;
+
     function renderAchievementWall() {
       const grid = document.getElementById('certificatesGrid');
       grid.innerHTML = `
-        <div style="grid-column: 1 / -1; background:#fffbeb; border:2px solid #fde68a; border-radius:18px; padding:14px 18px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
-          <div style="font-weight:800; color:#92400e;">
-            🎓 Enter your child's name above, collect stars, and click any unlocked certificate to print or save as PDF!
-          </div>
-          <button class="nav-btn" style="background:#fff;" onclick="openCertificate('level1', true)">
-            👁️ Preview Sample Certificate
-          </button>
+        <div style="grid-column: 1 / -1; background:#fffbeb; border:2px solid #fde68a; border-radius:18px; padding:14px 18px; text-align:center; font-weight:800; color:#92400e;">
+          🔒 Collect the required stars in the games to unlock each certificate, write the child's name on it, and print or save as PDF!
         </div>
       ` + CERTIFICATES.map(cert => {
         const unlocked = state.stars >= cert.reqStars;
@@ -1643,26 +1666,31 @@
             <div style="font-weight:900; font-size:0.85rem; margin-bottom:12px;">
               ${state.stars} / ${cert.reqStars} Stars (${pct}%)
             </div>
-            <button class="play-card-btn ${unlocked ? '' : 'locked-btn'}" onclick="openCertificate('${cert.id}', false)">
-              ${unlocked ? '🖨️ View & Print PDF Certificate' : `🔒 Need ${cert.reqStars - state.stars} more Stars`}
+            <button class="play-card-btn ${unlocked ? '' : 'locked-btn'}" onclick="openCertificate('${cert.id}')">
+              ${unlocked ? '🎓 Open Certificate & Write Name' : `🔒 Locked — Need ${cert.reqStars - state.stars} more Stars`}
             </button>
           </div>
         `;
       }).join('');
     }
 
-    function openCertificate(certId, isPreview = false) {
+    function openCertificate(certId) {
       const cert = CERTIFICATES.find(c => c.id === certId);
       if (!cert) return;
-      if (!isPreview && state.stars < cert.reqStars) {
-        setKokoState('wrong', `Keep going ${state.kidName}! Earn ${cert.reqStars - state.stars} more stars to unlock ${cert.title}!`, true);
+      if (state.stars < cert.reqStars) {
+        document.getElementById('certificatePreviewWrapper').style.display = 'none';
+        setKokoState('wrong', `Keep going! Earn ${cert.reqStars - state.stars} more stars to unlock ${cert.title}!`, true);
         return;
       }
 
+      activeCertId = certId;
       document.getElementById('certDisplayTitle').textContent = cert.title;
-      document.getElementById('certDisplayKidName').textContent = state.kidName;
+      const inlineInput = document.getElementById('certInlineNameInput');
+      const initialName = state.kidName === 'Super Explorer' ? '' : state.kidName;
+      inlineInput.value = initialName;
+      document.getElementById('certDisplayKidName').textContent = initialName || '____________________';
       document.getElementById('certDisplayBody').textContent = cert.desc;
-      document.getElementById('certDisplayStars').textContent = `⭐ ${Math.max(state.stars, cert.reqStars)} Stars`;
+      document.getElementById('certDisplayStars').textContent = `⭐ ${state.stars} Stars Earned`;
       document.getElementById('certDisplayDate').textContent = new Date().toLocaleDateString('en-US', {
         year: 'numeric', month: 'long', day: 'numeric'
       });
@@ -1670,7 +1698,24 @@
       const wrapper = document.getElementById('certificatePreviewWrapper');
       wrapper.style.display = 'block';
       wrapper.scrollIntoView({ behavior: 'smooth' });
-      setKokoState('finish', `Certificate ready to print or save as PDF for ${state.kidName}!`, true);
+      inlineInput.focus();
+      setKokoState('finish', `Awesome! Write the child's name on the certificate and print it!`, true);
+    }
+
+    function printUnlockedCertificate() {
+      const cert = CERTIFICATES.find(c => c.id === activeCertId);
+      if (!cert || state.stars < cert.reqStars) {
+        setKokoState('wrong', 'You need to collect the required stars first!', true);
+        return;
+      }
+      const typedName = document.getElementById('certInlineNameInput').value.trim();
+      if (!typedName) {
+        document.getElementById('certInlineNameInput').focus();
+        setKokoState('wrong', "Please write the child's name on the certificate before printing!", true);
+        return;
+      }
+      document.getElementById('certDisplayKidName').textContent = typedName;
+      window.print();
     }
 
     // =========================================================
