@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kollo Mart — Printable Planners, Kids Coloring Books, Word Search &amp; eBooks ($4 Black Friday Sale)</title>
+    <meta name="description" content="Black Friday & Year-End Sale through Dec 31, 2026: Every digital planner, vision board kit, auto-calculating Excel tracker, AI prompt toolkit, word search book, kids coloring workbook, notebook & romance eBook at Kollo Mart is just $4.">
+    <meta name="keywords" content="Kollo Mart, digital products, $4 sale, Black Friday digital deals, 2027 planner, vision board kit, debt payoff tracker, savings tracker, AI prompt toolkit, word search puzzle book, cruise vacation word search, children coloring book, romance ebooks">
+    <meta name="author" content="Kollo Mart">
+    <link rel="canonical" href="https://kollomart-cloud.github.io/kollo-mart/">
+
+    <!-- Open Graph / Social Sharing Tags -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://kollomart-cloud.github.io/kollo-mart/">
+    <meta property="og:title" content="Kollo Mart — Every Digital Product Just $4 Through Dec 31, 2026">
+    <meta property="og:description" content="32 printable planners, 2027 vision board & finance kits, AI toolkits, word search books, kids coloring books, notebooks, and romance eBooks — instant download for $4.">
+    <meta property="og:image" content="https://github.com/user-attachments/assets/fa9d7952-a085-45a7-b9f0-2d0d0782f759">
+
+    <!-- Twitter Card Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Kollo Mart — $4 Black Friday & Year-End Sale">
+    <meta name="twitter:description" content="32 instant-download digital products for just $4 each through December 31, 2026.">
+    <meta name="twitter:image" content="https://github.com/user-attachments/assets/fa9d7952-a085-45a7-b9f0-2d0d0782f759">
+
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Config for Custom Brand Colors & Typography -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        kolloBlue: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#2563eb',
+                            600: '#1d4ed8',
+                            700: '#1e40af',
+                            900: '#1e3a8a',
+                        },
+                        kolloOrange: {
+                            500: '#f97316',
+                            600: '#ea580c',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Structured data: Store/catalog markup removed because the homepage is a catalog, not a single product page. -->
+
+    <style>
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .product-card { transition: transform 0.25s ease, box-shadow 0.25s ease; }
+        .product-card:hover { transform: translateY(-4px); box-shadow: 0 20px 25px -5px rgb(15 23 42 / 0.08), 0 8px 10px -6px rgb(15 23 42 / 0.05); }
+
+        .filter-pill {
+            transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, filter 0.2s ease;
+            border: 2px solid rgba(255, 255, 255, 0.45);
+            text-shadow: 0 1px 2px rgba(15, 23, 42, 0.22);
+        }
+        .filter-pill:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 10px 18px -4px rgba(15, 23, 42, 0.22);
+        }
+        .filter-pill.active-pill {
+            transform: translateY(-2px) scale(1.04);
+            box-shadow: 0 12px 22px -4px rgba(15, 23, 42, 0.32), 0 0 0 3px rgba(251, 191, 36, 0.75);
+            opacity: 1;
+        }
+        .filter-pill:not(.active-pill) {
+            opacity: 0.92;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-kolloBlue-100 selection:text-kolloBlue-900">
+
+    <!-- Black Friday / Year-End Sale Top Announcement Bar -->
+    <div class="bg-gradient-to-r from-slate-950 via-kolloBlue-900 to-slate-950 text-white text-xs sm:text-sm py-2.5 px-4 text-center border-b border-amber-400/30">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
+            <span class="inline-flex items-center gap-1 font-extrabold text-amber-300 uppercase tracking-wider">
+                🔥 Black Friday &amp; Year-End Sale
+            </span>
+            <span class="text-slate-100">
+                — Every product in our catalog is <strong>JUST $4</strong> through <strong>December 31, 2026</strong>!
+            </span>
+            <a href="#catalog" class="underline font-semibold text-amber-300 hover:text-amber-200 ml-1">
+                Shop $4 Deals →
+            </a>
+        </div>
+    </div>
+
+    <!-- Sticky Top Navigation Header -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20 gap-3 sm:gap-4">
+                <a href="#" onclick="resetFilters()" class="flex items-center gap-2.5 sm:gap-3 shrink-0 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-kolloBlue-600 to-kolloOrange-500 flex items-center justify-center text-white font-display font-extrabold text-xl shadow-md group-hover:scale-105 transition-transform">
+                        K
+                    </div>
+                    <div>
+                        <span class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-slate-900 block leading-none">
+                            Kollo<span class="text-kolloOrange-500">Mart</span>
+                        </span>
+                        <span class="text-[10px] font-semibold tracking-widest uppercase text-slate-400 hidden sm:block mt-0.5">
+                            Digital Marketplace
+                        </span>
+                    </div>
+                </a>
+
+                <div class="hidden md:flex flex-1 max-w-md mx-4">
+                    <div class="relative w-full">
+                        <input
+                            type="text"
+                            id="desktop-search"
+                            oninput="handleSearch(this.value)"
+                            placeholder="Search 2027 vision board, debt tracker, puzzles, coloring..."
+                            class="w-full pl-10 pr-4 py-2.5 bg-slate-100 border border-transparent focus:bg-white focus:border-kolloBlue-500 focus:ring-4 focus:ring-kolloBlue-500/10 rounded-xl text-sm text-slate-800 placeholder-slate-400 outline-none transition-all"
+                        >
+                        <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+                    <a href="kids-zone.html" class="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full bg-gradient-to-r from-rose-500 to-amber-400 hover:from-rose-600 hover:to-amber-500 text-white font-extrabold text-xs sm:text-sm shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all">
+                        <span>🎮</span>
+                        <span>Kids Zone</span>
+                    </a>
+                    <a href="blog.html" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs sm:text-sm border border-slate-200 transition">
+                        <span>📝</span>
+                        <span>Guides &amp; Tips</span>
+                    </a>
+                    <a href="#catalog" onclick="filterCategory('all')" class="px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full bg-kolloBlue-600 hover:bg-kolloBlue-700 text-white font-semibold text-xs sm:text-sm shadow-sm transition-colors">
+                        All 32 Deals
+                    </a>
+                </div>
+            </div>
+
+            <div class="pb-3 md:hidden">
+                <div class="relative w-full">
+                    <input
+                        type="text"
+                        id="mobile-search"
+                        oninput="handleSearch(this.value)"
+                        placeholder="Search planners, trackers, coloring, puzzles..."
+                        class="w-full pl-9 pr-4 py-2 bg-slate-100 border border-transparent focus:bg-white focus:border-kolloBlue-500 rounded-xl text-sm text-slate-800 placeholder-slate-400 outline-none transition-all"
+                    >
+                    <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden bg-white border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold mb-4">
+                        <span class="w-2 h-2 rounded-full bg-kolloOrange-500 animate-pulse"></span>
+                        Black Friday &amp; Year-End Sale • Valid Through Dec 31, 2026
+                    </div>
+
+                    <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 tracking-tight leading-[1.15] mb-4">
+                        Digital Products — <span class="text-kolloBlue-600">Every Single Item Just $4</span>
+                    </h1>
+
+                    <p class="text-slate-600 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 mb-7 leading-relaxed">
+                        Instant-download <strong>2027 vision board &amp; goal kits</strong>, <strong>auto-calculating Excel debt &amp; savings trackers</strong>, <strong>AI prompt toolkits</strong>, <strong>minimalist planners</strong>, <strong>puzzles</strong>, <strong>kids coloring books</strong>, <strong>256-page notebooks</strong>, and <strong>romance eBooks</strong>.
+                    </p>
+
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3">
+                        <a href="#catalog" onclick="filterCategory('all')" class="px-6 py-3.5 rounded-xl bg-kolloBlue-600 hover:bg-kolloBlue-700 text-white font-semibold text-sm sm:text-base shadow-lg shadow-kolloBlue-600/20 transition-all">
+                            Browse All $4 Deals
+                        </a>
+                        <a href="blog.html" class="px-5 py-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 font-semibold text-sm sm:text-base border border-slate-200 transition-all">
+                            📚 Read 2027 Guides
+                        </a>
+                        <a href="kids-zone.html" class="px-5 py-3.5 rounded-full bg-gradient-to-r from-rose-500 to-amber-400 hover:from-rose-600 hover:to-amber-500 text-white font-extrabold text-sm sm:text-base shadow-md transition-all">
+                            🎮 Play Free Kids Zone
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5">
+                    <div class="bg-slate-50 rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-sm">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-purple-800 bg-purple-100 px-3 py-1 rounded-full">
+                                ✨ Featured 2027 Release
+                            </span>
+                            <span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-full">
+                                $4 Sale Price
+                            </span>
+                        </div>
+
+                        <div class="aspect-square w-full max-w-[320px] mx-auto rounded-2xl overflow-hidden bg-white shadow-md border border-slate-200/70 mb-4">
+                            <img
+                                src="https://github.com/user-attachments/assets/fa9d7952-a085-45a7-b9f0-2d0d0782f759"
+                                onerror="this.onerror=null;this.src=buildIllustratedCover('2027 Vision Board & Goal Action Kit', 'notebooks', 32);"
+                                alt="2027 Vision Board & Goal Action Kit"
+                                class="w-full h-full object-cover"
+                            >
+                        </div>
+
+                        <div class="text-center">
+                            <h2 class="font-display font-bold text-lg text-slate-900">
+                                2027 Vision Board &amp; Goal Action Kit
+                            </h2>
+                            <p class="text-xs sm:text-sm text-slate-500 mt-1 mb-4">
+                                Printable 2027 vision worksheets, goal cards &amp; 90-day action kit — just $4.
+                            </p>
+                            <div class="flex items-center justify-center gap-2.5">
+                                <a
+                                    href="https://kollomart.gumroad.com/l/sdmae"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="flex-1 py-2.5 px-4 rounded-xl bg-kolloOrange-500 hover:bg-kolloOrange-600 text-white font-semibold text-sm text-center shadow-sm transition-colors"
+                                >
+                                    Buy Now — $4 ↗
+                                </a>
+                                <button
+                                    onclick="openProductModal(32)"
+                                    class="py-2.5 px-4 rounded-xl bg-white hover:bg-slate-100 text-slate-700 font-semibold text-sm border border-slate-200 transition-colors cursor-pointer"
+                                >
+                                    Details
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Catalog Section -->
+    <main id="catalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+            <div>
+                <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900">
+                    Digital Catalog
+                </h2>
+                <p id="results-count" class="text-sm text-slate-500 mt-1">
+                    Showing all 32 products • Every item $4 through Dec 31, 2026
+                </p>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <label for="sort-select" class="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                    Sort:
+                </label>
+                <select
+                    id="sort-select"
+                    onchange="handleSort(this.value)"
+                    class="bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-sm font-medium text-slate-700 focus:border-kolloBlue-500 focus:ring-2 focus:ring-kolloBlue-500/10 outline-none cursor-pointer"
+                >
+                    <option value="featured">Featured Order</option>
+                    <option value="title-asc">Title: A to Z</option>
+                    <option value="title-desc">Title: Z to A</option>
+                    <option value="savings-desc">Biggest Savings First</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Filter Pills Bar -->
+        <div class="flex items-center gap-2.5 overflow-x-auto py-2 px-1 mb-6 no-scrollbar" id="category-filters">
+            <button onclick="filterCategory('all')" data-cat="all" class="filter-pill active-pill px-4 py-2.5 rounded-full text-xs sm:text-sm font-extrabold whitespace-nowrap bg-gradient-to-r from-rose-500 to-amber-400 text-white shadow-md cursor-pointer">
+                ✨ All Deals (32)
+            </button>
+            <button onclick="filterCategory('notebooks')" data-cat="notebooks" class="filter-pill px-4 py-2.5 rounded-full text-xs sm:text-sm font-extrabold whitespace-nowrap bg-gradient-to-r from-kolloBlue-600 to-indigo-500 text-white shadow-md cursor-pointer">
+                🚀 2027 Planners, Finance &amp; AI (10)
+            </button>
+            <button onclick="filterCategory('kids')" data-cat="kids" class="filter-pill px-4 py-2.5 rounded-full text-xs sm:text-sm font-extrabold whitespace-nowrap bg-gradient-to-r from-sky-500 to-cyan-400 text-white shadow-md cursor-pointer">
+                ✏️ Kids &amp; Learning (2)
+            </button>
+            <button onclick="filterCategory('wordsearch')" data-cat="wordsearch" class="filter-pill px-4 py-2.5 rounded-full text-xs sm:text-sm font-extrabold whitespace-nowrap bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-md cursor-pointer">
+                🧩 Puzzles (10)
+            </button>
+            <button onclick="filterCategory('coloring')" data-cat="coloring" class="filter-pill px-4 py-2.5 rounded-full text-xs sm:text-sm font-extrabold whitespace-nowrap bg-gradient-to-r from-fuchsia-500 to-pink-500 text-white shadow-md cursor-pointer">
+                🎨 Coloring (6)
+            </button>
+            <button onclick="filterCategory('stories')" data-cat="stories" class="filter-pill px-4 py-2.5 rounded-full text-xs sm:text-sm font-extrabold whitespace-nowrap bg-gradient-to-r from-violet-600 to-purple-500 text-white shadow-md cursor-pointer">
+                📖 Stories (4)
+            </button>
+        </div>
+
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+
+        <div id="empty-state" class="hidden text-center py-16 px-4 bg-white rounded-3xl border border-slate-200/80 mt-6">
+            <h3 class="font-display font-bold text-lg text-slate-900 mb-1">No matching products found</h3>
+            <p class="text-sm text-slate-500 mb-5">Try clearing your search term or switching to another category.</p>
+            <button onclick="resetFilters()" class="px-5 py-2.5 rounded-xl bg-kolloBlue-600 hover:bg-kolloBlue-700 text-white text-sm font-semibold transition-colors cursor-pointer">
+                Reset Filters
+            </button>
+        </div>
+    </main>
+
+    <!-- Product Quick-View Modal -->
+    <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs" onclick="closeModalOnBackdrop(event)">
+        <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-slate-200">
+            <div class="grid grid-cols-1 sm:grid-cols-12">
+                <div class="sm:col-span-5 bg-slate-100 flex items-center justify-center p-4 relative">
+                    <img id="modal-img" src="" alt="" class="w-full h-64 sm:h-full object-cover rounded-2xl">
+                    <span id="modal-id-badge" class="absolute top-6 left-6 bg-slate-900/80 text-white text-xs font-bold px-2.5 py-1 rounded-lg">#01</span>
+                </div>
+                <div class="sm:col-span-7 p-6 sm:p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span id="modal-category" class="text-xs font-bold uppercase tracking-wider text-kolloBlue-600 bg-kolloBlue-50 px-2.5 py-1 rounded-md">Category</span>
+                            <button onclick="closeProductModal()" aria-label="Close modal" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-800 flex items-center justify-center transition-colors cursor-pointer">✕</button>
+                        </div>
+                        <h3 id="modal-title" class="font-display font-extrabold text-xl text-slate-900 leading-snug mb-3">Product Title</h3>
+                        <p id="modal-description" class="text-sm text-slate-600 leading-relaxed mb-5">Product description</p>
+                        <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 mb-6">
+                            <div class="flex items-baseline justify-between">
+                                <div>
+                                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 block">Black Friday Price</span>
+                                    <div class="flex items-baseline gap-2.5 mt-0.5">
+                                        <span class="font-display font-extrabold text-3xl text-slate-900">$4</span>
+                                        <span id="modal-original-price" class="text-sm text-slate-400 line-through font-medium">$10</span>
+                                        <span id="modal-savings-badge" class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">Save $6</span>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-medium text-slate-500">Through Dec 31, 2026</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <a id="modal-buy-link" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 px-5 rounded-xl bg-kolloOrange-500 hover:bg-kolloOrange-600 text-white font-semibold text-sm text-center shadow-md shadow-kolloOrange-500/20 transition-colors">
+                            Get Instant Access — $4 ↗
+                        </a>
+                        <button onclick="closeProductModal()" class="py-3 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition-colors cursor-pointer">
+                            Close
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const SALE_PRICE = 4;
+
+        const categoryThemes = {
+            notebooks:  { bg1: '#0f172a', bg2: '#1d4ed8', accent: '#fbbf24', badge: '2027 & PRODUCTIVITY', icon: '📘' },
+            kids:       { bg1: '#0369a1', bg2: '#06b6d4', accent: '#fde047', badge: 'KIDS LEARNING A–Z', icon: '✏️' },
+            wordsearch: { bg1: '#065f46', bg2: '#0d9488', accent: '#6ee7b7', badge: 'PUZZLES', icon: '🧩' },
+            coloring:   { bg1: '#831843', bg2: '#db2777', accent: '#fbcfe8', badge: 'COLORING & ACTIVITY', icon: '🎨' },
+            stories:    { bg1: '#4c1d95', bg2: '#7c3aed', accent: '#ddd6fe', badge: 'ROMANCE EBOOK', icon: '📖' }
+        };
+
+        function wrapCoverText(text, maxChars = 22, maxLines = 3) {
+            const words = String(text).replace(/\(.*?\)/g, '').trim().split(/\s+/);
+            const lines = [];
+            let current = '';
+            for (const w of words) {
+                const candidate = current ? `${current} ${w}` : w;
+                if (candidate.length <= maxChars) {
+                    current = candidate;
+                } else {
+                    if (current) lines.push(current);
+                    current = w;
+                    if (lines.length === maxLines) break;
+                }
+            }
+            if (lines.length < maxLines && current) lines.push(current);
+            return lines;
+        }
+
+        function buildIllustratedCover(title, category, id = 0) {
+            const theme = categoryThemes[category] || categoryThemes.notebooks;
+            const lines = wrapCoverText(title, 22, 3);
+            const lineSvg = lines.map((line, idx) => {
+                const y = 265 + idx * 42;
+                return `<text x="300" y="${y}" text-anchor="middle" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="800">${escapeHtml(line)}</text>`;
+            }).join('');
+
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+                <defs>
+                    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="${theme.bg1}"/>
+                        <stop offset="100%" stop-color="${theme.bg2}"/>
+                    </linearGradient>
+                </defs>
+                <rect width="600" height="600" rx="28" fill="url(#g)"/>
+                <text x="300" y="138" text-anchor="middle" font-size="56">${theme.icon}</text>
+                <rect x="145" y="162" width="310" height="36" rx="18" fill="#ffffff" fill-opacity="0.16"/>
+                <text x="300" y="185" text-anchor="middle" fill="${theme.accent}" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="800" letter-spacing="1.5">${escapeHtml(theme.badge)}</text>
+                ${lineSvg}
+                <rect x="180" y="445" width="240" height="50" rx="25" fill="${theme.accent}"/>
+                <text x="300" y="477" text-anchor="middle" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="900">KOLLO MART • $4</text>
+            </svg>`;
+            return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+        }
+
+        function getProductCover(item) {
+            if (item.image) return item.image;
+            return buildIllustratedCover(item.title, item.category, item.id);
+        }
+
+        const products = [
+            {
+                id: 32,
+                title: "2027 Vision Board & Goal Action Kit",
+                category: "notebooks",
+                categoryLabel: "2027 Planners, Finance & AI",
+                originalPrice: 10,
+                image: "https://github.com/user-attachments/assets/fa9d7952-a085-45a7-b9f0-2d0d0782f759",
+                description: "Turn your 2027 dreams into daily action with printable vision board templates, cut-and-paste goal & affirmation cards, and a structured 90-day action kit.",
+                buyUrl: "https://kollomart.gumroad.com/l/sdmae"
+            },
+            {
+                id: 31,
+                title: "2027 Debt Payoff & Savings Tracker (2 Excel Files + PDF Guide)",
+                category: "notebooks",
+                categoryLabel: "2027 Planners, Finance & AI",
+                originalPrice: 11,
+                image: "https://github.com/user-attachments/assets/cbbfa1e2-8ac9-4c51-a548-73b3da318197",
+                description: "Complete 3-file personal finance bundle featuring 2 auto-calculating Excel spreadsheets plus a step-by-step PDF guide.",
+                buyUrl: "https://kollomart.gumroad.com/l/gaspfh"
+            },
+            {
+                id: 1,
+                title: "AI Productivity Blueprint — 100+ ChatGPT Prompts Toolkit",
+                category: "notebooks",
+                categoryLabel: "2027 Planners, Finance & AI",
+                originalPrice: 10,
+                image: "https://github.com/user-attachments/assets/1f09fecc-d248-4a7d-bcc4-7a4cf6ee4fba",
+                description: "Master daily productivity, content creation, planning, and business workflows with over 100 structured ChatGPT prompts.",
+                buyUrl: "https://kollomart.gumroad.com/l/fzapj"
+            },
+            {
+                id: 2,
+                title: "2027 Minimalist Planner — Color Edition",
+                category: "notebooks",
+                categoryLabel: "2027 Planners, Finance & AI",
+                originalPrice: 10,
+                image: "https://github.com/user-attachments/assets/47b80d59-7b33-40fa-8832-c4b3283ed018",
+                description: "A calm, color-accented 2027 minimalist planner designed for clear goal setting, habit tracking, and daily organization.",
+                buyUrl: "https://kollomart.gumroad.com/l/vpsnvd"
+            },
+            {
+                id: 3,
+                title: "Alphabet Coloring & Learning Book – Trace, Color & Match A–Z",
+                category: "kids",
+                categoryLabel: "Kids & Learning",
+                originalPrice: 10,
+                image: "https://github.com/user-attachments/assets/b530128f-1901-4c1c-bff2-26dcf31c9e03",
+                description: "Early-learning workbook where young learners trace letters A–Z, color illustrations, and match letters.",
+                buyUrl: "https://kollomart.gumroad.com/l/mzrtqn"
+            },
+            {
+                id: 4,
+                title: "Alphabet Handwriting Practice – A–Z: Trace, Write & Learn for Kids",
+                category: "kids",
+                categoryLabel: "Kids & Learning",
+                originalPrice: 10,
+                image: "https://github.com/user-attachments/assets/ab44536f-1485-4162-866e-6023393f257d",
+                description: "Guided A–Z handwriting and letter-formation practice paired with coloring activities.",
+                buyUrl: "https://kollomart.gumroad.com/l/mkgujb"
+            },
+            {
+                id: 5,
+                title: "Pizza Lovers Word Search Puzzle Book",
+                category: "wordsearch",
+                categoryLabel: "Puzzles",
+                originalPrice: 10,
+                image: "https://github.com/user-attachments/assets/b0a1a582-1559-43cf-ba8f-dbc0f212f407",
+                description: "Delicious culinary word search puzzles packed with pizza toppings, ingredients, cheeses, and pizzeria themes.",
+                buyUrl: "https://kollomart.gumroad.com/l/lvzzn"
+            },
+            {
+                id: 6,
+                title: "Color & Spot the Difference – Kids Activity Book",
+                category: "coloring",
+                categoryLabel: "Coloring & Activity",
+                originalPrice: 10,
+                image: "https://github.com/user-attachments/assets/49fe5fd0-3509-4fb4-8604-37e406edfc74",
+                description: "Fun spot-the-difference and coloring activity pages designed to boost observation skills for kids.",
+                buyUrl: "https://kollomart.gumroad.com/l/zmlgwt"
+            },
+            {
+                id: 7,
+                title: "Forest Coloring Book",
+                category: "coloring",
+                categoryLabel: "Coloring & Activity",
+                originalPrice: 10,
+                image: "https://github.com/user-attachments/assets/316052e1-c35d-421d-b6d2-cf6e02836c49",
+                description: "A cozy forest-themed coloring book featuring woodland scenes, trees, and nature illustrations.",
+                buyUrl: "https://kollomart.gumroad.com/l/upupat"
+            },
+            {
+                id: 8,
+                title: "Cruise Vacation Word Search Puzzles",
+                category: "wordsearch",
+                categoryLabel: "Puzzles",
+                originalPrice: 10,
+                image: "https://github.com/user-attachments/assets/909ffdfa-1a9f-4712-86ed-680edc13f406",
+                description: "Cruise vacation-themed word search puzzles with answer keys for relaxing travel and leisure.",
+                buyUrl: "https://kollomart.gumroad.com/l/mfbwqr"
+            },
+            {
+                id: 9,
+                title: "Travel Explorer Word Search",
+                category: "wordsearch",
+                categoryLabel: "Puzzles",
+                originalPrice: 10,
+                image: "https://github.com/user-attachments/assets/4d6cd117-3b1f-4c6b-9a24-26b0309fa1da",
+                description: "Explore destinations, travel terms, and geography through engaging word search puzzles.",
+                buyUrl: "https://kollomart.gumroad.com/l/qeakf"
+            },
+            {
+                id: 10,
+                title: "Camping Adventures Word Search",
+                category: "wordsearch",
+                categoryLabel: "Puzzles",
+                originalPrice: 10,
+                image: "https://github.com/user-attachments/assets/d4491927-02fe-4872-90f8-537f11b95108",
+                description: "Enjoy outdoor-inspired word search puzzles themed around camping, tents, campfires, trails, and nature.",
+                buyUrl: "https://kollomart.gumroad.com/l/zpscd"
+            },
+            {
+                id: 11,
+                title: "Large_Print_Word_Search",
+                category: "wordsearch",
+                categoryLabel: "Puzzles",
+                originalPrice: 10,
+                image: "https://github.com/user-attachments/assets/9e6fd5e4-1714-4c64-8e14-5e06c4546b48",
+                description: "Easy-to-read large print word search puzzles designed for comfortable reading and stress-free fun.",
+                buyUrl: "https://kollomart.gumroad.com/l/bblay"
+            },
+            {
+                id: 12,
+                title: "Healthy Food Word Search",
+                category: "wordsearch",
+                categoryLabel: "Puzzles",
+                originalPrice: 10,
+                image: "https://github.com/user-attachments/assets/47b14b0d-fb65-4d09-b30f-d6db7b0df621",
+                description: "Refreshing word search puzzles themed around wholesome foods, fresh ingredients, nutrition, and healthy eating.",
+                buyUrl: "https://kollomart.gumroad.com/l/vzxcv"
+            },
+            {
+                id: 13,
+                title: "Science & Space Word Search Puzzle Book",
+                category: "wordsearch",
+                categoryLabel: "Puzzles",
+                originalPrice: 10,
+                image: "https://github.com/user-attachments/assets/0b0b7d48-131c-41bf-b2ca-5e81d8468a28",
+                description: "Discover astronomy, planets, physics, and natural wonders through word search puzzles.",
+                buyUrl: "https://kollomart.gumroad.com/l/aqyvo"
+            },
+            {
+                id: 14,
+                title: "Dinosaur Adventure Coloring Book for Kids",
+                category: "coloring",
+                categoryLabel: "Coloring & Activity",
+                originalPrice: 10,
+                image: "https://github.com/user-attachments/assets/684262c5-20ec-4a48-a43c-d4cd1f3dc7e3",
+                description: "Friendly dinosaurs, volcanoes, and prehistoric scenes designed for kids to color.",
+                buyUrl: "https://kollomart.gumroad.com/l/ivkjkl"
+            },
+            {
+                id: 15,
+                title: "Magical Unicorns & Fantasy Coloring Book",
+                category: "coloring",
+                categoryLabel: "Coloring & Activity",
+                originalPrice: 10,
+                image: "https://github.com/user-attachments/assets/69ad19fc-9881-4d79-9feb-bd8c1860300a",
+                description: "Enchanted castles, rainbows, stars, and unicorns ready to color.",
+                buyUrl: "https://kollomart.gumroad.com/l/mvayyf"
+            },
+            {
+                id: 34,
+                title: "coloring book for children",
+                category: "coloring",
+                categoryLabel: "Coloring & Activity",
+                originalPrice: 10,
+                image: "https://github.com/user-attachments/assets/e69063da-7f44-45b0-bc05-fd865c023b38",
+                description: "Fun and engaging printable coloring book for children filled with cute illustrations for creative playtime.",
+                buyUrl: "https://kollomart.gumroad.com/l/vbwmg"
+            },
+            {
+                id: 16,
+                title: "color by number book",
+                category: "coloring",
+                categoryLabel: "Coloring & Activity",
+                originalPrice: 10,
+                image: "https://github.com/user-attachments/assets/cb8b7742-41bc-4ff6-b4ce-c54d31fcba70",
+                description: "Fun and engaging printable color by number book for kids to learn numbers while coloring vibrant illustrations.",
+                buyUrl: "https://kollomart.gumroad.com/l/hkluh"
+            },
+            {
+                id: 17,
+                title: "Cut & Paste Scissor Skills Activity Book for Kids",
+                category: "coloring",
+                categoryLabel: "Coloring & Activity",
+                originalPrice: 10,
+                image: "https://github.com/user-attachments/assets/26215cc3-e3a9-4924-8f74-a1eadb938ead",
+                description: "Hands-on cut-and-paste craft and scissor skills activity pages designed to build fine motor coordination for kids.",
+                buyUrl: "https://kollomart.gumroad.com/l/orysoe"
+            },
+            {
+                id: 20,
+                title: "Cryptogram & Cipher Brain Teasers Puzzle Book",
+                category: "wordsearch",
+                categoryLabel: "Puzzles",
+                originalPrice: 10,
+                image: "https://github.com/user-attachments/assets/3d835b2c-413a-4419-b9b7-ec81c296c062",
+                description: "Encoded quotes and cipher brain-teaser puzzles.",
+                buyUrl: "https://kollomart.gumroad.com/l/drzwxr"
+            },
+            {
+                id: 21,
+                title: "Free Solo Hearts (eBook)",
+                category: "stories",
+                categoryLabel: "Stories & eBooks",
+                originalPrice: 10,
+                image: "https://github.com/user-attachments/assets/42502a0c-adbf-455d-aca5-a06f0249e2b5",
+                description: "An emotional romance story about vulnerability and trust.",
+                buyUrl: "https://kollomart.gumroad.com/l/ogyamf"
+            },
+            {
+                id: 22,
+                title: "Eight Seconds (eBook)",
+                category: "stories",
+                categoryLabel: "Stories & eBooks",
+                originalPrice: 10,
+                image: "https://github.com/user-attachments/assets/86b1643d-68dd-454d-a80c-b8351896e4ed",
+                description: "A fast-paced romance where split-second choices matter.",
+                buyUrl: "https://kollomart.gumroad.com/l/nadzn"
+            },
+            {
+                id: 23,
+                title: "Absolutely Not in Love (eBook)",
+                category: "stories",
+                categoryLabel: "Stories & eBooks",
+                originalPrice: 10,
+                image: "https://github.com/user-attachments/assets/a0aca3a9-fd79-461c-92cc-bffe3cd4e0d4",
+                description: "Banter and slow-burn tension in a contemporary romance.",
+                buyUrl: "https://kollomart.gumroad.com/l/ffbmba"
+            },
+            {
+                id: 24,
+                title: "Between Breaths (eBook)",
+                category: "stories",
+                categoryLabel: "Stories & eBooks",
+                originalPrice: 10,
+                image: "https://github.com/user-attachments/assets/e560d914-06d5-4807-a314-384aa4c4af83",
+                description: "A story of second chances and quiet turning points.",
+                buyUrl: "https://kollomart.gumroad.com/l/uyvrvd"
+            },
+            {
+                id: 33,
+                title: "Coffee lovers word search",
+                category: "wordsearch",
+                categoryLabel: "Puzzles",
+                originalPrice: 10,
+                image: "https://github.com/user-attachments/assets/24a4b27a-ffab-442e-a243-753cf40ec884",
+                description: "Cozy coffee-themed word search puzzles packed with espresso drinks, café culture, roasting terms, and relaxing brain teasers.",
+                buyUrl: "https://kollomart.gumroad.com/l/nxxbyl"
+            },
+            {
+                id: 25,
+                title: "The Compass (256-Page Notebook)",
+                category: "notebooks",
+                categoryLabel: "2027 Planners, Finance & AI",
+                originalPrice: 10,
+                image: "https://github.com/user-attachments/assets/da2cac5f-2121-40c3-a134-daa4a927388e",
+                description: "A spacious 256-page notebook for journaling and notes.",
+                buyUrl: "https://kollomart.gumroad.com/l/bxkarz"
+            },
+            {
+                id: 26,
+                title: "The Mountain (256-Page Notebook)",
+                category: "notebooks",
+                categoryLabel: "2027 Planners, Finance & AI",
+                originalPrice: 10,
+                image: "https://github.com/user-attachments/assets/535ce565-79a6-4e30-bd63-eee6dfafac79",
+                description: "A 256-page notebook built for long-term ambitions.",
+                buyUrl: "https://kollomart.gumroad.com/l/iqnwkcg"
+            },
+            {
+                id: 27,
+                title: "University Notebook 100",
+                category: "notebooks",
+                categoryLabel: "2027 Planners, Finance & AI",
+                originalPrice: 10,
+                image: "https://github.com/user-attachments/assets/62618d85-3db8-4146-98e8-404487dd0bee",
+                description: "A clean 100-page university notebook designed for lectures, study notes, and academic organization.",
+                buyUrl: "https://kollomart.gumroad.com/l/enquyc"
+            },
+            {
+                id: 28,
+                title: "School_Notebook (100 PAGE)",
+                category: "notebooks",
+                categoryLabel: "2027 Planners, Finance & AI",
+                originalPrice: 10,
+                image: "https://github.com/user-attachments/assets/5a540bb3-312f-48d9-b0be-cf7b72d99e76",
+                description: "A 100-page school notebook designed for students, daily class notes, homework, and study organization.",
+                buyUrl: "https://kollomart.gumroad.com/l/nwdqv"
+            },
+            {
+                id: 29,
+                title: "Doctor Notebook",
+                category: "notebooks",
+                categoryLabel: "2027 Planners, Finance & AI",
+                originalPrice: 10,
+                image: "https://github.com/user-attachments/assets/eccbd284-aa32-429d-9af8-b74da1f072db",
+                description: "A professional doctor's notebook designed for clinical notes, patient rounds, medical study, and daily organization.",
+                buyUrl: "https://kollomart.gumroad.com/l/ixcysr"
+            },
+            {
+                id: 30,
+                title: "OFFICE NOTEBOOK",
+                category: "notebooks",
+                categoryLabel: "2027 Planners, Finance & AI",
+                originalPrice: 10,
+                image: "https://github.com/user-attachments/assets/044a2b50-9a27-477c-a1fd-5e2c4bbe7de1",
+                description: "A clean, professional office notebook designed for daily work notes, meetings, project planning, and desk organization.",
+                buyUrl: "https://kollomart.gumroad.com/l/jojnk"
+            }
+        ];
+
+        let activeCategory = 'all';
+        let searchQuery = '';
+        let sortBy = 'featured';
+
+        function formatId(id) { return '#' + String(id).padStart(2, '0'); }
+
+        function getFilteredAndSortedProducts() {
+            const q = searchQuery.trim().toLowerCase();
+            let list = products.filter(item => {
+                const matchesCat = activeCategory === 'all' || item.category === activeCategory;
+                const matchesSearch = !q ||
+                    item.title.toLowerCase().includes(q) ||
+                    item.categoryLabel.toLowerCase().includes(q) ||
+                    item.description.toLowerCase().includes(q) ||
+                    String(item.id).includes(q);
+                return matchesCat && matchesSearch;
+            });
+
+            if (sortBy === 'title-asc') list.sort((a, b) => a.title.localeCompare(b.title));
+            else if (sortBy === 'title-desc') list.sort((a, b) => b.title.localeCompare(a.title));
+            else if (sortBy === 'savings-desc') list.sort((a, b) => (b.originalPrice - SALE_PRICE) - (a.originalPrice - SALE_PRICE) || a.id - b.id);
+            else {
+                list.sort((a, b) => {
+                    if (a.id === 32) return -1;
+                    if (b.id === 32) return 1;
+                    if (a.id === 31) return -1;
+                    if (b.id === 31) return 1;
+                    return a.id - b.id;
+                });
+            }
+            return list;
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('product-grid');
+            const emptyState = document.getElementById('empty-state');
+            const resultsCount = document.getElementById('results-count');
+            const list = getFilteredAndSortedProducts();
+
+            resultsCount.textContent = `Showing ${list.length} of ${products.length} products • Every item $${SALE_PRICE} through Dec 31, 2026`;
+
+            if (list.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            grid.innerHTML = list.map(item => {
+                const savings = item.originalPrice - SALE_PRICE;
+                const coverSrc = getProductCover(item);
+                return `
+                    <article class="product-card bg-white rounded-2xl border border-slate-200/90 overflow-hidden flex flex-col justify-between shadow-xs">
+                        <div>
+                            <div class="relative aspect-square bg-slate-100 overflow-hidden group cursor-pointer" onclick="openProductModal(${item.id})">
+                                <img
+                                    src="${coverSrc}"
+                                    alt="${escapeHtml(item.title)}"
+                                    loading="lazy"
+                                    onerror="this.onerror=null;this.src=buildIllustratedCover('${escapeHtml(item.title)}', '${item.category}', ${item.id});"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                                >
+                                <span class="absolute top-3 left-3 bg-slate-900/80 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg">${formatId(item.id)}</span>
+                                <span class="absolute top-3 right-3 bg-emerald-500 text-white text-[11px] font-extrabold px-2.5 py-1 rounded-lg">Save $${savings}</span>
+                            </div>
+                            <div class="p-4 sm:p-5">
+                                <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-kolloBlue-600 bg-kolloBlue-50 px-2.5 py-0.5 rounded-md mb-2">${escapeHtml(item.categoryLabel)}</span>
+                                <h3 onclick="openProductModal(${item.id})" class="font-display font-bold text-base text-slate-900 leading-snug line-clamp-2 hover:text-kolloBlue-600 cursor-pointer transition-colors mb-2">${escapeHtml(item.title)}</h3>
+                                <p class="text-xs text-slate-500 line-clamp-2 leading-relaxed">${escapeHtml(item.description)}</p>
+                            </div>
+                        </div>
+                        <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+                            <div class="flex items-baseline gap-1.5">
+                                <span class="font-display font-extrabold text-xl text-slate-900">$${SALE_PRICE}</span>
+                                <span class="text-xs text-slate-400 line-through">$${item.originalPrice}</span>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <button onclick="openProductModal(${item.id})" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors cursor-pointer">Details</button>
+                                <a href="${item.buyUrl}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-kolloOrange-500 hover:bg-kolloOrange-600 text-white text-xs font-semibold shadow-xs transition-colors">Buy $4 ↗</a>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function filterCategory(cat) {
+            activeCategory = cat;
+            document.querySelectorAll('.filter-pill').forEach(btn => {
+                btn.classList.toggle('active-pill', btn.dataset.cat === cat);
+            });
+            renderProducts();
+        }
+
+        function handleSearch(value) {
+            searchQuery = value;
+            const d = document.getElementById('desktop-search');
+            const m = document.getElementById('mobile-search');
+            if (d && d.value !== value) d.value = value;
+            if (m && m.value !== value) m.value = value;
+            renderProducts();
+        }
+
+        function handleSort(value) { sortBy = value; renderProducts(); }
+
+        function resetFilters() {
+            activeCategory = 'all'; searchQuery = ''; sortBy = 'featured';
+            const d = document.getElementById('desktop-search');
+            const m = document.getElementById('mobile-search');
+            const s = document.getElementById('sort-select');
+            if (d) d.value = '';
+            if (m) m.value = '';
+            if (s) s.value = 'featured';
+            filterCategory('all');
+        }
+
+        function openProductModal(id) {
+            const item = products.find(p => p.id === id);
+            if (!item) return;
+            const savings = item.originalPrice - SALE_PRICE;
+            const modalImg = document.getElementById('modal-img');
+            modalImg.onerror = function() { this.onerror = null; this.src = buildIllustratedCover(item.title, item.category, item.id); };
+            modalImg.src = getProductCover(item);
+            modalImg.alt = item.title;
+            document.getElementById('modal-id-badge').textContent = formatId(item.id);
+            document.getElementById('modal-category').textContent = item.categoryLabel;
+            document.getElementById('modal-title').textContent = item.title;
+            document.getElementById('modal-description').textContent = item.description;
+            document.getElementById('modal-original-price').textContent = `$${item.originalPrice}`;
+            document.getElementById('modal-savings-badge').textContent = `Save $${savings}`;
+            document.getElementById('modal-buy-link').href = item.buyUrl;
+            const modal = document.getElementById('product-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeProductModal() {
+            const modal = document.getElementById('product-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        function closeModalOnBackdrop(event) { if (event.target.id === 'product-modal') closeProductModal(); }
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeProductModal(); });
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        renderProducts();
+    </script>
+</body>
+</html>
