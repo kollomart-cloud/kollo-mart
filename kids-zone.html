@@ -622,16 +622,19 @@
       box-shadow: var(--shadow);
     }
 
+    .certificate-koko-image { display:block; width:auto; height:170px; max-width:42%; object-fit:contain; margin:14px auto 0; }
     @media print {
+      @page { size: A4 landscape; margin: 10mm; }
       body * { visibility: hidden !important; }
       #certificatePrintArea, #certificatePrintArea * { visibility: visible !important; }
       #certificatePrintArea {
-        display: block !important;
-        position: fixed;
-        inset: 0;
-        width: 100%;
-        box-shadow: none;
+        display: block !important; position: absolute; left: 0; top: 0;
+        width: 100%; margin: 0; padding: 14mm 10mm 8mm; min-height: 180mm;
+        box-shadow: none; border-radius: 0; box-sizing: border-box;
+        page-break-inside: avoid; overflow: hidden;
       }
+      #certificatePrintArea h2 { font-size: 28pt !important; }
+      #certificatePrintArea .certificate-koko-image { height: 165px; max-width: 38%; margin-top: 10px; }
       .no-print { display: none !important; }
     }
 
@@ -664,11 +667,10 @@
   <div class="topbar">
     <div class="edition-pill">
       <span>🦊 Kollomart Kids Zone</span>
-      <span>• 3 Free Games • Full 23 Games ($2.00 – Year-End Offer)</span>
+      <span>🎉 ALL 23 GAMES FREE • THROUGH DECEMBER 31, 2026!</span>
     </div>
     <div style="display:flex; gap:8px; align-items:center;">
       <button class="edition-toggle-btn" id="voiceToggleBtn" onclick="toggleKokoVoice()">🔊 Koko Voice: ON</button>
-      <a href="https://kollomart.gumroad.com" data-gumroad-link target="_blank" rel="noopener noreferrer" class="edition-toggle-btn" style="background:#f59e0b; text-decoration:none; display:inline-block;">🛒 Unlock All 23 Games ($2.00) ↗</a>
     </div>
   </div>
 
@@ -679,7 +681,7 @@
         <div class="brand-logo">🦊</div>
         <div>
           <h1>Kollomart Kids Zone</h1>
-          <p>3 Free Games to Play Now • 20 Full Games on Gumroad ($2.00)</p>
+          <p>🎉 All 23 Games FREE Until December 31, 2026!</p>
         </div>
       </div>
 
@@ -693,7 +695,7 @@
           <span id="starCountDisplay">0</span> Stars
         </div>
         <a href="#achievementWall" class="nav-btn">🏆 Certificates</a>
-        <a href="https://kollomart.gumroad.com" data-gumroad-link target="_blank" rel="noopener noreferrer" class="nav-btn" style="background:#fff7ed; border-color:#f97316; color:#c2410c;">🛒 Gumroad ($2.00) ↗</a>
+        
         <a href="index.html" class="nav-btn">🛍️ Store ($4 Deals)</a>
       </div>
     </header>
@@ -706,20 +708,8 @@
       </div>
       <div class="koko-speech">
         <h3>🦊 Koko says:</h3>
-        <p id="mainKokoText">Hi! Try our 3 free games or unlock all 23 games for $2.00!</p>
+        <p id="mainKokoText">🎉 All 23 games are FREE this December! Let’s play!</p>
       </div>
-    </div>
-
-    <!-- Dedicated Gumroad Full Edition Promo Banner -->
-    <div style="background:linear-gradient(135deg,#1e1b4b 0%,#312e81 60%,#4338ca 100%); color:#fff; border-radius:22px; padding:18px 22px; margin-bottom:20px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; border:3px solid #f59e0b; box-shadow:0 10px 25px -5px rgba(30,27,75,0.28);">
-      <div>
-        <span style="background:#f59e0b; color:#0f172a; font-size:0.75rem; font-weight:900; padding:4px 10px; border-radius:999px; text-transform:uppercase; letter-spacing:0.5px;">🔥 Year-End Special • Through Dec 31, 2026</span>
-        <h2 style="font-size:1.3rem; margin:6px 0 4px; color:#fff;">Want All 23 Interactive Kids Games + Printable Certificates?</h2>
-        <p style="font-size:0.9rem; color:#e0e7ff; font-weight:700;">Instant download on Gumroad — One-time payment of just <strong style="color:#fde047;">$2.00</strong> (No subscriptions!).</p>
-      </div>
-      <a href="https://kollomart.gumroad.com" data-gumroad-link target="_blank" rel="noopener noreferrer" class="play-card-btn" style="width:auto; padding:13px 22px; font-size:1rem; background:linear-gradient(135deg,#f59e0b,#f97316); color:#0f172a; text-decoration:none; display:inline-flex; align-items:center; gap:8px; flex-shrink:0;">
-        🛒 Buy Full Edition on Gumroad ($2.00) ↗
-      </a>
     </div>
 
     <!-- VIEW 1: GAMES HUB -->
@@ -727,7 +717,7 @@
       <div class="controls-strip">
         <div class="pill-group" id="categoryFilterBar">
           <button class="pill-btn active" onclick="setCategoryFilter('all', this)">✨ All (23)</button>
-          <button class="pill-btn" onclick="setCategoryFilter('free', this)">🎁 Free Now (3)</button>
+          <button class="pill-btn" onclick="setCategoryFilter('free', this)">🎁 All 23 Free</button>
           <button class="pill-btn" onclick="setCategoryFilter('puzzle', this)">🧩 Puzzle &amp; Brain (7)</button>
           <button class="pill-btn" onclick="setCategoryFilter('adventure', this)">🧭 Adventures (4)</button>
           <button class="pill-btn" onclick="setCategoryFilter('math', this)">🔢 Learning &amp; Math (6)</button>
@@ -775,48 +765,25 @@
     </div>
   </div>
 
-  <!-- Gumroad $2.00 (Year-End Offer) Upgrade Modal -->
-  <div class="modal-backdrop" id="upgradeModal">
-    <div class="modal-box">
-      <div style="font-size:52px; margin-bottom:8px;">🦊🔒</div>
-      <h2 style="font-size:1.5rem; margin-bottom:8px;">Unlock All 23 Games!</h2>
-      <p style="color:#475569; font-weight:700; margin-bottom:16px; line-height:1.5;">
-        You are playing the <strong>Free Preview (3 Free Games)</strong>. Get the Full Edition with all 23 games, Koko voice encouragement &amp; 3 printable certificates for just <strong>$2.00</strong>! <strong>Year-end special through December 31, 2026.</strong>
-      </p>
-      <div style="display:flex; flex-direction:column; gap:10px;">
-        <a href="https://kollomart.gumroad.com" data-gumroad-link target="_blank" rel="noopener noreferrer" class="play-card-btn" style="text-decoration:none; display:block;">
-          🛒 Get Full Edition on Gumroad ($2.00) ↗
-        </a>
-        <button class="nav-btn" style="justify-content:center;" onclick="closeUpgradeModal()">Back to 3 Free Games</button>
-      </div>
-    </div>
-  </div>
-
   <script>
-    // ضع رابط منتج Gumroad المباشر هنا وسيتحدث تلقائياً في كل أزرار الصفحة:
-    const GUMROAD_PRODUCT_URL = 'https://kollomart.gumroad.com';
-    document.querySelectorAll('[data-gumroad-link]').forEach(el => {
-      el.href = GUMROAD_PRODUCT_URL;
-    });
-
-    const STORAGE_KEY = 'kollomart_kids_free_3games_v1';
+    const STORAGE_KEY = 'kollomart_kids_december_all_free_v1';
     let state = {
       kidName: 'Super Explorer',
       stars: 0,
-      isFullEdition: false, // Strictly 3 free games open; 20 locked for Gumroad $2.00 (Year-End Offer)
+      isFullEdition: true, // December 2026: all 23 games are free
       categoryFilter: 'all'
     };
 
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
       if (saved && typeof saved === 'object') {
-        state = { ...state, ...saved, isFullEdition: false };
+        state = { ...state, ...saved, isFullEdition: true };
       }
     } catch (e) {}
 
     function saveState() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...state, isFullEdition: false }));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...state, isFullEdition: true }));
       } catch (e) {}
     }
 
@@ -907,7 +874,7 @@
     }
 
     const KOKO_STATES = {
-      enter:   { mood: 'happy', badge: '👋', text: 'Hi! Play our 3 free games or unlock all 23 games for $2.00!' },
+      enter:   { mood: 'happy', badge: '👋', text: '🎉 All 23 games are FREE this December! Let’s play!' },
       start:   { mood: 'happy', badge: '👍', text: 'Ready for a fun challenge?' },
       correct: { mood: 'happy', badge: '🎉', text: 'Fantastic! You got it!' },
       wrong:   { mood: 'sad',   badge: '🥺', text: "Almost! Let's try again!" },
@@ -957,7 +924,7 @@
       { id: 'creative',  title: '🎨 Creativity & Fun' }
     ];
 
-    // Exactly 3 free games (free: true) and 20 locked games (free: false)
+    // December 2026 promotion: all 23 games are free
     const GAMES = [
       { id: 'match-pair',    cat: 'puzzle', free: true,  emoji: '🦁', title: 'Match the Pair',      desc: 'Flip cards and match cute animal pairs!' },
       { id: 'odd-one-out',   cat: 'puzzle', free: false, emoji: '🧠', title: 'Odd One Out',         desc: 'Spot which picture does not belong in the group.' },
@@ -965,7 +932,7 @@
       { id: 'find-diff',     cat: 'puzzle', free: false, emoji: '🔍', title: 'Find the Difference', desc: 'Compare two boards and tap the hidden difference!' },
       { id: 'sequence',      cat: 'puzzle', free: false, emoji: '🚦', title: 'Follow the Sequence', desc: 'Watch Koko’s light pattern and repeat it in order.' },
       { id: 'jigsaw',        cat: 'puzzle', free: false, emoji: '🧩', title: 'Jigsaw Puzzle',       desc: 'Swap puzzle tiles to complete the picture!' },
-      { id: 'puzzle-exp',    cat: 'puzzle', free: false, emoji: '🦉', title: 'Puzzle Explorer',     desc: 'Solve Koko’s clever picture riddles.' },
+      { id: 'memory-challenge', cat: 'puzzle', free: false, emoji: '🧠', title: 'Memory Challenge', desc: 'Match animal and object cards across 3 exciting levels!' },
 
       { id: 'maze-adv',      cat: 'adventure', free: false, emoji: '🗺️', title: 'Maze Adventure',      desc: 'Guide Koko through the forest maze to the golden star!' },
       { id: 'koko-quest',    cat: 'adventure', free: false, emoji: '🦊', title: "Koko's Maze Quest",  desc: 'Collect berries and reach Koko’s cozy treehouse.' },
@@ -982,10 +949,12 @@
       { id: 'balloon-pop',   cat: 'creative', free: false, emoji: '🎈', title: 'Color Balloon Pop',     desc: 'Pop only the balloons matching Koko’s target color!' },
       { id: 'healthy-food',  cat: 'creative', free: false, emoji: '🥦', title: 'Healthy Food Sort',     desc: 'Help Koko pick healthy fruits & veggies!' },
       { id: 'magic-color',   cat: 'creative', free: false, emoji: '🖌️', title: 'Magic Coloring Pad',    desc: 'Paint your own colorful artwork and earn stars!' },
-      { id: 'shape-builder', cat: 'creative', free: false, emoji: '🔺', title: 'Shape Builder',         desc: 'Identify circles, triangles, stars & squares.' },
-      { id: 'sorting-adv',   cat: 'creative', free: false, emoji: '🧺', title: 'Sorting Adventure',     desc: 'Sort items into Land, Ocean, or Sky!' },
+      { id: 'word-scramble', cat: 'creative', free: false, emoji: '📝', title: 'Word Scramble', desc: 'Put the mixed-up letters in the right order to spell the picture word!' },
+      { id: 'color-sort',    cat: 'creative', free: false, emoji: '🌈', title: 'Color Sort Challenge', desc: 'Sort colorful objects into matching baskets!' },
       { id: 'star-catch',    cat: 'creative', free: false, emoji: '🌟', title: 'Koko Star Catcher',     desc: 'Tap the glowing shooting stars before they vanish!' }
     ];
+
+    GAMES.forEach(game => { game.free = true; });
 
     const CERTIFICATES = [
       { id: 'cert-1', title: 'Little Explorer Certificate', reqStars: 5,  icon: '🥉', desc: 'Earn 5 Stars in the free games!' },
@@ -1026,8 +995,8 @@
         container.innerHTML = `
           <section class="category-section">
             <div class="category-header">
-              <h2>🎁 Free Games Open Now</h2>
-              <span class="category-count">3 Free Games</span>
+              <h2>🎉 All Games Free for December!</h2>
+              <span class="category-count">23 Games</span>
             </div>
             <div class="games-grid">${freeList.map(g => renderGameCardHtml(g)).join('')}</div>
           </section>
@@ -1054,10 +1023,8 @@
     }
 
     function renderGameCardHtml(g) {
-      const locked = !g.free;
-      const badge = g.free
-        ? '<span class="badge-free">FREE</span>'
-        : '<span class="badge-pro">🔒 $2.00 FULL</span>';
+      const locked = false;
+      const badge = '<span class="badge-free">FREE</span>';
       return `
         <div class="game-card ${locked ? 'locked-card' : ''}">
           <div>
@@ -1069,7 +1036,7 @@
             <p>${g.desc}</p>
           </div>
           <button class="play-card-btn ${locked ? 'locked-btn' : ''}" onclick="launchGame('${g.id}')">
-            ${locked ? '🔒 Unlock ($2.00)' : '▶ Play Now'}
+            ▶ Play Now
           </button>
         </div>
       `;
@@ -1139,6 +1106,7 @@
         <div style="font-size:0.86rem; font-weight:800; color:#64748b; margin-top:12px;">
           Awarded on ${today} • Signed: Koko the Fox 🦊
         </div>
+        <img class="certificate-koko-image" src="data:image/webp;base64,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" alt="Koko the Fox giving a thumbs up" />
         <div class="no-print" style="margin-top:16px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
           <button class="play-card-btn" style="max-width:220px;" onclick="window.print()">🖨️ Print / Save PDF</button>
           <button class="nav-btn" onclick="document.getElementById('certificatePrintArea').style.display='none'">Close Preview</button>
@@ -1157,10 +1125,7 @@
     function launchGame(gameId) {
       const game = GAMES.find(g => g.id === gameId);
       if (!game) return;
-      if (!game.free) {
-        document.getElementById('upgradeModal').style.display = 'flex';
-        return;
-      }
+      // December promotion: every game is available without a purchase.
 
       currentGameId = gameId;
       roundStars = 0;
@@ -1207,20 +1172,31 @@
       setKokoState('wrong', "Almost! Let's try again!", true);
     }
 
+    function showGameCompletion(box, gameTitle, replayId) {
+      box.innerHTML = `<div style="text-align:center;padding:18px"><div style="font-size:4.5rem">🏆🎉</div><div class="prompt-big">${gameTitle} Completed!</div><p style="font-weight:800;color:#475569;margin:12px 0 18px">Fantastic work! You finished every level. Play again or choose another game.</p><button class="play-card-btn" style="max-width:260px;margin:8px auto" onclick="renderGameRound('${replayId}')">🔁 Play Again</button><button class="nav-btn" style="margin:8px auto" onclick="exitGameToHub()">⬅️ Back to Games</button></div>`;
+    }
+
     function randPick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
-    function shuffle(arr) { return [...arr].sort(() => Math.random() - 0.5); }
+    function shuffle(arr) { const out=[...arr]; for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]];} return out; }
 
     function renderQuizRound(box, promptText, visualHtml, options, correctVal, onNext) {
+      // Keep answer choices unique and ensure the correct answer is always present.
+      const uniqueOptions = [...new Set(options.map(String))];
+      if (!uniqueOptions.includes(String(correctVal))) uniqueOptions.push(String(correctVal));
+      let answered = false;
       box.innerHTML = `
         <div class="prompt-big">${promptText}</div>
         ${visualHtml ? `<div class="visual-items">${visualHtml}</div>` : ''}
         <div class="options-row">
-          ${shuffle(options).map(opt => `<button class="opt-btn" data-val="${opt}">${opt}</button>`).join('')}
+          ${shuffle(uniqueOptions).map(opt => `<button class="opt-btn" data-val="${opt}">${opt}</button>`).join('')}
         </div>
       `;
       box.querySelectorAll('.opt-btn').forEach(btn => {
         btn.onclick = () => {
+          if (answered || btn.disabled) return;
           if (String(btn.dataset.val) === String(correctVal)) {
+            answered = true;
+            box.querySelectorAll('.opt-btn').forEach(choice => choice.disabled = true);
             btn.classList.add('correct-flash');
             awardStar(onNext);
           } else {
@@ -1234,52 +1210,479 @@
       const box = document.getElementById('stageCanvasBox');
 
       if (id === 'match-pair') {
-        const pool = ['🐶', '🐱', '🦊', '🐼', '🐸', '🦁'];
-        const deck = shuffle([...pool, ...pool]);
-        let flipped = [];
-        let matchedCount = 0;
-        box.innerHTML = `
-          <div class="prompt-big">Find all 6 matching animal pairs!</div>
-          <div class="mem-grid">
-            ${deck.map((emo, idx) => `<div class="mem-tile" data-idx="${idx}" data-emo="${emo}">❓</div>`).join('')}
-          </div>
-        `;
-        box.querySelectorAll('.mem-tile').forEach(tile => {
-          tile.onclick = () => {
-            if (flipped.length === 2 || tile.classList.contains('revealed') || tile.classList.contains('matched')) return;
-            tile.classList.add('revealed');
-            tile.textContent = tile.dataset.emo;
-            flipped.push(tile);
-            if (flipped.length === 2) {
-              const [a, b] = flipped;
-              if (a.dataset.emo === b.dataset.emo) {
-                a.classList.add('matched');
-                b.classList.add('matched');
-                flipped = [];
-                matchedCount += 2;
-                if (matchedCount === deck.length) awardStar(() => renderGameRound('match-pair'));
-                else setKokoState('correct', 'Fantastic! You got a match!', true);
-              } else {
-                handleWrongAttempt();
-                setTimeout(() => {
-                  a.classList.remove('revealed'); a.textContent = '❓';
-                  b.classList.remove('revealed'); b.textContent = '❓';
-                  flipped = [];
-                }, 750);
-              }
+        const levels = [
+          {pairs:3,pool:['🐶','🐱','🦊','🐼','🐸','🦁']},
+          {pairs:4,pool:['🐶','🐱','🦊','🐼','🐸','🦁','🐵','🐰']},
+          {pairs:5,pool:['🐶','🐱','🦊','🐼','🐸','🦁','🐵','🐰','🐯','🐨']},
+          {pairs:6,pool:['🐶','🐱','🦊','🐼','🐸','🦁','🐵','🐰','🐯','🐨','🦄','🐮']}
+        ];
+        let levelIndex=0;
+        const showLevel=()=>{
+          const level=levels[levelIndex], deck=shuffle([...level.pool.slice(0,level.pairs),...level.pool.slice(0,level.pairs)]);
+          let flipped=[],matchedCount=0,locked=false;
+          box.innerHTML=`<div class="prompt-big">🐾 Match the Pair — Level ${levelIndex+1}/4</div><div style="text-align:center;font-weight:800;margin:8px 0 12px">Find ${level.pairs} animal pairs!</div><div style="text-align:center;font-weight:900;margin-bottom:10px">Pairs: <span id="mp-progress">0/${level.pairs}</span></div><div class="mem-grid" style="grid-template-columns:repeat(4,minmax(48px,68px));gap:8px;max-width:390px;margin:0 auto">${deck.map((emo,idx)=>`<button class="mem-tile" data-idx="${idx}" data-emo="${emo}" style="border:0">❓</button>`).join('')}</div>`;
+          box.querySelectorAll('.mem-tile').forEach(tile=>tile.onclick=()=>{
+            if(locked||flipped.length===2||tile.classList.contains('revealed')||tile.classList.contains('matched'))return;
+            tile.classList.add('revealed');tile.textContent=tile.dataset.emo;flipped.push(tile);
+            if(flipped.length===2){const [a,b]=flipped;if(a.dataset.emo===b.dataset.emo){a.classList.add('matched');b.classList.add('matched');flipped=[];matchedCount++;box.querySelector('#mp-progress').textContent=`${matchedCount}/${level.pairs}`;setKokoState('correct','Fantastic! You found a pair!',true);
+              if(matchedCount===level.pairs){if(levelIndex===levels.length-1)awardStar(()=>showGameCompletion(box,'Match the Pair',id));else{box.insertAdjacentHTML('beforeend',`<button class="play-card-btn" id="mp-next" style="max-width:260px;margin:14px auto">Next Level ➡️</button>`);box.querySelector('#mp-next').onclick=()=>{levelIndex++;showLevel();};}}
+            }else{locked=true;handleWrongAttempt();setTimeout(()=>{a.classList.remove('revealed');a.textContent='❓';b.classList.remove('revealed');b.textContent='❓';flipped=[];locked=false;},750);}}
+          });
+        };showLevel();return;
+      }
+
+      if (id === 'memory-challenge') {
+        const levels = [
+          {pairs:4, pool:['🐶','🐱','🦊','🐼','🐸','🦁','🐵','🐰']},
+          {pairs:6, pool:['🐶','🐱','🦊','🐼','🐸','🦁','🐵','🐰','🐯','🐨']},
+          {pairs:8, pool:['🐶','🐱','🦊','🐼','🐸','🦁','🐵','🐰','🐯','🐨','🦄','🐮']},
+          {pairs:10,pool:['🐶','🐱','🦊','🐼','🐸','🦁','🐵','🐰','🐯','🐨','🦄','🐮']},
+          {pairs:12,pool:['🐶','🐱','🦊','🐼','🐸','🦁','🐵','🐰','🐯','🐨','🦄','🐮']}
+        ];
+        let levelIndex=0, flips=0, matches=0, seconds=0, timer=null, lock=false;
+        const showLevel=()=>{
+          if(timer) clearInterval(timer);
+          const level=levels[levelIndex], deck=shuffle([...level.pool.slice(0,level.pairs),...level.pool.slice(0,level.pairs)]);
+          flips=0;matches=0;seconds=0;lock=false;
+          box.innerHTML=`<div class="prompt-big">🧠 Memory Challenge — Level ${levelIndex+1}/5</div>
+            <div style="display:flex;gap:18px;justify-content:center;flex-wrap:wrap;font-weight:900;margin:8px 0 14px"><span>🃏 Matches: <b id="mc-matches">0/${level.pairs}</b></span><span>🔄 Moves: <b id="mc-moves">0</b></span><span>⏱️ <b id="mc-time">0</b>s</span></div>
+            <div class="mem-grid" style="grid-template-columns:repeat(5,minmax(48px,68px));gap:8px;max-width:390px;margin:0 auto">${deck.map((emo,i)=>`<button class="mem-tile" data-index="${i}" data-emo="${emo}" aria-label="Hidden card" style="border:0">❓</button>`).join('')}</div>
+            <p style="font-weight:800;color:#64748b;margin-top:12px">Flip two cards at a time and find every pair!</p>`;
+          timer=setInterval(()=>{seconds++;const t=box.querySelector('#mc-time');if(t)t.textContent=seconds;},1000);
+          let opened=[];
+          box.querySelectorAll('[data-index]').forEach(tile=>tile.onclick=()=>{
+            if(lock||tile.classList.contains('revealed')||tile.classList.contains('matched'))return;
+            tile.classList.add('revealed');tile.textContent=tile.dataset.emo;opened.push(tile);
+            if(opened.length===2){flips++;box.querySelector('#mc-moves').textContent=flips;const [a,b]=opened;
+              if(a.dataset.emo===b.dataset.emo){a.classList.add('matched');b.classList.add('matched');opened=[];matches++;box.querySelector('#mc-matches').textContent=`${matches}/${level.pairs}`;setKokoState('correct','Wonderful memory! You found a pair!',true);
+                if(matches===level.pairs){clearInterval(timer);if(levelIndex===levels.length-1){setKokoState('finish','You completed all five memory levels!',true);awardStar(()=>showGameCompletion(box,'Memory Challenge',id));}else{box.insertAdjacentHTML('beforeend',`<button class="play-card-btn" id="mc-next" style="max-width:260px;margin:14px auto">Next Level ➡️</button>`);box.querySelector('#mc-next').onclick=()=>{levelIndex++;showLevel();};}}
+              }else{lock=true;handleWrongAttempt();setTimeout(()=>{a.classList.remove('revealed');a.textContent='❓';b.classList.remove('revealed');b.textContent='❓';opened=[];lock=false;},800);}
             }
-          };
-        });
+          });
+        };showLevel();return;
+      }
+
+      if (id === 'connect-dots') {
+        const levels = [
+          {name:'Star',emoji:'⭐',points:[[150,28],[178,88],[244,92],[194,132],[212,198],[150,160],[88,198],[106,132],[56,92],[122,88]]},
+          {name:'Fish',emoji:'🐟',points:[[55,110],[95,70],[165,70],[210,110],[165,150],[95,150],[55,110],[235,75],[235,145],[210,110]]},
+          {name:'Rocket',emoji:'🚀',points:[[150,30],[185,85],[185,145],[210,185],[175,175],[150,205],[125,175],[90,185],[115,145],[115,85],[150,30]]},
+          {name:'House',emoji:'🏠',points:[[60,115],[150,45],[240,115],[220,115],[220,190],[80,190],[80,115],[120,190],[120,145],[180,145],[180,190]]},
+          {name:'Butterfly',emoji:'🦋',points:[[150,115],[110,70],[65,55],[55,110],[105,145],[150,115],[195,145],[245,110],[235,55],[190,70],[150,115],[150,195]]}
+        ];
+        let levelIndex=0, nextPoint=0, completedSegments=[];
+        const showLevel=()=>{
+          const level=levels[levelIndex]; nextPoint=0; completedSegments=[];
+          box.innerHTML=`<div class="prompt-big">✨ Connect the Dots — ${levelIndex+1}/5</div>
+            <div style="text-align:center;font-weight:800;margin:8px 0 12px">Tap the dots in number order to reveal the picture!</div>
+            <div style="max-width:420px;margin:0 auto;position:relative">
+              <svg id="cd-svg" viewBox="0 0 300 230" style="width:100%;background:#eff6ff;border:3px solid #bfdbfe;border-radius:18px;display:block" aria-label="Connect the numbered dots">
+                ${level.points.map((pt,i)=>`<circle cx="${pt[0]}" cy="${pt[1]}" r="12" fill="#fff" stroke="#60a5fa" stroke-width="3"/><text x="${pt[0]}" y="${pt[1]+4}" text-anchor="middle" font-size="11" font-weight="900" fill="#1d4ed8">${i+1}</text>`).join('')}
+              </svg>
+            </div>
+            <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:14px auto;max-width:420px">
+              ${level.points.map((pt,i)=>`<button class="opt-btn" data-dot="${i}" style="min-width:42px;min-height:44px;font-weight:900">${i+1}</button>`).join('')}
+            </div><div id="cd-progress" style="text-align:center;font-weight:900">Next dot: 1 / ${level.points.length}</div>`;
+          const svg=box.querySelector('#cd-svg');
+          box.querySelectorAll('[data-dot]').forEach(btn=>btn.onclick=()=>{
+            const n=Number(btn.dataset.dot);
+            if(n!==nextPoint){handleWrongAttempt(btn);return;}
+            btn.disabled=true;btn.style.background='#d1fae5';btn.style.borderColor='#10b981';
+            const pt=level.points[n];
+            const circle=document.createElementNS('http://www.w3.org/2000/svg','circle');circle.setAttribute('cx',pt[0]);circle.setAttribute('cy',pt[1]);circle.setAttribute('r','12');circle.setAttribute('fill','#10b981');circle.setAttribute('stroke','#047857');circle.setAttribute('stroke-width','3');svg.appendChild(circle);
+            const label=document.createElementNS('http://www.w3.org/2000/svg','text');label.setAttribute('x',pt[0]);label.setAttribute('y',pt[1]+4);label.setAttribute('text-anchor','middle');label.setAttribute('font-size','11');label.setAttribute('font-weight','900');label.setAttribute('fill','#fff');label.textContent=n+1;svg.appendChild(label);
+            if(n>0){const prev=level.points[n-1];const line=document.createElementNS('http://www.w3.org/2000/svg','line');line.setAttribute('x1',prev[0]);line.setAttribute('y1',prev[1]);line.setAttribute('x2',pt[0]);line.setAttribute('y2',pt[1]);line.setAttribute('stroke','#10b981');line.setAttribute('stroke-width','5');line.setAttribute('stroke-linecap','round');svg.insertBefore(line,svg.firstChild);}
+            nextPoint++;box.querySelector('#cd-progress').textContent=nextPoint<level.points.length?`Next dot: ${nextPoint+1} / ${level.points.length}`:'Picture revealed!';
+            if(nextPoint===level.points.length){setKokoState('correct',`Wonderful! You connected the dots and revealed a ${level.name}!`,true);if(levelIndex===levels.length-1)awardStar(()=>showGameCompletion(box,'Connect the Dots',id));else{box.insertAdjacentHTML('beforeend',`<button class="play-card-btn" id="cd-next" style="max-width:260px;margin:14px auto">Next Picture ➡️</button>`);box.querySelector('#cd-next').onclick=()=>{levelIndex++;showLevel();};}}
+          });
+        };showLevel();return;
+      }
+
+      if (id === 'odd-one-out') {
+        const rounds = [
+          { prompt: 'Which one is different?', items: ['🐶','🐱','🐰','🚗'], answer: '🚗', hint: 'Three are animals; one is a vehicle.' },
+          { prompt: 'Find the odd picture!', items: ['🍎','🍌','🍇','⚽'], answer: '⚽', hint: 'Three are fruits; one is a toy.' },
+          { prompt: 'Which one does not belong?', items: ['🚌','🚕','🚲','🐟'], answer: '🐟', hint: 'Three help us travel; one lives in water.' },
+          { prompt: 'Spot the different one!', items: ['⭐','🌙','☀️','🥕'], answer: '🥕', hint: 'Three are things we see in the sky.' },
+          { prompt: 'Pick the odd one out!', items: ['🔺','🔵','🟩','🐸'], answer: '🐸', hint: 'Three are shapes; one is an animal.' }
+        ];
+        const r = randPick(rounds);
+        renderQuizRound(box, r.prompt, `<div style="font-size:2.5rem;display:flex;justify-content:center;gap:16px;flex-wrap:wrap">${r.items.map(x=>`<span>${x}</span>`).join('')}</div>`, r.items, r.answer, () => renderGameRound(id));
         return;
       }
 
-      if (id === 'rocket-math') {
-        const a = Math.floor(Math.random() * 5) + 1;
-        const b = Math.floor(Math.random() * 5) + 1;
-        const ans = a + b;
-        const opts = Array.from(new Set([ans, ans + 1, Math.max(1, ans - 1), ans + 2])).slice(0, 3);
-        renderQuizRound(box, `Fuel the rocket! What is ${a} + ${b}?`, `${'🍎'.repeat(a)} + ${'🍊'.repeat(b)}`, opts, ans, () => renderGameRound(id));
+      if (id === 'match-shadow') {
+        const rounds = [
+          { target: '🐘', choices: ['🐘','🐰','🐻','🦊'] },
+          { target: '🦋', choices: ['🐞','🦋','🐝','🐢'] },
+          { target: '🚂', choices: ['🚗','🚲','🚂','🚀'] },
+          { target: '🍄', choices: ['🌻','🍄','🌵','🍎'] },
+          { target: '🐙', choices: ['🦀','🐠','🐬','🐙'] }
+        ];
+        let roundIndex = 0;
+        const showRound = () => {
+          const r = rounds[roundIndex];
+          box.innerHTML = `
+            <div class="prompt-big">Match the shadow! <span style="font-size:.85em">${roundIndex + 1} / ${rounds.length}</span></div>
+            <div style="font-size:3.5rem;text-align:center;margin:14px 0">${r.target}</div>
+            <div style="text-align:center;font-weight:800;margin-bottom:12px">Which shadow belongs to this picture?</div>
+            <div style="display:grid;grid-template-columns:repeat(2,minmax(100px,1fr));gap:12px;max-width:440px;margin:0 auto">
+              ${shuffle(r.choices).map((choice,i)=>`<button class="opt-btn" data-choice="${choice}" style="min-height:100px;font-size:2.6rem;display:flex;align-items:center;justify-content:center"><span style="filter:brightness(0) saturate(0);opacity:.82">${choice}</span></button>`).join('')}
+            </div>`;
+          box.querySelectorAll('[data-choice]').forEach(btn=>{
+            btn.onclick=()=>{
+              if(btn.dataset.choice===r.target){
+                btn.disabled=true; btn.style.background='#d1fae5'; btn.style.borderColor='#10b981';
+                setKokoState('correct','Great shadow match!',true);
+                if(roundIndex===rounds.length-1) awardStar(()=>showGameCompletion(box,'Match the Shadow',id));
+                else { roundIndex++; setTimeout(showRound,650); }
+              } else handleWrongAttempt(btn);
+            };
+          });
+        };
+        showRound();
         return;
+      }
+
+      if (id === 'find-diff') {
+        const rounds = [
+          { left:['🐶','🌳','☀️','⚽','🌼','🏠'], right:['🐶','🌳','🌙','⚽','🌼','🏠'], changed:2 },
+          { left:['🍎','🍌','🍇','🍓','🥝','🍊'], right:['🍎','🍌','🍇','🍓','🥑','🍊'], changed:4 },
+          { left:['🚗','🚕','🚌','🚲','🚂','🚀'], right:['🚗','🚕','🚌','🛵','🚂','🚀'], changed:3 },
+          { left:['🐠','🐬','🦀','🐙','🐳','🐢'], right:['🐠','🐬','🦀','🐙','🦈','🐢'], changed:4 },
+          { left:['⭐','🌈','☁️','🌙','🌻','🦋'], right:['⭐','🌈','🌧️','🌙','🌻','🦋'], changed:2 }
+        ];
+        let roundIndex = 0;
+        const showRound = () => {
+          const r = rounds[roundIndex];
+          box.innerHTML = `
+            <div class="prompt-big">Find the difference! <span style="font-size:.85em">${roundIndex+1} / ${rounds.length}</span></div>
+            <div style="text-align:center;font-weight:800;margin-bottom:12px">Compare the two pictures and tap the changed picture on the RIGHT.</div>
+            <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:520px;margin:0 auto">
+              <div style="background:#eff6ff;border:3px solid #93c5fd;border-radius:18px;padding:10px"><div style="font-weight:900;text-align:center;margin-bottom:8px">Picture A</div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:7px">${r.left.map(e=>`<div style="font-size:2rem;min-height:62px;display:flex;align-items:center;justify-content:center;background:white;border-radius:12px">${e}</div>`).join('')}</div></div>
+              <div style="background:#fff7ed;border:3px solid #fdba74;border-radius:18px;padding:10px"><div style="font-weight:900;text-align:center;margin-bottom:8px">Picture B</div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:7px">${r.right.map((e,i)=>`<button class="opt-btn" data-diff="${i}" style="font-size:2rem;min-height:62px;padding:4px">${e}</button>`).join('')}</div></div>
+            </div>`;
+          box.querySelectorAll('[data-diff]').forEach(btn=>btn.onclick=()=>{
+            if(Number(btn.dataset.diff)===r.changed){
+              btn.classList.add('correct-flash'); btn.disabled=true; setKokoState('correct','You spotted it! Great eyes!',true);
+              if(roundIndex===rounds.length-1) awardStar(()=>showGameCompletion(box,'Find the Difference',id));
+              else {roundIndex++;setTimeout(showRound,700);}
+            } else handleWrongAttempt(btn);
+          });
+        };
+        showRound();
+        return;
+      }
+
+      if (id === 'sequence') {
+        const colors = [
+          { name:'Red', emoji:'🔴', color:'#ef4444' },
+          { name:'Blue', emoji:'🔵', color:'#3b82f6' },
+          { name:'Yellow', emoji:'🟡', color:'#eab308' },
+          { name:'Green', emoji:'🟢', color:'#22c55e' },
+          { name:'Purple', emoji:'🟣', color:'#a855f7' },
+          { name:'Orange', emoji:'🟠', color:'#f97316' }
+        ];
+        let level = 1, input = [], pattern = [], locked = false;
+        const show = (message='Watch the pattern, then repeat it!') => {
+          box.innerHTML = `
+            <div class="prompt-big">Follow the Sequence 🚦 <span style="font-size:.85em">Level ${level} / 5</span></div>
+            <div style="text-align:center;font-weight:800;margin:8px 0 16px">${message}</div>
+            <div id="seq-display" style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;min-height:64px;margin-bottom:16px"></div>
+            <div style="display:grid;grid-template-columns:repeat(3,minmax(75px,1fr));gap:12px;max-width:420px;margin:0 auto">
+              ${colors.map((c,i)=>`<button class="opt-btn seq-btn" data-seq="${i}" style="font-size:2.1rem;min-height:88px;border:3px solid ${c.color};background:${c.color}18" aria-label="${c.name}">${c.emoji}</button>`).join('')}
+            </div>
+            <div style="text-align:center;margin-top:16px;font-weight:800">Your turn: <span id="seq-progress">0 / ${pattern.length}</span></div>
+            <button id="seq-replay" class="opt-btn" style="display:block;margin:14px auto 0">🔁 Show Pattern Again</button>`;
+          const display = box.querySelector('#seq-display');
+          const replay = () => {
+            display.innerHTML = pattern.map(c=>`<span style="font-size:2.5rem;padding:8px 12px;border-radius:14px;background:#f1f5f9">${c.emoji}</span>`).join('');
+            setTimeout(()=>{ display.innerHTML = `<span style="font-size:1.5rem;color:#64748b">Your turn!</span>`; },Math.max(1200,pattern.length*550));
+          };
+          replay();
+          box.querySelector('#seq-replay').onclick=replay;
+          box.querySelectorAll('[data-seq]').forEach(btn=>btn.onclick=()=>{
+            if(locked) return;
+            const chosen=colors[Number(btn.dataset.seq)];
+            if(chosen.name===pattern[input.length].name){
+              btn.style.transform='scale(.94)'; setTimeout(()=>btn.style.transform='',120);
+              input.push(chosen); box.querySelector('#seq-progress').textContent=`${input.length} / ${pattern.length}`;
+              if(input.length===pattern.length){
+                locked=true; setKokoState('correct','Amazing memory! You followed the sequence!',true);
+                if(level===5) awardStar(()=>showGameCompletion(box,'Follow the Sequence',id));
+                else setTimeout(()=>{level++;input=[];pattern=shuffle(colors).slice(0,Math.min(level+1,5));locked=false;show('Wonderful! Here comes a longer pattern!');},850);
+              }
+            } else {
+              handleWrongAttempt(btn); input=[]; box.querySelector('#seq-progress').textContent=`0 / ${pattern.length}`;
+              setKokoState('wrong','Oops! Try the sequence again.',true);
+            }
+          });
+        };
+        pattern=shuffle(colors).slice(0,2); show();
+        return;
+      }
+
+      if (id === 'jigsaw') {
+        const scenes = [
+          { name:'Sunny Garden', tiles:['🌳','🌷','🌼','🦋','🐝','🌞','🐞','🌿','🌈'] },
+          { name:'Ocean Friends', tiles:['🐠','🐚','🐙','🫧','🐬','🌊','🦀','⭐','🐳'] },
+          { name:'Space Adventure', tiles:['🚀','🌙','⭐','🪐','👽','☄️','🌌','🛰️','✨'] },
+          { name:'Farm Day', tiles:['🐮','🐔','🌾','🐑','🚜','🐷','🌻','🐴','🥕'] },
+          { name:'Dinosaur World', tiles:['🦕','🌋','🦖','🌴','🥚','☀️','🪨','🌿','🦴'] }
+        ];
+        let sceneIndex=0, selected=null, moves=0;
+        const showPuzzle=()=>{
+          const scene=scenes[sceneIndex];
+          let tiles=shuffle(scene.tiles.map((emoji,i)=>({emoji,goal:i})));
+          // Avoid starting already solved.
+          if(tiles.every((t,i)=>t.goal===i)) tiles=shuffle(tiles);
+          moves=0; selected=null;
+          const draw=()=>{
+            box.innerHTML=`<div class="prompt-big">🧩 Jigsaw Puzzle <span style="font-size:.85em">${sceneIndex+1} / ${scenes.length}</span></div>
+              <div style="text-align:center;font-weight:800;margin:8px 0">${scene.name} — tap two tiles to swap them into place!</div>
+              <div style="max-width:340px;margin:0 auto 14px;padding:10px;background:#f8fafc;border:2px dashed #94a3b8;border-radius:16px;text-align:center"><div style="font-weight:800;margin-bottom:6px">Picture Guide</div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:3px;font-size:1.65rem">${scene.tiles.map(e=>`<div style="background:white;border-radius:8px;padding:8px">${e}</div>`).join('')}</div></div>
+              <div id="jigsaw-grid" style="display:grid;grid-template-columns:repeat(3,minmax(75px,1fr));gap:8px;max-width:340px;margin:0 auto">${tiles.map((t,i)=>`<button class="opt-btn" data-tile="${i}" style="min-height:82px;font-size:2.5rem;background:#fff;border:3px solid ${t.goal===i?'#10b981':'#cbd5e1'};border-radius:14px">${t.emoji}</button>`).join('')}</div>
+              <div style="text-align:center;font-weight:800;margin:12px">Moves: <span id="jigsaw-moves">${moves}</span></div>
+              <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap"><button id="jigsaw-shuffle" class="opt-btn">🔀 Shuffle Again</button></div>`;
+            box.querySelectorAll('[data-tile]').forEach(btn=>btn.onclick=()=>{
+              const index=Number(btn.dataset.tile);
+              if(selected===null){selected=index;btn.style.borderColor='#f59e0b';btn.style.boxShadow='0 0 0 3px #fcd34d';return;}
+              if(selected===index){selected=null;draw();return;}
+              const a=tiles[selected],b=tiles[index];[tiles[selected],tiles[index]]=[b,a];moves++;selected=null;
+              if(tiles.every((t,i)=>t.goal===i)){
+                draw();setKokoState('correct','Puzzle complete! Wonderful work!',true);
+                awardStar(()=>{if(sceneIndex===scenes.length-1){showGameCompletion(box,'Jigsaw Puzzle',id);}else{sceneIndex++;showPuzzle();}});
+              }else draw();
+            });
+            box.querySelector('#jigsaw-shuffle').onclick=()=>showPuzzle();
+          };
+          draw();
+        };
+        showPuzzle();
+        return;
+      }
+
+      if (id === 'maze-adv') {
+        const mazes = [
+          { name:'Forest Trail', map:['S..#...','##.#.#.','...#.#.','.###.#.','.....#.','####.#.','......G'] },
+          { name:'Star Valley', map:['S......','##.##..','...#...','...#...','...#...','.......','......G'] },
+          { name:'Koko’s Garden', map:['S......','###.##.','...#...','##...##','...##..','.###...','......G'] },
+          { name:'Rainbow Valley', map:['S......','..###..','......#','###....','....##.','##.....','......G'] },
+          { name:'Starry Woods', map:['S..#...','##.#.#.','...#...','.###...','.......','###.##.','......G'] }
+        ];
+        let mazeIndex=0, pos=[0,0], steps=0, activeKeyHandler=null;
+        const showMaze=()=>{
+          if(activeKeyHandler) document.removeEventListener('keydown',activeKeyHandler);
+          const m=mazes[mazeIndex], rows=m.map.length, cols=m.map[0].length;
+          const draw=()=>{
+            box.innerHTML=`<div class="prompt-big">🗺️ Maze Adventure <span style="font-size:.85em">${mazeIndex+1} / ${mazes.length}</span></div>
+              <div style="text-align:center;font-weight:800;margin:8px 0">${m.name} — guide Koko to the golden star!</div>
+              <div style="text-align:center;margin:8px 0">Moves: <span id="maze-steps">${steps}</span></div>
+              <div id="maze-board" style="display:grid;grid-template-columns:repeat(${cols},minmax(0,1fr));gap:4px;max-width:390px;margin:0 auto;padding:8px;background:#dbeafe;border-radius:16px">
+                ${m.map.map((row,r)=>row.split('').map((cell,c)=>`<div data-cell="${r}-${c}" style="aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:8px;background:${cell==='#'?'#64748b':'#fff'};font-size:clamp(1.1rem,5vw,1.8rem;border:1px solid #cbd5e1">${r===pos[0]&&c===pos[1]?'🦊':cell==='G'?'⭐':''}</div>`).join('')).join('')}
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(3,70px);gap:8px;justify-content:center;margin:16px auto"><span></span><button class="opt-btn" data-move="up">⬆️</button><span></span><button class="opt-btn" data-move="left">⬅️</button><button class="opt-btn" data-move="down">⬇️</button><button class="opt-btn" data-move="right">➡️</button></div>
+              <div style="text-align:center;color:#64748b">Use the arrow keys or the buttons.</div>`;
+            box.querySelectorAll('[data-move]').forEach(btn=>btn.onclick=()=>move(btn.dataset.move));
+          };
+          const move=(dir)=>{
+            let [r,c]=pos; if(dir==='up')r--; if(dir==='down')r++; if(dir==='left')c--; if(dir==='right')c++;
+            if(r<0||c<0||r>=rows||c>=cols||m.map[r][c]==='#')return;
+            pos=[r,c];steps++;
+            if(m.map[r][c]==='G') { draw(); setKokoState('correct','You found the golden star! Amazing!',true); awardStar(()=>{ if(mazeIndex===mazes.length-1){ showGameCompletion(box,'Maze Adventure',id); } else { mazeIndex++;pos=[0,0];steps=0;showMaze(); } }); }
+            else draw();
+          };
+          draw();
+          activeKeyHandler=(e)=>{const keys={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right'};if(keys[e.key]){e.preventDefault();move(keys[e.key]);}};
+          document.addEventListener('keydown',activeKeyHandler);
+          if(!box._mazeCleanupObserver){
+            box._mazeCleanupObserver=new MutationObserver(()=>{if(!box.querySelector('#maze-board')&&activeKeyHandler){document.removeEventListener('keydown',activeKeyHandler);activeKeyHandler=null;box._mazeCleanupObserver.disconnect();box._mazeCleanupObserver=null;}});
+            box._mazeCleanupObserver.observe(box,{childList:true,subtree:true});
+          }
+        };
+        showMaze();
+        return;
+      }
+
+      if (id === 'hidden-obj') {
+        const scenes = [
+          {name:'Sunny Garden', targets:['🌻','🐞','🍎'], items:['🌻','🐞','🍎','🌳','🦋','🐝','🌷','🍄','🐰','🌿','☀️','🍃','🪴','🐦','🌼']},
+          {name:'Toy Room', targets:['🧸','🚂','⚽'], items:['🧸','🚂','⚽','🪁','🪀','🎲','🎨','🪆','🚗','🎈','🧩','🛴','🎯','🪇','🪅']},
+          {name:'Ocean Explorer', targets:['🐙','🐠','⭐'], items:['🐙','🐠','⭐','🐬','🦀','🐚','🪸','🦈','🐳','🦑','🪼','🌊','🐢','🦐','🫧']},
+          {name:'Farm Visit', targets:['🐮','🥕','🐔'], items:['🐮','🥕','🐔','🐷','🐑','🌽','🐴','🚜','🧺','🐥','🌾','🥚','🐐','🍎','🐓']},
+          {name:'Space Station', targets:['🚀','🌙','🪐'], items:['🚀','🌙','🪐','⭐','👽','🛰️','☄️','🌍','🌟','🛸','🌌','🧑‍🚀','🌠','☀️','🔭']}
+        ];
+        let sceneIndex=0, found=0, picked=new Set();
+        const showScene=()=>{
+          const sc=scenes[sceneIndex]; found=0; picked=new Set();
+          const deck=shuffle(sc.items);
+          box.innerHTML=`<div class="prompt-big">🔎 Hidden Objects Hunt — ${sceneIndex+1}/${scenes.length}</div>
+            <div style="text-align:center;font-weight:900;margin:10px 0">Scene: ${sc.name} — find these 3 objects!</div>
+            <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;background:#fef3c7;border:2px solid #f59e0b;border-radius:16px;padding:12px;margin:10px auto;max-width:440px"><span style="font-size:2.2rem">${sc.targets.map(x=>`<span data-target-display="${x}">${x}</span>`).join(' ')}</span></div>
+            <div style="text-align:center;font-weight:900;margin:8px 0">Found: <span id="ho-count">0 / 3</span></div>
+            <div style="display:grid;grid-template-columns:repeat(5,minmax(48px,1fr));gap:8px;max-width:440px;margin:0 auto">${deck.map((e,i)=>`<button class="opt-btn" data-hidden="${i}" data-emoji="${e}" style="font-size:2.1rem;min-height:68px;padding:6px">${e}</button>`).join('')}</div>
+            <div style="text-align:center;font-weight:800;color:#64748b;margin-top:12px">Tap each target in the scene. Look carefully!</div>`;
+          box.querySelectorAll('[data-hidden]').forEach(btn=>btn.onclick=()=>{
+            if(picked.has(btn.dataset.emoji))return;
+            if(sc.targets.includes(btn.dataset.emoji)){
+              picked.add(btn.dataset.emoji);btn.disabled=true;btn.classList.add('correct-flash');
+              const target=box.querySelector(`[data-target-display="${btn.dataset.emoji}"]`);if(target)target.style.opacity='.35';
+              found++;box.querySelector('#ho-count').textContent=`${found} / 3`;setKokoState('correct','You found it! Great detective!',true);
+              if(found===3){if(sceneIndex===scenes.length-1)awardStar(()=>showGameCompletion(box,'Hidden Objects Hunt',id));else{sceneIndex++;setTimeout(showScene,800);}}
+            }else handleWrongAttempt(btn);
+          });
+        };
+        showScene();return;
+      }
+
+      if (id === 'healthy-food') {
+        const rounds = [
+          {title:'Fruit Power', good:['🍎','🍌','🍓','🍊'], bad:['🍩','🍬','🍟','🧁']},
+          {title:'Veggie Heroes', good:['🥦','🥕','🥒','🌽'], bad:['🍫','🍪','🍭','🥤']},
+          {title:'Healthy Breakfast', good:['🥣','🥚','🍞','🥛'], bad:['🍰','🍿','🍟','🍩']},
+          {title:'Smart Snacks', good:['🍏','🥜','🧀','🍇'], bad:['🍬','🧋','🍫','🧁']},
+          {title:'Balanced Plate', good:['🐟','🍚','🥗','🍗'], bad:['🍟','🍕','🍩','🍦']}
+        ];
+        let roundIndex=0, found=0;
+        const showRound=()=>{
+          const r=rounds[roundIndex]; found=0;
+          const items=shuffle([...r.good.map(e=>({e,good:true})),...r.bad.map(e=>({e,good:false}))]);
+          box.innerHTML=`<div class="prompt-big">🥦 Healthy Food Sort <span style="font-size:.85em">${roundIndex+1} / ${rounds.length}</span></div>
+            <div style="text-align:center;font-weight:800;margin:8px 0">${r.title}: choose the nutritious foods for Koko's plate!</div>
+            <div style="display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0"><div style="font-size:2.8rem;padding:12px 20px;border:3px solid #22c55e;background:#dcfce7;border-radius:18px">🥗 Healthy Plate</div><div style="font-weight:900">Picked: <span id="healthy-found">0 / 4</span></div></div>
+            <div style="display:grid;grid-template-columns:repeat(4,minmax(65px,1fr));gap:10px;max-width:440px;margin:0 auto">${items.map((x,i)=>`<button class="opt-btn" data-food="${i}" style="font-size:2.4rem;min-height:78px;padding:8px">${x.e}</button>`).join('')}</div>
+            <div style="text-align:center;color:#64748b;font-weight:700;margin-top:12px">Tap foods that help your body grow and stay healthy!</div>`;
+          box.querySelectorAll('[data-food]').forEach(btn=>btn.onclick=()=>{
+            const item=items[Number(btn.dataset.food)];
+            if(item.good){btn.disabled=true;btn.classList.add('correct-flash');found++;box.querySelector('#healthy-found').textContent=`${found} / 4`;setKokoState('correct','Good choice! A nutritious food!',true);
+              if(found===4){if(roundIndex===rounds.length-1)awardStar(()=>showGameCompletion(box,'Healthy Food Sort',id));else{roundIndex++;setTimeout(showRound,700);}}
+            }else handleWrongAttempt(btn);
+          });
+        };
+        showRound(); return;
+      }
+
+      if (id === 'color-sort') {
+        const rounds = [
+          { name:'Red', color:'#ef4444', items:['🍎','🍓','🚗','❤️'], distractors:['🍌','🐸','🫐','🌻'] },
+          { name:'Blue', color:'#3b82f6', items:['🫐','🐳','🔵','🧢'], distractors:['🍊','🍎','🐸','🌻'] },
+          { name:'Yellow', color:'#eab308', items:['🍌','🌟','🌻','🟡'], distractors:['🍇','🐳','🍓','🥦'] },
+          { name:'Green', color:'#22c55e', items:['🐸','🥦','🍏','🟢'], distractors:['🍌','🍓','🫐','🚗'] },
+          { name:'Orange', color:'#f97316', items:['🍊','🥕','🟠','🦊'], distractors:['🍏','🐳','🍇','🌟'] }
+        ];
+        let roundIndex=0, found=0, chosen=new Set();
+        const showRound=()=>{
+          const r=rounds[roundIndex]; found=0; chosen=new Set();
+          const items=shuffle([...r.items.map(e=>({e,good:true})),...r.distractors.slice(0,4).map(e=>({e,good:false}))]);
+          box.innerHTML=`<div class="prompt-big">🌈 Color Sort <span style="font-size:.85em">${roundIndex+1} / ${rounds.length}</span></div>
+            <div style="font-weight:800;text-align:center;margin:8px 0">Tap only the ${r.name} objects and sort them into Koko's basket!</div>
+            <div style="display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:10px 0"><div style="font-size:3rem;padding:12px 22px;background:${r.color}22;border:3px solid ${r.color};border-radius:18px">${r.name} basket 🧺</div><div style="font-weight:900">Found: <span id="color-sort-found">0 / 4</span></div></div>
+            <div style="display:grid;grid-template-columns:repeat(4,minmax(65px,1fr));gap:10px;max-width:440px;margin:0 auto">${items.map((x,i)=>`<button class="opt-btn" data-sort="${i}" style="font-size:2.4rem;min-height:78px;padding:8px">${x.e}</button>`).join('')}</div>`;
+          box.querySelectorAll('[data-sort]').forEach(btn=>btn.onclick=()=>{
+            const i=Number(btn.dataset.sort), item=items[i]; if(chosen.has(i))return;
+            if(item.good){chosen.add(i);found++;btn.disabled=true;btn.classList.add('correct-flash');document.getElementById('color-sort-found').textContent=`${found} / 4`;setKokoState('correct',`Great! That's ${r.name}!`,true);
+              if(found===4){if(roundIndex===rounds.length-1) awardStar(()=>showGameCompletion(box,'Color Sort',id));else {roundIndex++;setTimeout(showRound,700);}}
+            }else handleWrongAttempt(btn);
+          });
+        };
+        showRound(); return;
+      }
+
+      if (id === 'number-hunt') {
+        const rounds = [
+          {target:2, pool:[1,2,3,4,5,6]},
+          {target:5, pool:[2,3,4,5,6,7,8]},
+          {target:8, pool:[4,6,7,8,9,10,11]},
+          {target:12, pool:[9,10,11,12,13,14,15]},
+          {target:17, pool:[14,15,16,17,18,19,20]}
+        ];
+        let roundIndex=0;
+        const showHunt=()=>{
+          const r=rounds[roundIndex];
+          const tiles=shuffle(r.pool);
+          box.innerHTML=`<div class="prompt-big">🔢 Number Hunt — ${roundIndex+1}/${rounds.length}</div>
+            <div style="text-align:center;font-weight:900;font-size:1.25rem;margin:12px 0">Koko is looking for number <span style="display:inline-flex;align-items:center;justify-content:center;background:#fef3c7;border:3px solid #f59e0b;border-radius:14px;padding:8px 18px;font-size:2rem;color:#92400e">${r.target}</span> — find it!</div>
+            <div style="display:grid;grid-template-columns:repeat(4,minmax(60px,1fr));gap:12px;max-width:420px;margin:0 auto">${tiles.map(n=>`<button class="opt-btn" data-number="${n}" style="font-size:2rem;min-height:76px;font-weight:900">${n}</button>`).join('')}</div>
+            <div style="text-align:center;font-weight:800;color:#64748b;margin-top:14px">Tap the matching number tile!</div>`;
+          box.querySelectorAll('[data-number]').forEach(btn=>btn.onclick=()=>{
+            if(btn.disabled)return;
+            if(Number(btn.dataset.number)===r.target){btn.disabled=true;btn.classList.add('correct-flash');setKokoState('correct',`You found ${r.target}! Great job!`,true);
+              if(roundIndex===rounds.length-1)awardStar(()=>showGameCompletion(box,'Number Hunt',id));else{roundIndex++;setTimeout(showHunt,650);}
+            }else handleWrongAttempt(btn);
+          });
+        };
+        showHunt();return;
+      }
+
+      if (id === 'pic-word') {
+        const rounds = [
+          {pic:'🐶', word:'DOG', choices:['DOG','CAT','SUN']},
+          {pic:'🍎', word:'APPLE', choices:['BALL','APPLE','FISH']},
+          {pic:'🚗', word:'CAR', choices:['CAR','BUS','TREE']},
+          {pic:'🐟', word:'FISH', choices:['BIRD','FISH','CUP']},
+          {pic:'🌞', word:'SUN', choices:['MOON','SUN','STAR']},
+          {pic:'🏠', word:'HOUSE', choices:['HOUSE','HAT','BOOK']},
+          {pic:'🦋', word:'BUTTERFLY', choices:['BUTTERFLY','BEE','FROG']},
+          {pic:'🍌', word:'BANANA', choices:['GRAPE','BANANA','ORANGE']},
+          {pic:'📚', word:'BOOK', choices:['PENCIL','BOOK','CHAIR']},
+          {pic:'🐸', word:'FROG', choices:['FROG','FOX','DUCK']}
+        ];
+        const deck = shuffle(rounds).slice(0,5);
+        let roundIndex = 0;
+        const showPicWord = () => {
+          const r = deck[roundIndex];
+          renderQuizRound(box, `🖼️ Picture Word Match — ${roundIndex+1}/5. Which word matches?`, `<div style="font-size:5rem;text-align:center">${r.pic}</div><div style="font-size:1.1rem;font-weight:800;text-align:center;color:#64748b">Look at the picture and choose its English name!</div>`, r.choices, r.word, () => {
+            if (roundIndex === deck.length-1) awardStar(() => showGameCompletion(box,'Picture Word Match',id));
+            else { roundIndex++; showPicWord(); }
+          });
+        };
+        showPicWord(); return;
+      }
+
+      if (id === 'pattern-chal') {
+        const rounds = [
+          {pattern:['🔴','🔵','🔴','🔵'], answer:'🔴', choices:['🔴','🟢','⭐'] , hint:'The colors alternate red and blue.'},
+          {pattern:['⭐','⭐','🌙','⭐','⭐'], answer:'🌙', choices:['🌙','☀️','⭐'], hint:'Two stars, then a moon.'},
+          {pattern:['🔺','🔵','🔺','🔵','🔺'], answer:'🔵', choices:['🔺','🔵','🟩'], hint:'Triangle, circle, triangle, circle...'},
+          {pattern:['🐶','🐱','🐱','🐶','🐱','🐱'], answer:'🐶', choices:['🐶','🐰','🐱'], hint:'One dog followed by two cats.'},
+          {pattern:['🟢','🟢','🟡','🟢','🟢','🟡'], answer:'🟢', choices:['🟡','🔵','🟢'], hint:'Two green circles, then one yellow circle.'}
+        ];
+        let roundIndex=0;
+        const showPattern=()=>{
+          const r=rounds[roundIndex];
+          renderQuizRound(box, `🔷 Pattern Challenge — ${roundIndex+1}/${rounds.length}. What comes next?`, `<div style="font-size:2.8rem;display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:12px 0">${r.pattern.map(x=>`<span style="background:#eef2ff;border-radius:14px;padding:8px 12px">${x}</span>`).join('')}<span style="background:#fef3c7;border:3px dashed #f59e0b;border-radius:14px;padding:8px 12px">❓</span></div><div style="font-weight:800;text-align:center;color:#64748b">Look closely at the repeating pattern!</div>`, r.choices, r.answer, ()=>{
+            if(roundIndex===rounds.length-1) awardStar(()=>showGameCompletion(box,'Pattern Challenge',id));
+            else {roundIndex++;showPattern();}
+          });
+        };
+        showPattern();return;
+      }
+
+      if (id === 'count-learn') {
+        const rounds = [
+          {items:['🍎','🍎','🍎'], answer:3},
+          {items:['⭐','⭐','⭐','⭐','⭐'], answer:5},
+          {items:['🐸','🐸','🐸','🐸'], answer:4},
+          {items:['🎈','🎈','🎈','🎈','🎈','🎈'], answer:6},
+          {items:['🦋','🦋','🦋','🦋','🦋','🦋','🦋'], answer:7}
+        ];
+        let roundIndex=0;
+        const showCountRound=()=>{
+          const r=rounds[roundIndex];
+          const options=[r.answer, r.answer+1, Math.max(1,r.answer-1), r.answer+2];
+          renderQuizRound(box, `🍎 Count the objects! — ${roundIndex+1}/${rounds.length}`, `<div style="font-size:3rem;display:flex;justify-content:center;gap:8px;flex-wrap:wrap">${r.items.join('')}</div>`, options, r.answer, ()=>{
+            if(roundIndex===rounds.length-1) awardStar(()=>showGameCompletion(box,'Count & Learn',id));
+            else {roundIndex++;showCountRound();}
+          });
+        };
+        showCountRound();return;
+      }
+
+      if (id === 'rocket-math') {
+        const rounds=[];for(let i=0;i<5;i++){const a=1+i,b=2+(i%4);rounds.push({a,b,ans:a+b});}
+        let roundIndex=0;const showMath=()=>{const r=rounds[roundIndex],opts=shuffle([r.ans,r.ans+1,Math.max(1,r.ans-1),r.ans+2]).slice(0,3);
+          renderQuizRound(box,`🚀 Rocket Math — Level ${roundIndex+1}/5: What is ${r.a} + ${r.b}?`,`${'🍎'.repeat(r.a)} + ${'🍊'.repeat(r.b)}`,opts,r.ans,()=>{if(roundIndex===rounds.length-1){showGameCompletion(box,'Rocket Math Blast',id);}else{roundIndex++;showMath();}});
+        };showMath();return;
       }
 
       if (id === 'alpha-word') {
@@ -1287,16 +1690,85 @@
           { pic: '🦁', first: 'L', rest: '_ I O N', fakeLetters: ['M', 'B'] },
           { pic: '🍎', first: 'A', rest: '_ P P L E', fakeLetters: ['O', 'E'] },
           { pic: '🚀', first: 'R', rest: '_ O C K E T', fakeLetters: ['S', 'T'] },
-          { pic: '🐢', first: 'T', rest: '_ U R T L E', fakeLetters: ['P', 'D'] }
+          { pic: '🐢', first: 'T', rest: '_ U R T L E', fakeLetters: ['P', 'D'] },
+          { pic: '🐝', first: 'B', rest: '_ E E', fakeLetters: ['D', 'F'] }
         ];
-        const w = randPick(words);
-        renderQuizRound(box, `Pick the missing letter for ${w.rest}`, w.pic, [w.first, ...w.fakeLetters], w.first, () => renderGameRound(id));
+        let roundIndex=0;const showLetter=()=>{const w=words[roundIndex];renderQuizRound(box,`🔤 Alphabet Word Builder — Level ${roundIndex+1}/5: Pick the missing letter (${w.rest})`,w.pic,[w.first,...w.fakeLetters],w.first,()=>{if(roundIndex===words.length-1)showGameCompletion(box,'Alphabet Word Builder',id);else{roundIndex++;showLetter();}});};showLetter();return;
       }
+
+      if (id === 'balloon-pop') {
+        const levels=[
+          {color:'RED',target:'🔴',good:['🍎','🍓','❤️','🚗'],bad:['🍌','🐸','🔵','🌻']},
+          {color:'BLUE',target:'🔵',good:['🫐','🐳','💙','🧢'],bad:['🍊','🍎','🐸','🌻']},
+          {color:'YELLOW',target:'🟡',good:['🍌','🌟','🌻','⭐'],bad:['🍇','🐳','🍓','🥦']},
+          {color:'GREEN',target:'🟢',good:['🐸','🥦','🍏','🌿'],bad:['🍌','🍓','🫐','🚗']},
+          {color:'ORANGE',target:'🟠',good:['🍊','🥕','🟠','🦊'],bad:['🍏','🐳','🍇','🌟']}
+        ]; let li=0,popped=0;
+        const show=()=>{const r=levels[li];popped=0;const deck=shuffle([...r.good.map(e=>({e,good:true})),...r.bad.map(e=>({e,good:false}))]);
+          box.innerHTML=`<div class="prompt-big">🎈 Color Balloon Pop — Level ${li+1}/5</div><div style="text-align:center;font-weight:900;margin:10px">Pop only ${r.color} balloons! 🎯 <span id="bp-count">0/4</span></div><div style="display:grid;grid-template-columns:repeat(4,minmax(60px,1fr));gap:10px;max-width:420px;margin:auto">${deck.map((x,i)=>`<button class="opt-btn" data-i="${i}" style="font-size:2.4rem;min-height:78px">${x.e}</button>`).join('')}</div>`;
+          box.querySelectorAll('[data-i]').forEach(btn=>btn.onclick=()=>{const x=deck[+btn.dataset.i];if(btn.disabled)return;if(x.good){btn.disabled=true;btn.textContent='💥';btn.classList.add('correct-flash');popped++;box.querySelector('#bp-count').textContent=`${popped}/4`;setKokoState('correct','Pop! Perfect color!',true);if(popped===4){if(li===4)awardStar(()=>showGameCompletion(box,'Color Balloon Pop',id));else{box.insertAdjacentHTML('beforeend','<button class="play-card-btn" id="bp-next" style="margin:12px auto">Next Level ➡️</button>');box.querySelector('#bp-next').onclick=()=>{li++;show();};}}}else handleWrongAttempt(btn);});};show();return;
+      }
+
+      if (id === 'magic-color') {
+        const levels=[{name:'Star',emoji:'⭐',colors:['#facc15','#fb7185','#60a5fa']},{name:'Flower',emoji:'🌸',colors:['#fb7185','#a78bfa','#facc15']},{name:'Rainbow',emoji:'🌈',colors:['#fb7185','#facc15','#60a5fa']},{name:'Butterfly',emoji:'🦋',colors:['#60a5fa','#34d399','#a78bfa']},{name:'Rocket',emoji:'🚀',colors:['#f97316','#60a5fa','#34d399']}];let li=0;
+        const show=()=>{const r=levels[li];let count=0;box.innerHTML=`<div class="prompt-big">🖌️ Magic Coloring Pad — ${li+1}/5</div><div style="text-align:center;font-weight:800;margin:8px">Color the ${r.name}! Choose a color and tap the picture area.</div><div id="mc-art" style="font-size:7rem;text-align:center;padding:28px;border:3px dashed #cbd5e1;border-radius:20px;margin:12px auto;max-width:360px;cursor:pointer">${r.emoji}</div><div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap">${r.colors.map((c,i)=>`<button data-color="${c}" style="width:55px;height:55px;border-radius:50%;background:${c};border:3px solid white;box-shadow:0 0 0 2px #64748b" aria-label="Color ${i+1}"></button>`).join('')}</div><p style="text-align:center">Color choices made: <b id="mc-colorcount">0</b></p><button id="mc-finish" class="play-card-btn" style="margin:12px auto">Finish Artwork ➡️</button>`;let color=r.colors[0];box.querySelectorAll('[data-color]').forEach(b=>b.onclick=()=>{color=b.dataset.color;box.querySelector('#mc-art').style.textShadow=`0 0 24px ${color}`;});box.querySelector('#mc-art').onclick=()=>{count++;box.querySelector('#mc-colorcount').textContent=count;box.querySelector('#mc-art').style.filter=`hue-rotate(${count*40}deg)`;setKokoState('correct','Lovely coloring! Keep creating!',false);};box.querySelector('#mc-finish').onclick=()=>{if(count<3){setKokoState('wrong','Tap your artwork at least 3 times before finishing!',false);return;}if(li===4)awardStar(()=>showGameCompletion(box,'Magic Coloring Pad',id));else{li++;show();}};};show();return;
+      }
+
+      if (id === 'star-catch') {
+        const levels=[{goal:3,deck:['🌟','⭐','✨','💫','☄️']},{goal:4,deck:['🌟','⭐','✨','💫','☄️','🌙']},{goal:5,deck:['🌟','⭐','✨','💫','☄️','🌙','🪐']},{goal:6,deck:['🌟','⭐','✨','💫','☄️','🌙','🪐','🌠']},{goal:7,deck:['🌟','⭐','✨','💫','☄️','🌙','🪐','🌠','🚀']}];let li=0,caught=0;
+        const show=()=>{const r=levels[li];caught=0;let deck=shuffle([...Array(r.goal).fill('🌟'),...r.deck.filter(e=>e!=='🌟').slice(0,8)]);box.innerHTML=`<div class="prompt-big">🌟 Koko Star Catcher — ${li+1}/5</div><div style="text-align:center;font-weight:900;margin:10px">Tap the golden stars! <span id="sc-count">0/${r.goal}</span></div><div style="display:grid;grid-template-columns:repeat(4,minmax(60px,1fr));gap:10px;max-width:420px;margin:auto">${deck.map((e,i)=>`<button class="opt-btn" data-i="${i}" style="font-size:2.3rem;min-height:72px">${e}</button>`).join('')}</div>`;box.querySelectorAll('[data-i]').forEach(btn=>btn.onclick=()=>{if(btn.disabled)return;if(deck[+btn.dataset.i]==='🌟'){btn.disabled=true;btn.textContent='✨';caught++;box.querySelector('#sc-count').textContent=`${caught}/${r.goal}`;setKokoState('correct','Star caught! ✨',true);if(caught===r.goal){if(li===4)awardStar(()=>showGameCompletion(box,'Koko Star Catcher',id));else{box.insertAdjacentHTML('beforeend','<button class="play-card-btn" id="sc-next" style="margin:12px auto">Next Level ➡️</button>');box.querySelector('#sc-next').onclick=()=>{li++;show();};}}}else handleWrongAttempt(btn);});};show();return;
+      }
+
+      if (id === 'koko-quest') {
+        const levels=[{name:'Berry Trail',items:['🫐','🍓','🫐','🌲','🫐','🏠']},{name:'Forest Path',items:['🌲','🍓','🫐','🌳','🫐','🏠']},{name:'River Crossing',items:['🫐','🌊','🍓','🌲','🫐','🏠']},{name:'Mountain Walk',items:['🌲','🫐','⛰️','🍓','🫐','🏠']},{name:'Treehouse Trek',items:['🫐','🌳','🍓','🌲','🫐','🏠']}];let li=0;
+        const show=()=>{const r=levels[li];let step=0;box.innerHTML=`<div class="prompt-big">🦊 Koko's Maze Quest — ${li+1}/5</div><div style="text-align:center;font-weight:800;margin:10px">${r.name}: follow the trail and collect berries!</div><div style="display:grid;grid-template-columns:repeat(3,85px);gap:8px;justify-content:center;margin:auto">${r.items.map((e,i)=>`<button class="opt-btn" data-step="${i}" style="font-size:2.3rem;min-height:70px">${e}</button>`).join('')}</div><p style="text-align:center">Berries collected: <b id="kq-count">0</b></p>`;box.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{if(b.disabled)return;const e=r.items[+b.dataset.step];if(e==='🫐'){b.disabled=true;b.textContent='✨';step++;box.querySelector('#kq-count').textContent=step;setKokoState('correct','Berry collected!',true);if(step>=2){if(li===4)awardStar(()=>showGameCompletion(box,'Koko’s Maze Quest',id));else{box.insertAdjacentHTML('beforeend','<button class="play-card-btn" id="kq-next" style="margin:12px auto">Next Trail ➡️</button>');box.querySelector('#kq-next').onclick=()=>{li++;show();};}}}else if(e==='🏠'&&step>=2)handleWrongAttempt(b);else handleWrongAttempt(b);});};show();return;
+      }
+
+      if (id === 'word-scramble') {
+        const rounds = [
+          {pic:'🐱', word:'CAT', letters:['T','A','C']},
+          {pic:'☀️', word:'SUN', letters:['N','S','U']},
+          {pic:'🐶', word:'DOG', letters:['G','O','D']},
+          {pic:'🍎', word:'APPLE', letters:['P','A','L','E','P']},
+          {pic:'🚀', word:'ROCKET', letters:['K','R','T','O','E','C']}
+        ];
+        let roundIndex=0, chosen=[], solved=false;
+        const showRound=()=>{chosen=[];solved=false;
+          const r=rounds[roundIndex]; chosen=[];
+          const scrambled=shuffle(r.letters);
+          box.innerHTML=`<div class="prompt-big">📝 Word Scramble — ${roundIndex+1}/${rounds.length}</div>
+            <div style="font-size:4rem;text-align:center;margin:10px">${r.pic}</div>
+            <div style="text-align:center;font-weight:800;margin:8px 0">Tap the letters to spell the picture word!</div>
+            <div id="ws-answer" style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;min-height:54px;margin:14px 0">
+              ${r.word.split('').map((_,i)=>`<span data-slot="${i}" style="display:inline-flex;align-items:center;justify-content:center;width:42px;height:48px;border:2px dashed #93c5fd;border-radius:12px;background:#eff6ff;font-size:1.4rem;font-weight:900"></span>`).join('')}
+            </div>
+            <div id="ws-letters" style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px 0">
+              ${scrambled.map((l,i)=>`<button class="opt-btn" data-letter="${l}" data-index="${i}" style="min-width:48px;min-height:48px;font-size:1.3rem;font-weight:900">${l}</button>`).join('')}
+            </div>
+            <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:12px"><button id="ws-reset" class="play-card-btn">↩️ Clear</button><button id="ws-check" class="play-card-btn">Check Word ✅</button></div>`;
+          const slots=box.querySelectorAll('[data-slot]');
+          box.querySelectorAll('#ws-letters [data-index]').forEach(btn=>btn.onclick=()=>{
+            if(btn.disabled||chosen.length>=r.word.length)return;
+            btn.disabled=true;btn.style.opacity='.45';chosen.push({letter:btn.dataset.letter,button:btn});slots[chosen.length-1].textContent=btn.dataset.letter;
+          });
+          box.querySelector('#ws-reset').onclick=()=>{chosen.forEach(x=>{x.button.disabled=false;x.button.style.opacity='1';});chosen=[];slots.forEach(x=>x.textContent='');};
+          box.querySelector('#ws-check').onclick=()=>{
+            if(solved)return;
+            if(chosen.length!==r.word.length){setKokoState('hint','Tap every letter first!',false);return;}
+            const answer=chosen.map(x=>x.letter).join('');
+            if(answer===r.word){solved=true;box.querySelectorAll('#ws-letters button').forEach(b=>b.disabled=true);box.querySelector('#ws-check').disabled=true;box.querySelector('#ws-reset').disabled=true;setKokoState('correct',`Great spelling! ${r.word} is correct!`,true);
+              if(roundIndex===rounds.length-1)awardStar(()=>showGameCompletion(box,'Word Scramble',id));
+              else{box.insertAdjacentHTML('beforeend',`<button class="play-card-btn" id="ws-next" style="max-width:260px;margin:14px auto">Next Word ➡️</button>`);box.querySelector('#ws-next').onclick=()=>{roundIndex++;showRound();};}
+            }else{handleWrongAttempt();setKokoState('hint','Not quite! Try rearranging the letters.',false);}
+          };
+        };showRound();return;
+      }
+
     }
 
     syncHud();
     renderGamesCatalog();
-    setKokoState('enter', 'Hi! Play our 3 free games or unlock all 23 games for $2.00!', false);
+    setKokoState('enter', '🎉 All 23 games are FREE this December! Let’s play!', false);
   </script>
 </body>
 </html>
